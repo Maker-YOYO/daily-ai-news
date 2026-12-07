@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>每日 AI 资讯</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/news-data.js"></script>
+  <script defer src="assets/icons.js"></script>
+  <script defer src="assets/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到内容</a>
+  <header class="top-bar">
+    <div class="top-inner">
+      <a href="#brief" class="brand">
+        <span class="brand-mark" data-icon="Newspaper" aria-hidden="true"></span>
+        <span>每日 AI 资讯</span>
+      </a>
+      <nav class="top-nav" aria-label="主导航">
+        <a href="#brief" data-view-link="brief">速览</a>
+        <a href="#news" data-view-link="news">资讯动态</a>
+        <a href="#products" data-view-link="products">厂商与产品</a>
+        <a href="#archive" data-view-link="archive">日报归档</a>
+      </nav>
+      <span class="preview-label" id="edition-status"></span>
+    </div>
+  </header>
+
+  <main class="shell" id="main-content" tabindex="-1">
+    <div class="page-heading">
+      <div>
+        <div class="eyebrow" id="page-kicker">AI NEWS / 日报</div>
+        <h1 id="page-title">三分钟速览</h1>
+      </div>
+      <div class="edition-meta">
+        <span class="edition-range" id="edition-range"></span>
+        <span class="edition-count" id="edition-count"></span>
+      </div>
+    </div>
+
+    <div class="workspace" id="workspace" data-view="news">
+      <aside class="left-rail" id="left-rail" aria-labelledby="categories-title">
+        <div class="rail-heading"><span data-icon="Layers3" aria-hidden="true"></span><h2 id="categories-title">资讯分类</h2></div>
+        <div class="categories" id="categories"></div>
+      </aside>
+
+      <section class="reader" aria-label="资讯列表">
+        <div class="filters" id="filters" role="group" aria-label="筛选资讯">
+          <div class="search-box">
+            <span data-icon="Search" aria-hidden="true"></span>
+            <input id="search" type="search" placeholder="搜索资讯、厂商或产品" aria-label="搜索资讯、厂商或产品" autocomplete="off">
+            <button class="icon-button clear-search" id="clear-search" type="button" title="清除搜索" aria-label="清除搜索" hidden><span data-icon="X" aria-hidden="true"></span></button>
+          </div>
+          <div class="select-wrap issue-select">
+            <select id="issue-filter" aria-label="按期筛选"></select>
+            <span class="select-chevron" data-icon="ChevronDown" aria-hidden="true"></span>
+          </div>
+          <div class="select-wrap vendor-select">
+            <select id="vendor-filter" aria-label="按厂商筛选"></select>
+            <span class="select-chevron" data-icon="ChevronDown" aria-hidden="true"></span>
+          </div>
+          <div class="select-wrap category-select" id="category-wrap">
+            <select id="category-filter" aria-label="按分类筛选"></select>
+            <span class="select-chevron" data-icon="ChevronDown" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="list-toolbar" id="list-toolbar">
+          <div class="mode-picker" id="mode-picker" role="group" aria-label="资讯范围">
+            <button type="button" data-mode="all" aria-pressed="true">全部动态</button>
+            <button type="button" data-mode="highlights" aria-pressed="false">日报精选</button>
+          </div>
+          <div class="results-area">
+            <span class="result-count" id="result-count" aria-live="polite"></span>
+            <button class="text-button" id="clear-filters" type="button" hidden>清除筛选</button>
+          </div>
+        </div>
+
+        <div class="active-product" id="active-product" hidden></div>
+        <div id="results"></div>
+        <noscript><p>请启用 JavaScript 后阅读日报。</p></noscript>
+      </section>
+
+      <aside class="right-rail" id="right-rail" aria-label="日报速览"></aside>
+    </div>
+    <footer class="footer">
+      <span>每日 AI 资讯</span><span id="footer-scope"></span>
+    </footer>
+  </main>
+
+  <dialog class="reader-dialog" id="reader-dialog" aria-labelledby="reader-title">
+    <div class="dialog-bar">
+      <span id="dialog-type">资讯详情</span>
+      <button class="icon-button" id="close-dialog" type="button" aria-label="关闭预览" title="关闭预览"><span data-icon="X" aria-hidden="true"></span></button>
+    </div>
+    <div id="dialog-content"></div>
+  </dialog>
+</body>
+</html>
