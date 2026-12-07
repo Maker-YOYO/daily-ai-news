@@ -15,7 +15,7 @@ const dateLabel = day => Number(day.slice(5, 7)) + '月' + Number(day.slice(8, 1
 const fullDate = day => day.replaceAll('-', '.');
 const normalize = text => text.normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim();
 const views = {
-  brief: ['三分钟速览', '最新一期'],
+  brief: ['今日速览', '最新一期'],
   news: ['资讯动态', 'AI NEWS / 日报'],
   products: ['厂商与产品', 'DIRECTORY / 产业目录'],
   archive: ['日报归档', 'ARCHIVE / 历史期次'],
@@ -180,7 +180,7 @@ function renderBrief() {
   const cover = posterCover(issue);
   return `<div class="brief-layout">
     <section class="brief-main" aria-labelledby="brief-title">
-      <div class="brief-heading"><h2 id="brief-title">本期重点</h2><span>${highlights.length} 条</span></div>
+      <div class="brief-heading"><h2 id="brief-title">今日重点</h2><span>${highlights.length} 条</span></div>
       <ol class="brief-list">${highlights.map((item, index) => `<li class="brief-item">
         <span class="brief-number" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>
         <article class="brief-article${item.image ? ' has-image' : ''}">
