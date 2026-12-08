@@ -18,7 +18,9 @@ const modelKey = text => normalize(text).replace(/[\s\p{Pd}_]+/gu, '');
 const editorial = data.editorial || {};
 const edition = data.edition;
 const highlights = edition.ids.map(id => eventMap.get(id));
-const recommendations = new Set([...edition.ids, ...(editorial.recommendedEvents || [])]);
+const weekly = data.weeklyFeatured || {items:[]};
+const recommendations = new Set([...edition.ids, ...(editorial.recommendedEvents || []),
+  ...weekly.items.filter(pick => pick.status !== 'withdrawn').map(pick => pick.eventId)]);
 const reviewKinds = {'hands-on':'第三方实测', official:'官方资料', research:'研究资料', self:'自有实测'};
 const reviews = (editorial.reviews || []).slice().sort((a, b) => b.date.localeCompare(a.date));
 const profiles = new Map();
@@ -49,7 +51,11 @@ const collections = {
 const posterNames = {illustrated:'清新插画版', professional:'蓝绿专业版'};
 const filterKeys = ['q', 'issue', 'category', 'vendor', 'product', 'mode', 'span', 'topic', 'month', 'catalog', 'profile', 'version', 'kind', 'page'];
 let state, previousHash, readerOpener, currentOverlay;
-let featureIndex = 0, featurePaused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const shanghaiCalendar = new Intl.DateTimeFormat('en-CA', {
+  timeZone:'Asia/Shanghai', year:'numeric', month:'2-digit', day:'2-digit',
+});
+let featureIndex = 0, featureDay = '', featurePaused = reducedMotion.matches;
 
 function registerCompany(entry, watched = false) {
   const profile = {...entry, key:'company:' + entry.id, kind:'company', watched, rows:[], products:new Set()};
@@ -126,7 +132,7 @@ function icon(name) {
 
 function route(view, fields = {}) {
   const params = new URLSearchParams();
-  for (const key of [...filterKeys, 'event', 'poster']) {
+  for (const key of [...filterKeys, 'event', 'poster', 'figure']) {
     if (fields[key] && !(key === 'page' && fields[key] === 1)) params.set(key, fields[key]);
   }
   return '#' + view + (params.size ? '?' + params : '');
@@ -165,6 +171,7 @@ function currentRoute() {
     page: Number.isInteger(page) && page > 0 && page <= 100 ? page : 1,
     event: find('event', eventMap),
     poster: params.get('poster') || '',
+    figure: find('figure', eventMap),
   };
 }
 
@@ -178,7 +185,7 @@ function change(view, fields, options = {}) {
 }
 
 function setFilters(patch, replace = false) {
-  change(state.view, {...state, page:1, ...patch, event:'', poster:''}, {replace});
+  change(state.view, {...state, page:1, ...patch, event:'', poster:'', figure:''}, {replace});
 }
 
 function option(value, label) {
@@ -186,12 +193,13 @@ function option(value, label) {
 }
 
 function issueRoute(day) { return route('news', {issue:day, mode:'all'}); }
-function eventRoute(event) { return route(state.view, {...state, event:event.id, poster:''}); }
+function eventRoute(event) { return route(state.view, {...state, event:event.id, poster:'', figure:''}); }
 function profileRoute(profile) {
   const origin = state?.view === 'products' && !state.profile ? {catalog:state.catalog, vendor:state.vendor, q:state.q} : {};
   return route('products', {...origin, profile:profile.key});
 }
-function posterRoute(issue, kind) { return route(state.view, {...state, event:'', poster:issue.date + ':' + kind}); }
+function posterRoute(issue, kind) { return route(state.view, {...state, event:'', poster:issue.date + ':' + kind, figure:''}); }
+function figureRoute(item) { return route(state.view, {...state, event:'', poster:'', figure:item.id}); }
 function time(day, long = false) {
   return `<time datetime="${day}">${long ? fullDate(day) : dateLabel(day)}</time>`;
 }
@@ -302,35 +310,71 @@ function renderFeature() {
   const visible = state.view === 'brief';
   region.hidden = !visible;
   if (!visible) return;
-  const item = highlights[featureIndex];
-  const detail = item && esc(eventRoute(item));
-  const running = !featurePaused;
   region.innerHTML = `<section aria-labelledby="brief-title">
     <div class="feature-heading">
       <div><h2 id="brief-title">今日重点</h2>${time(latestIssue.date, true)}</div>
-      <div class="feature-actions"><a class="plain-link" href="#news?mode=recommended&amp;span=all">推荐历史</a>
-        ${iconControl('Copy', '复制今日重点', 'data-copy-edition')}<span id="copy-status" role="status"></span></div>
+      <div>${iconControl('Copy', '复制今日重点', 'data-copy-edition')}<span id="copy-status" role="status"></span></div>
     </div>
-    <div class="feature-panel">
-    ${item ? `<article class="feature-story" data-feature-event="${item.id}">
-      <div class="feature-copy">${meta(item, true)}
+    ${highlights.length ? `<ol class="today-highlights">${highlights.map((item, index) =>
+      `<li><a href="${esc(eventRoute(item))}" data-overlay><span aria-hidden="true">0${index + 1}</span>${esc(item.title)}</a></li>`
+    ).join('')}</ol>` : '<p class="brief-empty">暂无今日重点。</p>'}
+  </section><div id="weekly-feature"></div>`;
+  renderWeekly();
+}
+
+function shanghaiDay() {
+  const parts = Object.fromEntries(shanghaiCalendar.formatToParts(new Date()).map(({type, value}) => [type, value]));
+  return `${parts.year}-${parts.month}-${parts.day}`;
+}
+
+function weeklyItems(day = shanghaiDay()) {
+  return weekly.items.filter(pick => pick.status === 'active' && pick.featuredOn <= day
+    && day < pick.expiresOn && eventMap.get(pick.eventId)?.image)
+    .sort((a, b) => a.rank - b.rank);
+}
+
+function renderWeekly(day = shanghaiDay()) {
+  const region = $('weekly-feature');
+  if (!region || !weekly.items.length) return;
+  const picks = weeklyItems(day);
+  if (featureDay !== day || featureIndex >= picks.length) featureIndex = 0;
+  featureDay = day;
+  const pick = picks[featureIndex];
+  const item = pick && eventMap.get(pick.eventId);
+  const detail = item && esc(eventRoute(item));
+  region.innerHTML = `<section aria-labelledby="weekly-title">
+    <div class="feature-heading">
+      <div><h2 id="weekly-title">本周重点推荐</h2>
+        <span class="feature-updated">选题更新 ${time(weekly.updatedOn, true)}</span></div>
+      <a class="plain-link" href="#news?mode=recommended&amp;span=all">推荐历史</a>
+    </div>
+    ${item ? `<div class="feature-panel" role="region" aria-roledescription="轮播" aria-label="本周重点推荐">
+      <article class="feature-story" data-feature-event="${item.id}" aria-live="${featurePaused ? 'polite' : 'off'}">
+      <div class="feature-copy">
+        <div class="story-meta"><span class="category-label tone-${catMap.get(item.category).tone}">${esc(item.category)}</span>
+          <span class="story-date">事件 ${time(item.eventDate, true)}</span></div>
         <h3><a href="${detail}" data-overlay>${esc(item.title)}</a></h3>
-        <p>${esc(item.change || item.body.split(/(?<=[。！？])/u)[0])}</p>
-        <div class="story-links"><a class="outline-link feature-primary" href="${detail}" data-overlay>查看事件详情</a>${sourceLink(item)}</div>
+        <p>${esc(pick.summary)}</p>
+        <div class="story-links"><a class="outline-link feature-primary" href="${detail}" data-overlay>查看事件详情</a>
+          ${externalLink(item.source, '查看原文')}</div>
       </div>
-      <div class="feature-media">${eventVisual(item)}
-        ${highlights.length > 1 ? `<div class="feature-arrows" role="group" aria-label="今日重点切换">
-          ${iconControl('ChevronLeft', '上一条重点', 'data-feature-step="-1"')}
-          ${iconControl('ChevronRight', '下一条重点', 'data-feature-step="1"')}
-        </div>` : ''}
-      </div>
-    </article>` : '<p class="brief-empty">暂无今日重点。</p>'}
-    ${highlights.length > 1 ? `<div class="feature-nav">
-      <ol class="feature-tabs">${highlights.map((highlight, index) => `<li><button type="button" data-feature-index="${index}" title="${esc(highlight.title)}" aria-pressed="${index === featureIndex}"><span>${index + 1}</span>${esc(highlight.title)}</button></li>`).join('')}</ol>
-      <span class="feature-position">${featureIndex + 1} / ${highlights.length}</span>
-      ${iconControl(running ? 'Pause' : 'Play', running ? '暂停轮播' : '播放轮播', 'data-feature-play')}
+      <a class="feature-media" href="${esc(figureRoute(item))}" data-overlay aria-label="${esc(item.product)}，查看大图">
+        <img src="${esc(item.image.src)}" alt="${esc(item.image.alt)}" width="1280" height="720" decoding="async" fetchpriority="high">
+        <span class="feature-image-label">${icon('Image')}${esc(item.image.label)}</span>
+      </a>
+    </article>
+    ${picks.length > 1 ? `<div class="feature-nav" role="group" aria-label="切换本周推荐">
+      <ol class="feature-tabs">${picks.map(({eventId}, index) => {
+        const option = eventMap.get(eventId);
+        return `<li><button type="button" data-feature-index="${index}" aria-label="${esc(option.title)}"
+          title="${esc(option.title)}" aria-pressed="${index === featureIndex}"><span>${index + 1}</span><b>${esc(option.product || option.vendor)}</b></button></li>`;
+      }).join('')}</ol>
+      <span class="feature-position">${featureIndex + 1} / ${picks.length}</span>
+      ${iconControl('ChevronLeft', '上一条重点', 'data-feature-step="-1"')}
+      ${iconControl('ChevronRight', '下一条重点', 'data-feature-step="1"')}
+      ${iconControl(featurePaused ? 'Play' : 'Pause', featurePaused ? '播放轮播' : '暂停轮播', 'data-feature-play')}
     </div>` : ''}
-    </div>
+    </div>` : '<p class="brief-empty">暂无在推荐期内的资讯，可在推荐历史中回看。</p>'}
   </section>`;
 }
 
@@ -707,12 +751,24 @@ function posterDetails(issue, kind) {
   </div>`;
 }
 
+function figureDetails(item) {
+  const title = item.product + ' · ' + item.image.label;
+  const path = esc(item.image.src);
+  return `<div class="poster-detail feature-zoom">
+    <h2 id="reader-title">${esc(title)}</h2>
+    <img src="${path}" alt="${esc(item.image.alt)}">
+    <div class="story-links"><a class="outline-link" href="${path}" target="_blank" rel="noopener noreferrer">${icon('Image')}打开原尺寸</a>
+      ${externalLink(item.source, '查看原文')}</div>
+  </div>`;
+}
+
 function renderOverlay() {
   const [day, kind] = state.poster.split(':');
   const issue = issueMap.get(day);
   const event = eventMap.get(state.event);
   const poster = issue && Object.hasOwn(issue.posters, kind) ? issue.posters[kind] : null;
-  const target = event ? event.id : poster;
+  const figure = eventMap.get(state.figure);
+  const target = event?.id || poster || (figure?.image ? 'figure:' + figure.id : null);
   const dialog = $('reader-dialog');
   if (!target) {
     if (dialog.open) {
@@ -725,8 +781,9 @@ function renderOverlay() {
   }
   if (target === currentOverlay && dialog.open) return;
   currentOverlay = target;
-  $('dialog-type').textContent = event ? '资讯详情' : '日报海报';
-  $('dialog-content').innerHTML = event ? eventDetails(event) : posterDetails(issue, kind);
+  dialog.classList.toggle('image-reader', !event && !poster);
+  $('dialog-type').textContent = event ? '资讯详情' : poster ? '日报海报' : '资讯配图';
+  $('dialog-content').innerHTML = event ? eventDetails(event) : poster ? posterDetails(issue, kind) : figureDetails(figure);
   if (!dialog.open) dialog.showModal();
   dialog.scrollTop = 0;
   $('close-dialog').focus({preventScroll:true});
@@ -734,7 +791,7 @@ function renderOverlay() {
 
 function dismiss() {
   if (history.state?.dailyNewsOverlay) history.back();
-  else change(state.view, {...state, event:'', poster:''}, {replace:true});
+  else change(state.view, {...state, event:'', poster:'', figure:''}, {replace:true});
 }
 
 function sync() {
@@ -833,15 +890,16 @@ function bind() {
     if (button?.hasAttribute('data-copy-edition')) void copyEdition();
     if (button?.hasAttribute('data-feature-play')) {
       featurePaused = !featurePaused;
-      renderFeature();
+      renderWeekly();
       document.querySelector('[data-feature-play]')?.focus({preventScroll:true});
     }
     if (button?.hasAttribute('data-feature-step') || button?.hasAttribute('data-feature-index')) {
       const key = button.hasAttribute('data-feature-step') ? 'data-feature-step' : 'data-feature-index';
       const value = button.getAttribute(key);
-      featureIndex = key === 'data-feature-step'
-        ? (featureIndex + Number(value) + highlights.length) % highlights.length : Number(value);
-      renderFeature();
+      const count = weeklyItems().length;
+      featureIndex = count && key === 'data-feature-step'
+        ? (featureIndex + Number(value) + count) % count : Number(value);
+      renderWeekly();
       document.querySelector(`[${key}="${value}"]`)?.focus({preventScroll:true});
     }
     if (button?.hasAttribute('data-span')) setFilters({span:button.dataset.span, issue:''});
@@ -879,13 +937,27 @@ function bind() {
   });
   window.addEventListener('hashchange', sync);
   window.addEventListener('popstate', sync);
+  reducedMotion.addEventListener('change', event => {
+    if (event.matches) {
+      featurePaused = true;
+      if (state?.view === 'brief' && !currentOverlay) renderWeekly();
+    }
+  });
   window.setInterval(() => {
-    const region = $('brief-feature');
-    if (featurePaused || highlights.length < 2 || state?.view !== 'brief' || document.hidden || currentOverlay
+    const region = $('weekly-feature');
+    if (!region || state?.view !== 'brief' || document.hidden || currentOverlay) return;
+    const day = shanghaiDay();
+    if (day !== featureDay) {
+      renderWeekly(day);
+      return;
+    }
+    const bounds = region.getBoundingClientRect();
+    const count = weeklyItems(day).length;
+    if (featurePaused || count < 2 || bounds.bottom <= 0 || bounds.top >= innerHeight
       || region.matches(':focus-within, :hover')) return;
-    featureIndex = (featureIndex + 1) % highlights.length;
-    renderFeature();
-  }, 7000);
+    featureIndex = (featureIndex + 1) % count;
+    renderWeekly(day);
+  }, 5000);
   sync();
 }
 
