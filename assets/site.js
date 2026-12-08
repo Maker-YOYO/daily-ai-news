@@ -94,7 +94,8 @@ for (const item of data.news) {
   item.searchText = normalize([item.title, item.body, item.vendor, item.product, item.category,
     catMap.get(item.category).label, ...companies.flatMap(company => [company.name, ...(company.aliases || [])]),
     ...item.products.map(product => product.name)].join(' '));
-  item.isXR = item.category === 'AI硬件' || /\b(?:XR|AR|VR|MR|PICO)\b|眼镜|头显|空间计算/i.test(item.title + ' ' + item.product);
+  item.isXR = ['AI硬件', 'AI穿戴设备'].includes(item.category)
+    || /\b(?:XR|AR|VR|MR|PICO)\b|眼镜|头显|空间计算/i.test(item.title + ' ' + item.product);
 }
 const products = new Set(data.news.map(item => item.product).filter(Boolean));
 const allProducts = Array.from(profiles.values()).filter(entry => entry.kind === 'product').sort((a, b) =>
