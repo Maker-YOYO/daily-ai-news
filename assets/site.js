@@ -8,7 +8,10 @@ const latestIssue = data.issues[0];
 const archiveMonths = new Set(data.issues.map(issue => issue.date.slice(0, 7)));
 const eventMap = new Map(data.news.map(item => [item.id, item]));
 const catMap = new Map(data.categories.map(category => [category.id, category]));
-const shownCategories = data.categories.filter(category => data.news.some(item => item.category === category.id));
+const archiveCategoryCounts = new Map();
+for (const item of data.news) archiveCategoryCounts.set(item.category, (archiveCategoryCounts.get(item.category) || 0) + 1);
+const shownCategories = data.categories.filter(category => archiveCategoryCounts.has(category.id));
+const extraCategories = data.categories.filter(category => !archiveCategoryCounts.has(category.id));
 const vendorNames = new Map();
 const collator = new Intl.Collator('zh-CN', {sensitivity: 'base', numeric: true});
 const dateLabel = day => Number(day.slice(5, 7)) + '月' + Number(day.slice(8, 10)) + '日';
@@ -16,6 +19,11 @@ const fullDate = day => day.replaceAll('-', '.');
 const normalize = text => text.normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim();
 const modelKey = text => normalize(text).replace(/[\s\p{Pd}_]+/gu, '');
 const editorial = data.editorial || {};
+const branding = data.branding || {companies:{}, products:{}, icons:{}};
+const nameIndex = names => new Map(Object.entries(names || {}).map(([name, value]) => [normalize(name), value]));
+const vendorMarks = nameIndex(branding.vendorNames);
+const productMarks = nameIndex(Object.fromEntries(Object.entries(branding.productNames || {})
+  .map(([vendor, names]) => [vendor, nameIndex(names)])));
 const edition = data.edition;
 const highlights = edition.ids.map(id => eventMap.get(id));
 const weekly = data.weeklyFeatured || {items:[]};
@@ -49,7 +57,7 @@ const collections = {
   concepts: item => /基准|白皮书|论文|研究报告|评测框架|风险管理|安全榜|技术报告|架构详解/i.test(item.title),
 };
 const posterNames = {illustrated:'清新插画版', professional:'蓝绿专业版'};
-const filterKeys = ['q', 'issue', 'category', 'vendor', 'product', 'mode', 'span', 'topic', 'month', 'catalog', 'profile', 'version', 'kind', 'page'];
+const filterKeys = ['q', 'issue', 'category', 'vendor', 'product', 'mode', 'span', 'month', 'catalog', 'profile', 'version', 'kind', 'page'];
 let state, previousHash, readerOpener, currentOverlay;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const shanghaiCalendar = new Intl.DateTimeFormat('en-CA', {
@@ -100,8 +108,6 @@ for (const item of data.news) {
   item.searchText = normalize([item.title, item.body, item.vendor, item.product, item.category,
     catMap.get(item.category).label, ...companies.flatMap(company => [company.name, ...(company.aliases || [])]),
     ...item.products.map(product => product.name)].join(' '));
-  item.isXR = ['AI硬件', 'AI穿戴设备'].includes(item.category)
-    || /\b(?:XR|AR|VR|MR|PICO)\b|眼镜|头显|空间计算/i.test(item.title + ' ' + item.product);
 }
 const products = new Set(data.news.map(item => item.product).filter(Boolean));
 const allProducts = Array.from(profiles.values()).filter(entry => entry.kind === 'product').sort((a, b) =>
@@ -110,9 +116,9 @@ const allProducts = Array.from(profiles.values()).filter(entry => entry.kind ===
 function rememberMode(mode) {
   try {
     if (mode) localStorage.setItem('daily-ai-news-mode', mode);
-    return localStorage.getItem('daily-ai-news-mode') === 'all' ? 'all' : 'recommended';
+    return localStorage.getItem('daily-ai-news-mode') === 'recommended' ? 'recommended' : 'all';
   } catch {
-    return 'recommended';
+    return 'all';
   }
 }
 
@@ -148,7 +154,7 @@ function currentRoute() {
   const entry = profiles.get(params.get('profile'));
   const profile = view === 'products' || (view === 'reviews' && entry?.kind === 'product') ? entry?.key || '' : '';
   const requestedMode = params.get('mode');
-  const legacyFilter = ['issue','category','vendor','product','topic','q'].some(key => params.has(key));
+  const legacyFilter = ['issue','category','vendor','product','q'].some(key => params.has(key));
   const page = Number(params.get('page'));
   return {
     view,
@@ -161,7 +167,6 @@ function currentRoute() {
       : requestedMode === 'all' || legacyFilter ? 'all' : rememberMode(),
     span: !onFeed(view) ? '' : ['7','30','all'].includes(params.get('span')) ? params.get('span')
       : view === 'news' || legacyFilter ? 'all' : '7',
-    topic: params.get('topic') === 'xr' ? 'xr' : '',
     month: find('month', archiveMonths),
     catalog: view === 'products' && (params.get('catalog') === 'all' || vendor) ? 'all' : '',
     profile,
@@ -209,20 +214,19 @@ function queried(text) {
   return normalize(state.q).split(' ').every(term => haystack.includes(term));
 }
 
-function inTimeRange(item) {
-  if (!state.span || state.span === 'all' || state.issue) return true;
-  const cutoff = Date.parse(latestIssue.date) - (Number(state.span) - 1) * 86400000;
+function inTimeRange(item, span, issue) {
+  if (!span || span === 'all' || issue) return true;
+  const cutoff = Date.parse(latestIssue.date) - (Number(span) - 1) * 86400000;
   return Date.parse(item.eventDate || item.collectedOn || item.issue) >= cutoff;
 }
 
-function matches(item, omitCategory = false) {
-  if (state.issue && item.issue !== state.issue) return false;
+function matches(item, {category = state.category, issue = state.issue, span = state.span, mode = state.mode} = {}) {
+  if (issue && item.issue !== issue) return false;
   if (state.vendor && !item.vendors.includes(state.vendor)) return false;
-  return inTimeRange(item)
-    && (omitCategory || !state.category || state.category === item.category)
+  return inTimeRange(item, span, issue)
+    && (!category || category === item.category)
     && (!state.product || item.product === state.product)
-    && (!state.topic || item.isXR)
-    && (state.mode !== 'recommended' || recommendations.has(item.id))
+    && (mode !== 'recommended' || recommendations.has(item.id))
     && queried(item.searchText);
 }
 
@@ -240,7 +244,7 @@ function sourceLink(item) {
 function meta(item, includeDate = false) {
   const category = catMap.get(item.category);
   return `<div class="story-meta">
-    <span class="category-label tone-${category.tone}">${esc(category.label)}</span>
+    <span class="category-label tone-${category.tone}">${esc(item.category)}</span>
     ${item.vendor ? `<span class="vendor-name">${esc(item.vendor)}</span>` : ''}
     ${includeDate && item.eventDate ? `<span class="story-date">事件 ${time(item.eventDate, true)}</span>` : ''}
     ${includeDate ? `<span class="story-date">${time(item.collectedOn || item.issue, true)} 收录</span>` : ''}
@@ -266,10 +270,11 @@ function newsRow(item) {
   </article>`;
 }
 
-function emptyState(noun = '资讯') {
+function emptyState(noun = '资讯', alternative = '') {
   return `<div class="no-results">
     <h2>未找到匹配的${noun}</h2>
     <button class="text-button" type="button" data-reset>清除筛选</button>
+    ${alternative}
   </div>`;
 }
 
@@ -294,11 +299,30 @@ function storyFigure(item, compact = false) {
   </figure>`;
 }
 
+function profileBrand(entry) {
+  if (!entry) return undefined;
+  const company = entry.kind === 'product' ? entry.owner : entry;
+  const companyKey = normalize(company?.name || '');
+  const mark = branding.companies[company?.id] || vendorMarks.get(companyKey);
+  const key = entry.kind === 'product'
+    ? branding.products[entry.id] || productMarks.get(companyKey)?.get(normalize(entry.name)) || mark
+    : mark;
+  return branding.icons[key];
+}
+
+function brandGlyph(mark) {
+  return mark ? `<img class="brand-glyph" src="${esc(mark.src)}" title="${esc(mark.label)}"
+    alt="" aria-hidden="true" width="32" height="32" loading="lazy" decoding="async">` : '';
+}
+
 function eventVisual(item) {
+  if (item.image) return storyFigure(item, true);
   const category = catMap.get(item.category);
   const label = item.product || item.vendor || category.label;
-  const initials = label.match(/^[\p{Script=Han}]{1,2}/u)?.[0] || label.match(/[a-z0-9]+/i)?.[0].slice(0, 2).toUpperCase() || 'AI';
-  return storyFigure(item, true) || `<div class="event-mark tone-${category.tone}" aria-hidden="true"><strong>${esc(initials)}</strong><span>${esc(label)}</span></div>`;
+  const productKey = item.vendors.map(vendor => productMarks.get(vendor)?.get(normalize(item.product))).find(Boolean);
+  const mark = branding.icons[productKey] || item.products.map(profileBrand).find(Boolean)
+    || item.vendors.map(vendor => profileBrand(aliases.get(vendor))).find(Boolean);
+  return `<div class="event-mark tone-${category.tone}" aria-hidden="true">${brandGlyph(mark) || icon('Newspaper')}<span>${esc(label)}</span></div>`;
 }
 
 function iconControl(name, title, attributes) {
@@ -379,15 +403,33 @@ function renderWeekly(day = shanghaiDay()) {
 }
 
 function renderCategories() {
-  const scope = data.news.filter(item => (!collections[state.view] || collections[state.view](item)) && matches(item, true));
+  const counts = new Map();
+  let total = 0;
+  for (const item of data.news) {
+    if ((!collections[state.view] || collections[state.view](item)) && matches(item, {category:''})) {
+      counts.set(item.category, (counts.get(item.category) || 0) + 1);
+      total++;
+    }
+  }
   const button = (id, label, tone, count) => `<button type="button" class="category-button tone-${tone}" data-category="${esc(id)}"
-    aria-pressed="${state.category === id}"><span class="category-name"><span class="category-dot" aria-hidden="true"></span>${esc(label)}</span>
+    title="${esc(label)} · 全部历史 ${id ? archiveCategoryCounts.get(id) || 0 : data.news.length} 条"
+    data-count="${count}" aria-pressed="${state.category === id}"><span class="category-name"><span class="category-dot" aria-hidden="true"></span>${esc(label)}</span>
     <span class="category-count">${count}</span></button>`;
-  $('categories').innerHTML = button('', '全部分类', 'green', scope.length)
-    + shownCategories.map(category => {
-      const count = scope.filter(item => item.category === category.id).length;
-      return count || state.category === category.id ? button(category.id, category.label, category.tone, count) : '';
-    }).join('');
+  const chips = entries => entries.map(category => button(category.id, category.id, category.tone, counts.get(category.id) || 0)).join('');
+  $('category-chips').innerHTML = button('', '全部分类', 'green', total) + chips(shownCategories);
+  $('extra-categories').innerHTML = chips(extraCategories);
+  $('more-categories').hidden = !extraCategories.length;
+  $('extra-category-label').textContent = `更多分类（${extraCategories.length}）`;
+  if (state.category && !archiveCategoryCounts.has(state.category)) $('more-categories').open = true;
+}
+
+function categoryAlternative() {
+  if (!onFeed(state.view) || !state.category) return '';
+  const sameWindow = state.mode === 'recommended' && data.news.some(item => matches(item, {mode:'all'}));
+  const scope = sameWindow ? {mode:'all'} : {mode:'all', span:'all', issue:''};
+  if (!data.news.some(item => matches(item, scope))) return '';
+  const url = route(state.view, {...state, ...scope, page:1, event:'', poster:'', figure:''});
+  return `<a class="plain-link" href="${esc(url)}">${sameWindow ? '查看该分类全部动态' : '查看该分类全部历史'}</a>`;
 }
 
 function posterCover(issue) {
@@ -410,11 +452,15 @@ function catalogMatch(entry) {
       ...(entry.kind === 'product' ? entry.rows.map(item => item.product) : [])].join(' '));
 }
 
+function catalogName(entry) {
+  return `<a class="entity-link entity-name" href="${esc(profileRoute(entry))}">${brandGlyph(profileBrand(entry))}<span>${esc(entry.name)}</span></a>`;
+}
+
 function catalogRow(entry) {
   const latest = entry.rows[0];
   return `<li class="catalog-row" data-profile-key="${esc(entry.key)}">
     <div class="catalog-copy">
-      <h3><a href="${esc(profileRoute(entry))}">${esc(entry.name)}</a></h3>
+      <h3>${catalogName(entry)}</h3>
       ${entry.kind === 'product' ? `<div class="catalog-owner">${esc([entry.owner?.name, entry.type].filter(Boolean).join(' · '))}</div>` : ''}
       ${entry.focus ? `<p>${esc(entry.focus)}</p>` : ''}
     </div>
@@ -435,7 +481,7 @@ function catalogSection(id, title, rows) {
         const link = data.sourceCatalog.find(source => source.target === entry.key);
         const day = entry.rows[0]?.collectedOn || entry.rows[0]?.issue;
         const fields = [
-          `<a class="entity-link" href="${esc(profileRoute(entry))}">${esc(entry.name)}</a><small>${entry.rows.length} 条动态</small>`,
+          catalogName(entry) + `<small>${entry.rows.length} 条动态</small>`,
           entry.owner ? `<a class="plain-link" href="${esc(profileRoute(entry.owner))}">${esc(entry.owner.name)}</a>` : '—',
           esc(entry.type || '公司'),
           link ? externalLink(link.url, link.kind === '代码仓库' ? 'GitHub' : '原站') : '—',
@@ -631,7 +677,7 @@ function renderArchive() {
 }
 
 function clearButtonVisible() {
-  return !!(state.q || state.issue || state.category || state.vendor || state.product || state.topic || state.kind);
+  return !!(state.q || state.issue || state.category || state.vendor || state.product || state.kind);
 }
 
 function render() {
@@ -643,7 +689,7 @@ function render() {
   const isCatalog = state.view === 'products', isReviews = state.view === 'reviews';
   const canFilterNews = isFeed || isCollection;
   const entry = isCatalog ? profiles.get(state.profile) : null;
-  $('page-title').textContent = entry?.name || title;
+  $('page-title').innerHTML = entry ? brandGlyph(profileBrand(entry)) + `<span>${esc(entry.name)}</span>` : esc(title);
   $('page-kicker').textContent = entry ? (entry.kind === 'company' ? '公司档案' : '产品档案') : kicker;
   $('edition-range').textContent = isFeed && state.span === 'all'
     ? fullDate(data.issues.at(-1).date) + ' 至 ' + fullDate(latestIssue.date) : '';
@@ -663,7 +709,6 @@ function render() {
   if (!isFeed || state.q || state.issue || state.vendor || state.category) $('more-filters').open = true;
   $('catalog-picker').hidden = !isCatalog || !!entry;
   $('categories').hidden = !canFilterNews;
-  $('category-wrap').hidden = !canFilterNews;
   $('date-wrap').hidden = !canFilterNews;
   $('vendor-wrap').hidden = !(canFilterNews || isCatalog);
   $('review-wrap').hidden = !isReviews;
@@ -675,10 +720,9 @@ function render() {
   if ($('search').value !== state.q) $('search').value = state.q;
   if (isKnowledge && $('global-query').value !== state.q) $('global-query').value = state.q;
   $('issue-filter').value = state.issue;
-  $('category-filter').value = state.category;
   $('vendor-filter').value = state.vendor;
   $('review-kind').value = state.kind;
-  const activeFilter = state.product ? `产品：${state.product}` : state.topic ? '专题：硬件与 XR' : '';
+  const activeFilter = state.product ? `产品：${state.product}` : '';
   $('active-product').innerHTML = canFilterNews && activeFilter ? `<span>${esc(activeFilter)}</span>
     <button class="icon-button" type="button" data-remove-focus aria-label="取消当前筛选" title="取消当前筛选">${icon('X')}</button>` : '';
   $('active-product').hidden = !canFilterNews || !activeFilter;
@@ -702,7 +746,8 @@ function render() {
     const posters = selectedIssue ? posterActions(selectedIssue, true) : '';
     renderCategories();
     $('result-count').textContent = rows.length + ' 条资讯';
-    $('results').innerHTML = (posters ? `<div class="poster-actions">${posters}</div>` : '') + renderNews(rows);
+    $('results').innerHTML = (posters ? `<div class="poster-actions">${posters}</div>` : '')
+      + (rows.length ? renderNews(rows) : emptyState('资讯', categoryAlternative()));
   } else if (isReviews) {
     $('results').innerHTML = renderReviews();
   } else if (isSources) {
@@ -840,6 +885,13 @@ function bind() {
   $('latest-date').textContent = fullDate(latestIssue.date);
   $('sidebar-date').textContent = dateLabel(latestIssue.date);
   $('footer-scope').textContent = data.review ? '仅供本地审核' : '更新至 ' + fullDate(latestIssue.date);
+  $('archive-total').textContent = `档案 ${data.issues.length} 期 · ${data.news.length} 条`;
+  const credits = Object.values(branding.icons).filter(mark => mark.credit);
+  $('brand-credits').hidden = !credits.length;
+  $('brand-credit-links').innerHTML = [
+    externalLink('https://github.com/lobehub/lobe-icons', 'Lobe Icons'),
+    ...credits.map(mark => externalLink(mark.credit, mark.label === '快手' ? '快手网站（kuaishou.com）' : mark.label + '官网')),
+  ].join(' ');
   const posterIssue = data.issues.find(issue => Object.keys(issue.posters).length);
   if (posterIssue) {
     $('poster-archive').hidden = false;
@@ -847,14 +899,13 @@ function bind() {
   }
   $('issue-filter').innerHTML = option('', '全部日期') + data.issues.map(issue => option(issue.date, fullDate(issue.date))).join('');
   $('vendor-filter').innerHTML = option('', '全部厂商') + Array.from(vendorNames).sort(([,a], [,b]) => collator.compare(a, b)).map(([key, value]) => option(key, value)).join('');
-  $('category-filter').innerHTML = option('', '全部分类') + shownCategories.map(category => option(category.id, category.label)).join('');
   $('review-kind').innerHTML = option('', '全部类型') + Object.entries(reviewKinds)
     .filter(([kind]) => reviews.some(review => review.kind === kind)).map(([kind, label]) => option(kind, label)).join('');
 
   $('search').addEventListener('input', event => { if (!event.isComposing) setFilters({q:event.target.value}, true); });
   $('search').addEventListener('compositionend', event => setFilters({q:event.target.value}, true));
   $('clear-search').addEventListener('click', () => {setFilters({q:''}, true); $('search').focus();});
-  for (const [id, key] of [['issue-filter','issue'], ['vendor-filter','vendor'], ['category-filter','category'], ['review-kind','kind']]) {
+  for (const [id, key] of [['issue-filter','issue'], ['vendor-filter','vendor'], ['review-kind','kind']]) {
     $(id).addEventListener('change', event => setFilters({[key]:event.target.value}));
   }
   const reset = () => change(state.view, {mode:state.mode, span:state.span, catalog:state.catalog});
@@ -913,7 +964,7 @@ function bind() {
     if (button?.hasAttribute('data-category')) {
       const id = button.dataset.category;
       setFilters({category:id});
-      Array.from($('categories').children).find(control => control.dataset.category === id)?.focus({preventScroll:true});
+      Array.from($('categories').querySelectorAll('[data-category]')).find(control => control.dataset.category === id)?.focus({preventScroll:true});
     }
     if (button?.hasAttribute('data-reset')) reset();
     if (button?.hasAttribute('data-more')) {
@@ -926,7 +977,7 @@ function bind() {
       section?.scrollIntoView({block:'start'});
       section?.focus({preventScroll:true});
     }
-    if (button?.hasAttribute('data-remove-focus')) setFilters({[state.product ? 'product' : 'topic']:''});
+    if (button?.hasAttribute('data-remove-focus')) setFilters({product:''});
     const link = event.target.closest('a[data-overlay]');
     if (link && !event.ctrlKey && !event.metaKey && !event.altKey && !event.shiftKey && event.button === 0) {
       event.preventDefault();

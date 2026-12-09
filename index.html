@@ -70,8 +70,8 @@
             <span class="edition-range" id="edition-range"></span>
             <span class="edition-count" id="edition-count"></span>
             <div class="mode-picker" id="mode-picker" role="group" aria-label="资讯范围" hidden>
-              <button type="button" data-mode="recommended" aria-pressed="true">重点推荐</button>
-              <button type="button" data-mode="all" aria-pressed="false">全部动态</button>
+              <button type="button" data-mode="all" aria-pressed="true">全部动态</button>
+              <button type="button" data-mode="recommended" aria-pressed="false">重点推荐</button>
             </div>
           </div>
         </div>
@@ -82,10 +82,16 @@
               <button type="button" data-span="30" aria-pressed="false">近30天</button>
               <button type="button" data-span="all" aria-pressed="false">全部历史</button>
             </div>
-            <a class="plain-link topic-entry" href="#news?topic=xr&amp;mode=all&amp;span=all">硬件与 XR</a>
-            <a class="plain-link" href="#products">重点关注</a>
+            <span class="archive-total" id="archive-total"></span>
+            <a class="plain-link follow-entry" href="#products">重点关注</a>
           </div>
-          <div class="categories" id="categories" aria-label="资讯分类" hidden></div>
+          <div class="category-panel" id="categories" role="group" aria-label="资讯分类" hidden>
+            <div class="categories" id="category-chips"></div>
+            <details class="more-categories" id="more-categories">
+              <summary><span id="extra-category-label">更多分类</span><span data-icon="ChevronDown" aria-hidden="true"></span></summary>
+              <div class="categories" id="extra-categories"></div>
+            </details>
+          </div>
           <details class="more-filters" id="more-filters" open>
           <summary id="more-filters-label">更多筛选<span data-icon="ChevronDown" aria-hidden="true"></span></summary>
           <div class="filters" id="filter-fields">
@@ -100,10 +106,6 @@
           </div>
           <div class="select-wrap vendor-select" id="vendor-wrap">
             <select id="vendor-filter" aria-label="按厂商筛选"></select>
-            <span class="select-chevron" data-icon="ChevronDown" aria-hidden="true"></span>
-          </div>
-          <div class="select-wrap category-select" id="category-wrap">
-            <select id="category-filter" aria-label="按分类筛选"></select>
             <span class="select-chevron" data-icon="ChevronDown" aria-hidden="true"></span>
           </div>
           <div class="select-wrap review-select" id="review-wrap" hidden>
@@ -133,6 +135,10 @@
     </div>
     <footer class="footer">
       <span>每日 AI 资讯</span><a class="plain-link" id="poster-archive" hidden>历史海报</a><span id="footer-scope"></span>
+      <details class="brand-credits" id="brand-credits" hidden>
+        <summary>图标来源</summary>
+        <div id="brand-credit-links"></div>
+      </details>
     </footer>
   </main>
   </div>
