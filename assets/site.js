@@ -7,6 +7,9 @@ const issueMap = new Map(data.issues.map(issue => [issue.date, issue]));
 const latestIssue = data.issues[0];
 const archiveMonths = new Set(data.issues.map(issue => issue.date.slice(0, 7)));
 const eventMap = new Map(data.news.map(item => [item.id, item]));
+const gameTopic = data.gameTopic;
+const monitorCatalog = data.monitorCatalog;
+const gameTabs = {featured:'重点动态', all:'全部动态', dossiers:'竞品案例'};
 const catMap = new Map(data.categories.map(category => [category.id, category]));
 const archiveCategoryCounts = new Map();
 for (const item of data.news) archiveCategoryCounts.set(item.category, (archiveCategoryCounts.get(item.category) || 0) + 1);
@@ -36,6 +39,7 @@ const aliases = new Map();
 const PAGE_SIZE = 24;
 const views = {
   brief: ['最新动态', ''],
+  ...(gameTopic ? {games:['AI+游戏', '游戏研发与产品观察']} : {}),
   news: ['最新动态', ''],
   capital: ['融资与并购', '产业动态'],
   products: ['产品与项目', '公司、模型与产品'],
@@ -57,7 +61,8 @@ const collections = {
   concepts: item => /基准|白皮书|论文|研究报告|评测框架|风险管理|安全榜|技术报告|架构详解/i.test(item.title),
 };
 const posterNames = {illustrated:'清新插画版', professional:'蓝绿专业版'};
-const filterKeys = ['q', 'issue', 'category', 'vendor', 'product', 'mode', 'span', 'month', 'catalog', 'profile', 'version', 'kind', 'page'];
+const filterKeys = ['q', 'issue', 'category', 'vendor', 'product', 'mode', 'span', 'month', 'catalog', 'profile', 'version', 'kind',
+  'gameTab', 'gameTrack', 'gameRole', 'sourceGroup', 'page'];
 let state, previousHash, readerOpener, currentOverlay;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const shanghaiCalendar = new Intl.DateTimeFormat('en-CA', {
@@ -109,6 +114,12 @@ for (const item of data.news) {
     catMap.get(item.category).label, ...companies.flatMap(company => [company.name, ...(company.aliases || [])]),
     ...item.products.map(product => product.name)].join(' '));
 }
+for (const item of gameTopic?.localEvents || []) {
+  item.vendors = [normalize(item.vendor)];
+  item.products = [];
+  item.searchText = normalize([item.title, item.body, item.vendor, item.product, item.category].join(' '));
+  eventMap.set(item.id, item);
+}
 const products = new Set(data.news.map(item => item.product).filter(Boolean));
 const allProducts = Array.from(profiles.values()).filter(entry => entry.kind === 'product').sort((a, b) =>
   (b.rows[0]?.issue || '').localeCompare(a.rows[0]?.issue || '') || collator.compare(a.name, b.name));
@@ -148,7 +159,7 @@ function currentRoute() {
   const [requestedView, search] = location.hash.slice(1).split('?');
   const params = new URLSearchParams(search || '');
   const find = (key, registry) => registry.has(params.get(key)) ? params.get(key) : '';
-  const view = Object.hasOwn(views, requestedView) ? requestedView : 'brief';
+  const view = Object.hasOwn(views, requestedView) ? requestedView : monitorCatalog ? 'games' : 'brief';
   const requestedVendor = params.get('vendor') || '';
   const vendor = normalize(aliases.get(normalize(requestedVendor))?.name || requestedVendor);
   const entry = profiles.get(params.get('profile'));
@@ -173,6 +184,10 @@ function currentRoute() {
     version: view === 'products' && entry?.kind === 'product'
       && entry.rows.some(row => row.product === params.get('version')) ? params.get('version') : '',
     kind: view === 'reviews' && Object.hasOwn(reviewKinds, params.get('kind')) ? params.get('kind') : '',
+    gameTab: view === 'games' && Object.hasOwn(gameTabs, params.get('gameTab')) ? params.get('gameTab') : '',
+    gameTrack: view === 'games' && Object.hasOwn(gameTopic?.tracks || {}, params.get('gameTrack')) ? params.get('gameTrack') : '',
+    gameRole: view === 'games' && gameTopic?.roles.includes(params.get('gameRole')) ? params.get('gameRole') : '',
+    sourceGroup: view === 'watch' && Object.hasOwn(monitorCatalog?.groups || {}, params.get('sourceGroup')) ? params.get('sourceGroup') : '',
     page: Number.isInteger(page) && page > 0 && page <= 100 ? page : 1,
     event: find('event', eventMap),
     poster: params.get('poster') || '',
@@ -252,7 +267,7 @@ function meta(item, includeDate = false) {
   </div>`;
 }
 
-function newsRow(item) {
+function newsRow(item, topic) {
   const detail = esc(eventRoute(item));
   return `<article class="story" data-event-id="${item.id}">
     ${eventVisual(item)}
@@ -260,11 +275,12 @@ function newsRow(item) {
       ${meta(item, true)}
       <h3><a href="${detail}" data-overlay>${esc(item.title)}</a></h3>
       <p class="excerpt">${esc(item.change || item.body.replace(/\s+/g, ' '))}</p>
+      ${topic ? `<p class="topic-angle"><strong>${esc(gameTopic.tracks[topic.track])}</strong> ${esc(topic.angle)}</p>` : ''}
       <div class="story-links">
         <a class="plain-link" href="${detail}" data-overlay>阅读全文</a>
         ${item.products.filter(product => product.key !== state.profile).map(product =>
           `<a class="plain-link" href="${esc(profileRoute(product))}">${esc(product.name)}档案</a>`).join('')}
-        ${sourceLink(item)}
+        ${sourceLink(item) || externalLink(topic?.evidence, '项目仓库')}
       </div>
     </div>
   </article>`;
@@ -284,7 +300,7 @@ function moreButton(total) {
 }
 
 function renderNews(rows) {
-  return rows.length ? `<div class="story-list">${rows.slice(0, state.page * PAGE_SIZE).map(newsRow).join('')}</div>${moreButton(rows.length)}` : emptyState();
+  return rows.length ? `<div class="story-list">${rows.slice(0, state.page * PAGE_SIZE).map(item => newsRow(item)).join('')}</div>${moreButton(rows.length)}` : emptyState();
 }
 
 function storyFigure(item, compact = false) {
@@ -542,6 +558,7 @@ function renderReviews() {
 }
 
 function renderSources() {
+  if (monitorCatalog) return renderMonitorCatalog();
   const rows = data.sourceCatalog.filter(item => queried([item.name, item.kind, item.focus].join(' ')));
   $('result-count').textContent = rows.length + ' 个信源';
   const columns = ['来源', '类型', '跟进范围', '公开入口'];
@@ -553,6 +570,61 @@ function renderSources() {
         esc(item.kind), esc(item.focus), externalLink(item.url, '打开公开来源')];
       return `<tr>${cells.map((cell, i) => `<td data-label="${columns[i]}">${cell}</td>`).join('')}</tr>`;
     }).join('')}</tbody></table></div>` : emptyState('信源');
+}
+
+function labeledSelect(id, label, value, choices) {
+  return `<label class="topic-select" for="${id}"><span>${esc(label)}</span>
+    <select id="${id}">${choices.map(([key, name]) =>
+      `<option value="${esc(key)}"${key === value ? ' selected' : ''}>${esc(name)}</option>`).join('')}</select></label>`;
+}
+
+function renderMonitorCatalog() {
+  const {groups, rows, wechatVersion} = monitorCatalog;
+  const chosen = rows.filter(item => (!state.sourceGroup || item.group === state.sourceGroup)
+    && queried([item.name, groups[item.group], item.focus, item.status, item.priority].join(' ')));
+  $('result-count').textContent = `${chosen.length}／${rows.length} 个信源`;
+  const picks = labeledSelect('source-group', '信源类型', state.sourceGroup, [['', '全部类型'], ...Object.entries(groups)]);
+  const labels = ['信源', '类型', '跟进范围', '安排与状态', '入口'];
+  return `<div class="topic-toolbar">${picks}
+    <span class="topic-context">${rows.filter(row => row.group === 'wechat').length} 个旧公众号 · ${esc(wechatVersion)} · 未接通自动采集</span>
+    <a class="plain-link topic-source-entry" href="monitor-sources.json" download>${icon('Download')}导出信源</a></div>${
+    chosen.length ? `<div class="table-frame source-table"><table class="registry-table">
+      <thead><tr>${labels.map(label => `<th scope="col">${label}</th>`).join('')}</tr></thead>
+      <tbody>${chosen.slice(0, state.page * PAGE_SIZE).map(item => {
+        const cells = [esc(item.name), esc(groups[item.group]), esc(item.focus),
+          `${esc(item.priority)}<small>${esc(item.status)}</small>`, item.url ? externalLink(item.url, '公开入口') : '仅登记'];
+        return `<tr>${cells.map((cell, i) => `<td data-label="${labels[i]}">${cell}</td>`).join('')}</tr>`;
+      }).join('')}</tbody></table></div>${moreButton(chosen.length)}` : emptyState('信源')}`;
+}
+
+function renderGameTopic() {
+  const {tracks, roles, dossiers, entries} = gameTopic;
+  const mode = state.gameTab || 'featured';
+  const filtered = entries.filter(row => (mode === 'dossiers' || !row.caseStudy)
+    && (mode !== 'featured' || row.featured)
+    && (!state.gameTrack || row.track === state.gameTrack)
+    && (!state.gameRole || row.roles.includes(state.gameRole))
+    && queried([eventMap.get(row.id).searchText, row.angle, tracks[row.track], ...row.roles].join(' ')))
+    .sort((a, b) => {
+      const first = eventMap.get(a.id), second = eventMap.get(b.id);
+      return (second.eventDate || second.issue).localeCompare(first.eventDate || first.issue);
+    });
+  $('result-count').textContent = `${filtered.length} 条${mode === 'dossiers' ? '竞品资料' : '专题动态'}`;
+  const buttons = Object.entries(gameTabs).map(([key, label]) =>
+    `<button type="button" data-game-tab="${key}" aria-pressed="${key === mode}">${label}</button>`).join('');
+  const list = rows => `<div class="story-list">${rows.map(row => newsRow(eventMap.get(row.id), row)).join('')}</div>`;
+  const body = !filtered.length ? emptyState(mode === 'dossiers' ? '竞品案例' : '专题动态') : mode === 'dossiers' ? dossiers.map(record => {
+    const items = filtered.filter(row => row.dossier === record.id);
+    return items.length ? `<section class="profile-section topic-dossier">
+      <div class="section-heading"><h3>${esc(record.name)}</h3><span>${items.length} 条</span></div>
+      <p class="topic-context">${esc(record.note)}</p>${list(items)}</section>` : '';
+  }).join('') : list(filtered.slice(0, state.page * PAGE_SIZE)) + moreButton(filtered.length);
+  return `<div class="topic-toolbar game-toolbar">
+    <div class="mode-picker" role="group" aria-label="专题视图">${buttons}</div>
+    ${labeledSelect('game-track', '领域', state.gameTrack, [['', '全部领域'], ...Object.entries(tracks)])}
+    ${labeledSelect('game-role', '岗位', state.gameRole, [['', '综合'], ...roles.map(role => [role, role])])}
+    ${monitorCatalog ? '<a class="plain-link topic-source-entry" href="#watch">监控信源</a>' : ''}
+  </div>${body}`;
 }
 
 function renderEvaluation() {
@@ -677,7 +749,8 @@ function renderArchive() {
 }
 
 function clearButtonVisible() {
-  return !!(state.q || state.issue || state.category || state.vendor || state.product || state.kind);
+  return !!(state.q || state.issue || state.category || state.vendor || state.product || state.kind
+    || state.gameTrack || state.gameRole || state.sourceGroup);
 }
 
 function render() {
@@ -685,6 +758,7 @@ function render() {
   const isFeed = onFeed(state.view), isArchive = state.view === 'archive';
   const isCollection = Object.hasOwn(collections, state.view);
   const isSources = state.view === 'watch', isPlan = state.view === 'plan';
+  const isGames = state.view === 'games';
   const isKnowledge = state.view === 'knowledge', isAsk = state.view === 'ask';
   const isCatalog = state.view === 'products', isReviews = state.view === 'reviews';
   const canFilterNews = isFeed || isCollection;
@@ -714,7 +788,8 @@ function render() {
   $('review-wrap').hidden = !isReviews;
   $('clear-filters').hidden = !clearButtonVisible();
   $('clear-search').hidden = !state.q;
-  const searchLabel = isReviews ? '搜索测评、作者或版本' : isSources ? '搜索信源或关注范围' : isCatalog ? '搜索公司、模型或产品' : '搜索资讯、厂商或产品';
+  const searchLabel = isReviews ? '搜索测评、作者或版本' : isSources ? '搜索信源或关注范围'
+    : isGames ? '搜索游戏、工具或厂商' : isCatalog ? '搜索公司、模型或产品' : '搜索资讯、厂商或产品';
   $('search').placeholder = searchLabel;
   $('search').setAttribute('aria-label', searchLabel);
   if ($('search').value !== state.q) $('search').value = state.q;
@@ -752,6 +827,8 @@ function render() {
     $('results').innerHTML = renderReviews();
   } else if (isSources) {
     $('results').innerHTML = renderSources();
+  } else if (isGames) {
+    $('results').innerHTML = renderGameTopic();
   } else if (isPlan) {
     $('results').innerHTML = renderEvaluation();
   } else if (isKnowledge || isAsk) {
@@ -767,14 +844,14 @@ function render() {
 }
 
 function eventDetails(item) {
-  const source = sourceLink(item);
+  const source = item.references ? item.references.map(ref => externalLink(ref.url, ref.label)).join('') : sourceLink(item);
   return `<article class="detail">
     ${meta(item)}
     <h2 id="reader-title">${esc(item.title)}</h2>
     <dl class="detail-meta">
       ${item.eventDate ? `<dt>事件日期</dt><dd>${time(item.eventDate, true)} · ${externalLink(item.dateBasis.url, item.dateBasis.label)}</dd>` : ''}
       <dt>收录日期</dt><dd>${time(item.collectedOn || item.issue, true)}</dd>
-      ${item.collectedOn && item.collectedOn !== item.issue ? `<dt>归档期次</dt><dd>${time(item.issue, true)}</dd>` : ''}
+      ${item.issue && item.collectedOn && item.collectedOn !== item.issue ? `<dt>归档期次</dt><dd>${time(item.issue, true)}</dd>` : ''}
       <dt>AI 分类</dt><dd>${esc(item.category)}</dd>
       ${item.vendor ? `<dt>厂商</dt><dd>${esc(item.vendor)}</dd>` : ''}
       ${item.product ? `<dt>产品</dt><dd>${esc(item.product)}${item.products.map(product =>
@@ -880,11 +957,12 @@ async function copyEdition() {
 
 function bind() {
   for (const element of document.querySelectorAll('[data-icon]')) element.innerHTML = icon(element.dataset.icon);
-  $('edition-status').textContent = data.review ? '待审核预览' : '最新收录';
+  $('game-nav').hidden = !gameTopic;
+  $('edition-status').textContent = monitorCatalog ? '本地预览' : data.review ? '待审核预览' : '最新收录';
   $('latest-date').dateTime = latestIssue.date;
   $('latest-date').textContent = fullDate(latestIssue.date);
   $('sidebar-date').textContent = dateLabel(latestIssue.date);
-  $('footer-scope').textContent = data.review ? '仅供本地审核' : '更新至 ' + fullDate(latestIssue.date);
+  $('footer-scope').textContent = monitorCatalog || data.review ? '仅供本地审核' : '更新至 ' + fullDate(latestIssue.date);
   $('archive-total').textContent = `档案 ${data.issues.length} 期 · ${data.news.length} 条`;
   const credits = Object.values(branding.icons).filter(mark => mark.credit);
   $('brand-credits').hidden = !credits.length;
@@ -908,7 +986,7 @@ function bind() {
   for (const [id, key] of [['issue-filter','issue'], ['vendor-filter','vendor'], ['review-kind','kind']]) {
     $(id).addEventListener('change', event => setFilters({[key]:event.target.value}));
   }
-  const reset = () => change(state.view, {mode:state.mode, span:state.span, catalog:state.catalog});
+  const reset = () => change(state.view, {mode:state.mode, span:state.span, catalog:state.catalog, gameTab:state.gameTab});
   $('clear-filters').addEventListener('click', reset);
   $('close-dialog').addEventListener('click', dismiss);
   $('nav-toggle').addEventListener('click', () => setNav($('nav-toggle').getAttribute('aria-expanded') !== 'true'));
@@ -930,6 +1008,13 @@ function bind() {
     } else if (event.target.id === 'profile-version') {
       setFilters({version:event.target.value});
       $('profile-version')?.focus({preventScroll:true});
+    } else {
+      const fields = {'game-track':'gameTrack', 'game-role':'gameRole', 'source-group':'sourceGroup'};
+      const field = fields[event.target.id];
+      if (field) {
+        setFilters({[field]:event.target.value});
+        $(event.target.id)?.focus({preventScroll:true});
+      }
     }
   });
   $('reader-dialog').addEventListener('cancel', event => {event.preventDefault(); dismiss();});
@@ -960,6 +1045,10 @@ function bind() {
     }
     if (button?.hasAttribute('data-catalog')) {
       setFilters({catalog:button.dataset.catalog, ...(button.dataset.catalog === 'focus' ? {vendor:''} : {})});
+    }
+    if (button?.hasAttribute('data-game-tab')) {
+      setFilters({gameTab:button.dataset.gameTab});
+      document.querySelector(`[data-game-tab="${button.dataset.gameTab}"]`)?.focus({preventScroll:true});
     }
     if (button?.hasAttribute('data-category')) {
       const id = button.dataset.category;
