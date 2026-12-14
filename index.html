@@ -25,12 +25,13 @@
         <div class="nav-group">
           <h2>动态</h2>
           <a href="#brief" data-view-link="brief"><span data-icon="Newspaper" aria-hidden="true"></span>今日速览</a>
-          <a href="#games" data-view-link="games" id="game-nav" hidden><span data-icon="LayoutGrid" aria-hidden="true"></span>AI+游戏</a>
+          <a href="#games" data-view-link="games" id="game-nav" hidden><span data-icon="Gamepad2" aria-hidden="true"></span>AI+游戏</a>
           <a href="#capital" data-view-link="capital"><span data-icon="ChartNoAxesColumnIncreasing" aria-hidden="true"></span>融资与并购</a>
         </div>
         <div class="nav-group">
           <h2>研究资料</h2>
-          <a href="#products" data-view-link="products"><span data-icon="Box" aria-hidden="true"></span>产品与项目</a>
+          <a href="#products" data-view-link="products"><span data-icon="Star" aria-hidden="true"></span>重点关注</a>
+          <a href="#products?catalog=all" data-view-link="products" data-catalog-view="all"><span data-icon="Box" aria-hidden="true"></span>产品与项目</a>
           <a href="#cases" data-view-link="cases"><span data-icon="LayoutGrid" aria-hidden="true"></span>应用案例</a>
           <a href="#reviews" data-view-link="reviews"><span data-icon="BookOpen" aria-hidden="true"></span>测评与调研</a>
           <a href="#people" data-view-link="people"><span data-icon="UsersRound" aria-hidden="true"></span>团队与人物</a>
@@ -45,47 +46,47 @@
           <a href="#plan" data-view-link="plan">应用与评估</a>
         </details>
       </nav>
-      <div class="sidebar-footer">每日 AI 资讯<span id="sidebar-date"></span></div>
+      <div class="sidebar-footer"><a href="#archive" data-view-link="archive"><span data-icon="History" aria-hidden="true"></span><span id="archive-total"></span></a></div>
     </aside>
 
   <main class="shell" id="main-content" tabindex="-1">
     <header class="global-tools">
-      <a class="outline-link global-entry" href="#knowledge"><span data-icon="LibraryBig" aria-hidden="true"></span>知识库</a>
-      <a class="outline-link global-entry" href="#ask">问知识库</a>
+      <div class="site-heading">
+        <h1 id="section-title">今日速览</h1>
+        <div class="update-stamp"><time id="latest-date"></time><span id="edition-status"></span></div>
+      </div>
       <form class="search-box global-search" id="global-search" role="search">
         <button class="icon-button global-submit" type="submit" aria-label="全站搜索" title="全站搜索"><span data-icon="Search" aria-hidden="true"></span></button>
         <input id="global-query" type="search" placeholder="搜索动态、公司、模型或测评" aria-label="搜索全站" autocomplete="off" maxlength="160">
       </form>
-    </header>
-    <header class="site-heading">
-      <h1>每日 AI 资讯<span>行业观察</span></h1>
-      <div class="update-stamp"><span id="edition-status">最新收录</span><time id="latest-date"></time></div>
+      <a class="outline-link global-entry" href="#knowledge"><span data-icon="LibraryBig" aria-hidden="true"></span>知识库</a>
+      <a class="outline-link global-entry ask-entry" href="#ask"><span data-icon="MessagesSquare" aria-hidden="true"></span>问知识库</a>
     </header>
 
     <div id="brief-feature" class="brief-feature" hidden></div>
     <div class="workspace" id="workspace" data-view="brief">
       <section class="reader" aria-label="阅读区">
         <div class="page-heading">
-          <div><div class="eyebrow" id="page-kicker"></div><h2 id="page-title">最新动态</h2></div>
+          <div class="page-name"><div><div class="eyebrow" id="page-kicker"></div><h2 id="page-title">最新动态</h2></div>
+            <span class="edition-count" id="edition-count" aria-live="polite"></span>
+          </div>
           <div class="edition-meta">
             <span class="edition-range" id="edition-range"></span>
-            <span class="edition-count" id="edition-count"></span>
             <div class="mode-picker" id="mode-picker" role="group" aria-label="资讯范围" hidden>
               <button type="button" data-mode="all" aria-pressed="true">全部动态</button>
               <button type="button" data-mode="recommended" aria-pressed="false">重点推荐</button>
             </div>
+            <div class="time-bar" id="time-bar" hidden>
+              <div class="mode-picker" id="time-picker" role="group" aria-label="时间范围">
+                <button type="button" data-span="latest" aria-pressed="true">今日收录</button>
+                <button type="button" data-span="7" aria-pressed="false">近7天</button>
+                <button type="button" data-span="30" aria-pressed="false">近30天</button>
+                <button type="button" data-span="all" aria-pressed="false">全部历史</button>
+              </div>
+            </div>
           </div>
         </div>
         <div class="filter-panel" id="filters" role="group" aria-label="筛选内容">
-          <div class="time-bar" id="time-bar" hidden>
-            <div class="mode-picker" id="time-picker" role="group" aria-label="时间范围">
-              <button type="button" data-span="7" aria-pressed="true">近7天</button>
-              <button type="button" data-span="30" aria-pressed="false">近30天</button>
-              <button type="button" data-span="all" aria-pressed="false">全部历史</button>
-            </div>
-            <span class="archive-total" id="archive-total"></span>
-            <a class="plain-link follow-entry" href="#products">重点关注</a>
-          </div>
           <div class="category-panel" id="categories" role="group" aria-label="资讯分类" hidden>
             <div class="categories" id="category-chips"></div>
             <details class="more-categories" id="more-categories">
@@ -94,7 +95,7 @@
             </details>
           </div>
           <details class="more-filters" id="more-filters" open>
-          <summary id="more-filters-label">更多筛选<span data-icon="ChevronDown" aria-hidden="true"></span></summary>
+          <summary id="more-filters-label"><span data-icon="SlidersHorizontal" aria-hidden="true"></span>筛选<span data-icon="ChevronDown" aria-hidden="true"></span></summary>
           <div class="filters" id="filter-fields">
           <div class="search-box">
             <span data-icon="Search" aria-hidden="true"></span>
