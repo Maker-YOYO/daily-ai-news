@@ -58,7 +58,7 @@ const collections = {
   people: item => /离职|卸任|辞任|出任|任命|高管变动|CEO.{0,6}交接|加入.{0,8}(团队|实验室)/i.test(item.title),
   concepts: item => /基准|白皮书|论文|研究报告|评测框架|风险管理|安全榜|技术报告|架构详解/i.test(item.title),
 };
-const posterNames = {illustrated:'清新插画版', professional:'蓝绿专业版'};
+const posterNames = {illustrated:'清新插画版', professional:'蓝绿专业版', 'page-1':'第 1 张', 'page-2':'第 2 张', 'page-3':'第 3 张'};
 const filterKeys = ['q', 'issue', 'category', 'vendor', 'product', 'mode', 'span', 'month', 'catalog', 'profile', 'version', 'kind',
   'gameTab', 'gameTrack', 'gameRole', 'sourceGroup', 'page'];
 let state, previousHash, readerOpener, currentOverlay;
@@ -350,7 +350,7 @@ function renderFeature() {
       <div class="feature-heading">
         <h2 id="brief-title">今日重点</h2>
         <div class="daily-tools">
-          ${poster ? `<a class="daily-art" href="${esc(posterRoute(latestIssue, poster))}" data-overlay>${icon('Image')}今日图文</a>` : ''}
+          ${poster ? `<a class="daily-art" href="${esc(posterRoute(latestIssue, poster))}" data-overlay>${icon('Image')}今日图文${poster === 'page-1' ? ' · ' + Object.keys(latestIssue.posters).length + ' 张' : ''}</a>` : ''}
           ${iconControl('Copy', '复制今日重点', 'data-copy-edition')}<span id="copy-status" role="status"></span>
         </div>
       </div>
@@ -468,9 +468,12 @@ function posterCover(issue) {
   </a>`;
 }
 
-function posterActions(issue, compact = false) {
-  return Object.keys(issue.posters).map(kind => `<a class="outline-link" href="${esc(posterRoute(issue, kind))}" data-overlay>
-    ${icon('Image')}${compact ? (kind === 'illustrated' ? '插画版' : '专业版') : posterNames[kind]}</a>`).join('');
+function posterActions(issue, compact = false, active = '') {
+  return Object.keys(issue.posters).map(kind => {
+    const label = compact && !kind.startsWith('page-') ? (kind === 'illustrated' ? '插画版' : '专业版') : posterNames[kind];
+    return `<a class="outline-link" href="${esc(posterRoute(issue, kind))}" data-overlay${kind === active ? ' aria-current="page"' : ''}>
+      ${icon('Image')}${label}</a>`;
+  }).join('');
 }
 
 function catalogMatch(entry) {
@@ -884,9 +887,13 @@ function eventDetails(item) {
 function posterDetails(issue, kind) {
   const path = esc(issue.posters[kind]);
   const title = dateLabel(issue.date) + '日报 · ' + posterNames[kind];
+  const pages = kind.startsWith('page-')
+    ? `<nav class="poster-actions" aria-label="本期图文">${posterActions(issue, false, kind)}</nav>` : '';
   return `<div class="poster-detail">
     <h2 id="reader-title">${esc(title)}</h2>
+    ${pages}
     <img src="${path}" alt="${esc(title)}海报">
+    ${pages}
     <a class="outline-link" href="${path}" target="_blank" rel="noopener noreferrer">${icon('Image')}打开原尺寸</a>
   </div>`;
 }
@@ -1086,8 +1093,12 @@ function bind() {
     const link = event.target.closest('a[data-overlay]');
     if (link && !event.ctrlKey && !event.metaKey && !event.altKey && !event.shiftKey && event.button === 0) {
       event.preventDefault();
-      readerOpener = link;
-      history.pushState({dailyNewsOverlay:true}, '', link.getAttribute('href'));
+      if (link.closest('.poster-detail')) {
+        history.replaceState(history.state, '', link.getAttribute('href'));
+      } else {
+        readerOpener = link;
+        history.pushState({dailyNewsOverlay:true}, '', link.getAttribute('href'));
+      }
       sync();
     }
   });

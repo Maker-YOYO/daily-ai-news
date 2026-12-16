@@ -384,6 +384,10 @@ input::-webkit-search-cancel-button { display: none; }
 .poster-detail h2 { font-size: 1.18rem; margin: .2rem 0 .65rem; }
 .poster-detail img { display: block; max-width: 100%; width: auto; height: auto; margin: 0 auto; border-radius: 4px; }
 .poster-detail .outline-link { margin-block: .7rem .1rem; }
+.poster-detail .poster-actions { margin: .5rem 0; justify-content: center; gap: .35rem; }
+.poster-detail .poster-actions .outline-link { margin: 0; min-height: 2.5rem; padding: .35rem .65rem; }
+.poster-detail .poster-actions svg { display: none; }
+.poster-detail .poster-actions [aria-current="page"] { color: white; background: var(--accent-deep); }
 .reader-dialog.image-reader { width: min(70rem, calc(100% - 2rem)); }
 .feature-zoom img { width: 100%; max-height: 70dvh; object-fit: contain; }
 .feature-zoom .story-links { align-items: center; }
