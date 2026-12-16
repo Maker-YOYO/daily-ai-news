@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <title>AI 前瞻 · 每日 AI 资讯</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="../assets/news-data.js"></script>
+  <script defer src="outlook.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">跳到正文</a>
+  <header class="top"><div class="wrap bar">
+    <a class="home" href="../index.html#brief" aria-label="返回每日 AI 资讯" title="返回每日 AI 资讯"><span data-i="left"></span>每日 AI 资讯</a>
+    <a class="logo" href="#agenda" aria-label="AI 前瞻首页"><img src="mark.svg" width="36" height="36" alt="">AI 前瞻</a>
+    <nav id="nav" aria-label="主导航"></nav>
+    <div class="tools">
+      <label class="search"><span data-i="search"></span><input type="search" placeholder="搜索产品、厂商、事件" aria-label="搜索产品、厂商、事件" maxlength="80" autocomplete="off" id="query"><kbd>/</kbd></label>
+      <button class="icononly mobsearch" data-do="focus" aria-label="搜索" data-i="search"></button>
+      <button class="saved" data-do="saved" aria-label="我的关注"><span data-i="bookmark"></span><span>我的关注</span><b id="saved-count" hidden></b></button>
+    </div>
+  </div></header>
+  <main id="content" class="wrap" tabindex="-1"></main>
+  <footer class="wrap"><span>每日 AI 资讯<i></i>AI 前瞻</span><button data-do="about">数据与判断说明 <span data-i="info"></span></button></footer>
+  <dialog id="panel" aria-labelledby="panel-title"><div id="details"></div></dialog>
+  <div role="status" id="toast" hidden></div>
+  <noscript>请使用开启 JavaScript 的浏览器查看 AI 前瞻。</noscript>
+</body>
+</html>

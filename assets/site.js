@@ -9,7 +9,7 @@ const archiveMonths = new Set(data.issues.map(issue => issue.date.slice(0, 7)));
 const eventMap = new Map(data.news.map(item => [item.id, item]));
 const gameTopic = data.gameTopic;
 const monitorCatalog = data.monitorCatalog;
-const gameTabs = {featured:'重点动态', all:'全部动态', dossiers:'竞品案例'};
+const gameTabs = {featured:'重点动态', week:'本周收录', all:'全部动态', dossiers:'竞品案例'};
 const catMap = new Map(data.categories.map(category => [category.id, category]));
 const archiveCategoryCounts = new Map();
 for (const item of data.news) archiveCategoryCounts.set(item.category, (archiveCategoryCounts.get(item.category) || 0) + 1);
@@ -615,15 +615,23 @@ function renderMonitorCatalog() {
 function renderGameTopic() {
   const {tracks, roles, dossiers, entries} = gameTopic;
   const mode = state.gameTab || 'featured';
+  const today = shanghaiDay();
+  const start = new Date(today + 'T00:00:00Z');
+  start.setUTCDate(start.getUTCDate() - (start.getUTCDay() + 6) % 7);
+  const monday = start.toISOString().slice(0, 10);
+  const collected = item => item.issue || item.collectedOn;
+  const orderBy = item => mode === 'week' ? collected(item) : item.eventDate || collected(item);
   const filtered = entries.filter(row => (mode === 'dossiers' || !row.caseStudy)
     && (mode !== 'featured' || row.featured)
+    && (mode !== 'week' || (collected(eventMap.get(row.id)) >= monday && collected(eventMap.get(row.id)) <= today))
     && (!state.gameTrack || row.track === state.gameTrack)
     && (!state.gameRole || row.roles.includes(state.gameRole))
     && queried([eventMap.get(row.id).searchText, row.angle, tracks[row.track], ...row.roles].join(' ')))
     .sort((a, b) => {
       const first = eventMap.get(a.id), second = eventMap.get(b.id);
-      return (second.eventDate || second.issue).localeCompare(first.eventDate || first.issue);
+      return orderBy(second).localeCompare(orderBy(first));
     });
+  $('page-kicker').textContent = '专题更新 ' + fullDate(gameTopic.updatedOn);
   $('result-count').textContent = `${filtered.length} 条${mode === 'dossiers' ? '竞品资料' : '专题动态'}`;
   const buttons = Object.entries(gameTabs).map(([key, label]) =>
     `<button type="button" data-game-tab="${key}" aria-pressed="${key === mode}">${label}</button>`).join('');
@@ -638,6 +646,7 @@ function renderGameTopic() {
     <div class="mode-picker" role="group" aria-label="专题视图">${buttons}</div>
     ${labeledSelect('game-track', '领域', state.gameTrack, [['', '全部领域'], ...Object.entries(tracks)])}
     ${labeledSelect('game-role', '岗位', state.gameRole, [['', '综合'], ...roles.map(role => [role, role])])}
+    <a class="plain-link topic-source-entry" href="outlook/index.html#forecasts?topic=games">${icon('CalendarDays')}游戏预测</a>
     ${monitorCatalog ? '<a class="plain-link topic-source-entry" href="#watch">监控信源</a>' : ''}
   </div>${body}`;
 }

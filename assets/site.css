@@ -293,6 +293,7 @@ input::-webkit-search-cancel-button { display: none; }
 @media (max-width: 480px) {
   .game-toolbar .mode-picker { flex: 0 0 100%; }
   .game-toolbar .mode-picker button { flex: 1; padding-inline: .36rem; }
+  .game-toolbar .mode-picker { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
   .topic-toolbar .topic-source-entry { margin-inline-start: 0; }
 }
 .entity-link { color: var(--accent-deep); }
