@@ -1,0 +1,148 @@
+AI专项调研资讯 12/16
+一、Agent平台/应用/工作流
+1. 谷歌在四国推出新版 Gemini Agent，可在同一对话中跟进后台任务
+美国、加拿大、澳大利亚和韩国的用户可从 Gemini 应用的 Agent 标签进入持续对话。助手可结合 Gmail 和日历等信息处理行程与待办，在后台执行网页任务，购买等操作仍需用户确认。
+原文：https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/
+2. 美团 AI 浏览器 Tabbit 2.0 启用中文名“页问”，新增本地任务模式
+Tabbit 2.0 可在本机处理大文件，用户还可以通过“妙用”用自然语言搭建桌面小工具。此次更新同时推出全功能 Linux 客户端，支持定制首页和多账户数据隔离。
+原文：https://m.ithome.com/html/1041919.htm
+3. 腾讯 WorkBuddy 接入近 50 家 AI 创作工具
+Flova、开拍、LibTV、美图设计室等通过“Buddy 应用”接入 WorkBuddy，覆盖漫剧、短视频、有声播客和音乐等近 20 个内容品类。创作者可在同一工作台调用不同工具，完成分镜、画面和成片制作。
+原文：https://www.ithome.com/1/041/982.htm
+4. Google Flow 测试多镜头创作智能体，可统筹画面、旁白和配乐
+用户可先和智能体制定镜头清单，再逐步生成画面、添加旁白并匹配音乐，制作最长 60 秒的多镜头视频。首批面向符合条件、年满 18 岁的 Google AI Ultra 桌面网页用户开放，图像和视频生成仍消耗积分。
+原文：https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/
+
+二、多模态大模型
+1. 谷歌发布 Gemini Decision 2，支持对视频、音频和 PDF 批量打分
+开发者可一次传入文本、图像、音视频或 PDF 和多道固定问题，直接获得各选项的概率分数。模型已进入 Google AI Studio，在企业版 Gemini 公开预览。每百万输入 Token 收费 0.10 美元，不收输出 Token 费用。
+原文：https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/
+2. 英伟达开放 8B 决策模型 Nemotron 3.5 Decision
+开发者可预先定义工具、处理路径等选项，让模型直接判断并返回概率。智能体可以据此选择工具、筛选检索内容，或将置信度低的判断交给更大的模型或人工处理。英伟达提供 BF16 和 NVFP4 两种权重。
+原文：https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/
+3. 商汤发布 SenseNova 6.9 Flash，支持三维场景构建与代码生成视频
+模型可分析物体间的空间关系和视角变化，与 Blender 配合搭建三维场景。还可通过 Code2Video 用代码生成动态画面，制作交互演示。
+原文：https://www.sensetime.com/cn/news/sensenova-6-9-flash-launch-20261214-1902
+4. 阿里百炼国际部署新增 DeepSeek-V4.1-Flash-1214
+百炼在新加坡地域的国际部署列表中加入 DeepSeek-V4.1-Flash-1214，提供文本生成、深度思考和视觉理解，支持 1M 上下文及最高 384K 输出。
+原文：https://www.alibabacloud.com/help/zh/model-studio/newly-released-models
+5. Google AI Studio 移除 Gemini 4 Argon，API 请求自动转向 Carbon
+自 12 月 15 日起，Google AI Studio 不再提供 Gemini 4 Argon 选项。仍使用 gemini-4-argon 标识的 API 请求自动路由至 Gemini 4 Carbon，按 Carbon 费率计费。谷歌建议更新模型标识，也可按响应速度需求改用 Neon。
+原文：https://aistudio.google.com/docs/deprecations
+
+三、AI编程
+1. GitHub Copilot 可在云端操作桌面与浏览器，运行和调试应用
+用户可以在支持云会话的 Copilot 入口交代运行、测试或调试任务。Copilot 会在云端沙箱内操作桌面应用和预装浏览器，并可把交互过程的截图或视频交给用户复查，不必先在本机配置应用。
+原文：https://blog.github.com/changelog/2026-12-15-github-copilot-computer-use-available-on-linux-and-in-the-cloud-select-an-option/
+2. Claude 企业插件管理 API 正式开放
+企业管理员可将插件管理接入内部工具或发布流程，统一查询和发布插件、指定成员使用的版本、设置访问权限，并下载指定版本的文件进行审核。
+原文：https://claude.com/changelog/plugins-api-is-generally-available
+3. GitHub Copilot 正式接入 Kimi K3.1 Pro
+GitHub 通过 Fireworks AI 托管这款开放权重模型，按 GitHub AI Credits 计量。更新分批覆盖按用量计费的 Pro、Pro+、Max、Business 和 Enterprise 套餐。仍使用高级请求额度的年付订阅不在本次范围内。
+原文：https://blog.github.com/changelog/2026-12-15-kimi-k3-1-pro-is-now-available-in-github-copilot/
+4. GitHub Copilot 云端合并工具可处理人工评审反馈和代码扫描提醒
+云端 Agent Merge 可跟进人工或 Copilot 提出的修改意见，组织可以跨仓库启用。代码评审的 Adaptive 和 Max 档正式开放，Adaptive 会按改动复杂度与风险选档。自动化流程可跨仓库复制，拉取请求新增支持交互式演示的 Artifacts 预览页。
+原文：https://blog.github.com/changelog/2026-12-15-agent-merge-in-the-cloud-adds-review-fixes-and-easier-rollout-at-scale/
+5. GitHub 邀请开发者试用人机协作空间 Noodles
+团队可在代码仓库旁整理笔记、原型、白板、决策和检查清单，让开发者与编程智能体共享项目背景，保留讨论和决策依据。Noodles 目前处于邀请制技术预览阶段。
+原文：https://blog.github.com/changelog/2026-12-15-github-noodles-in-technical-preview/
+6. GitHub Copilot 在多数入口停用五款旧模型
+GitHub 自 12 月 14 日起在多数 Copilot 场景停用 Claude Fable 5、Haiku 4.5、Gemini 3.8 Flash、Gemini 4 Argon 和 Grok 4.6。个人年付订阅仍可使用 Haiku 4.5。Kimi K3 的停用日期另定为 12 月 18 日。
+原文：https://blog.github.com/changelog/2026-12-15-github-copilot-models-deprecated-on-december-14-2026/
+7. Qwen Code 更新至 v0.30.3，新增会话内分支操作和重复调用重试
+最新版本可从会话中的拉取请求卡片更新分支，在提供方拒绝重复工具调用时自动压缩一次上下文并重试。此前两个补丁还加入多会话监看、消息朗读和高对比度模式。
+原文：https://github.com/QwenLM/qwen-code/releases/tag/v0.30.3
+8. 千问发布电脑操作驱动 cua-driver-rs v0.33.0，提供三系统预编译包
+新版本提供 macOS 通用二进制包及应用、Linux 和 Windows 的 x86_64 与 ARM64 构建。macOS 构建已签名和公证，Linux 与 Windows 包未签名，Windows 部署还需按发布说明处理签名与信任。
+原文：https://github.com/QwenLM/open-computer-use/releases/tag/cua-driver-rs-v0.33.0
+9. Meesho 披露 AI 代码评审流程，只自动批准低风险且无遗留意见的改动
+Meesho 使用 GPT-6.1 Sol 和 Codex SDK 构建 mReview，检查代码缺陷并评估每次合并请求的风险。只有风险评级低、所有评审意见均已解决的请求才可自动批准，涉及其他服务等风险较高的改动转交工程师。
+原文：https://openai.com/business/customer-stories/meesho-code-review-codex
+10. Unity MCP 测试分支加入 MiniMax Code 客户端配置
+CoplayDev 将 MiniMax Code 加入 Unity MCP 支持的客户端配置流程。开发者可用配置器写入连接信息，重启客户端后检查连接。该改动已合入 beta 分支，尚未作为稳定版发布。
+原文：https://github.com/CoplayDev/unity-mcp/pull/1535
+
+四、AI应用
+1. Apple 智能面向中国用户推出首批功能，接入千问
+苹果在符合条件的 iPhone、iPad 和 Mac 上推出首批 Apple 智能功能，包括实时翻译、照片消除和视觉智能。用户可在 Siri、写作工具及视觉智能中使用千问进行文本和图像理解。本次更新不包含新一代 Siri AI。
+原文：https://www.apple.com.cn/newsroom/2026/12/apple-intelligence-features-are-available-to-users-in-china/
+2. Gemini Live 可在挂断后继续处理任务，支持跨应用整理资料
+用户在语音对话中可以展示相机画面或共享屏幕，让 Gemini 将信息整理进 Google 文档和表格。挂断或锁屏后，已交代的任务仍能在后台继续执行。更新在 Android 和 iOS 上免费分批推送，覆盖 70 多种语言。
+原文：https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/
+3. Claude Design 并入 Claude 对话，独立站点关闭
+用户可以从任意 Claude 对话、Claude Code 或 Artifacts 页面开始设计，新设计会在完整画布中打开。原先的独立设计站点于 12 月 14 日关闭，设计过程可以直接沿用对话上下文。
+原文：https://claude.com/changelog/claude-design-built-into-claude
+4. Claude 测试将已有对话移入私人项目
+使用新版 Projects 的 Pro、Max 和 Ultra 用户可从对话菜单选择目标私人项目，将自己的聊天记录移入。该功能仍处于测试阶段，移动后不能撤销。
+原文：https://claude.com/changelog/move-chats-into-projects
+
+五、AI视频生成
+1. 爱诗科技发布 PixVerse V7，测试单次生成 60 秒原生音视频
+V7 测试模式可一次生成最长 60 秒的连续视频和同步音频，单次生成最多可包含 40 个镜头，最高直接输出 2K。创作者可在提示词里按 0.1 秒的粒度指定动作或镜头变化的时间。
+原文：https://pixverse.ai/en/blog/pixverse-unveils-v7
+2. 即梦 AI 接入可灵 4.5 Preview，支持先做样片再生成高清成片
+用户可在即梦选择可灵 4.5 预览版，单次生成最长 45 秒的视频。样片模式可先用 480p 验证动作、叙事和运镜，再生成 1080p 成片。新版也改进了多语种口型与语音同步。
+原文：https://www.sina.cn/news/detail/5376163234976382.html
+
+六、3D模型
+1. 腾讯混元上线 Hy3D 3.6 flash，20 秒生成三维几何模型
+腾讯公布的生成耗时为几何模型约 20 秒、纹理约 60 秒。与 Hy3D 3.6 相比，单图或多图生成几何模型时，调用成本可节省 60%。极速版接口支持提交生成任务并查询结果。
+原文：https://cloud.tencent.com/document/product/1823/142355
+2. Seed3D 3.0 在即梦上线，支持对模型部件单独精修
+创作者可在保留模型整体结构的同时反复调整局部细节。Seed 团队披露，模型最高支持 4K 几何分辨率和 8K 纹理分辨率，可按制作阶段选择精度。火山引擎 API 仍在后续计划中。
+原文：https://seed.bytedance.com/zh/blog/introducing-seed3d-3-0-finer-detail-more-control
+
+七、TTS/声音克隆/音效音乐
+1. 谷歌推出 Lyria 4，支持分轨修改和保留旋律的歌词翻译
+创作者可以上传参考音频，把哼唱转成器乐段落，单独修改指定音轨，或在保留旋律的情况下翻译歌词。谷歌开始在 Flow Music、Gemini API、Google AI Studio 和 Gemini 应用中向符合条件的 Ultra 订阅用户推送。
+原文：https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/
+2. 腾讯混元发布 Hy ASR 3.0，覆盖九大汉语方言区
+混元 ASR 3.0 支持普通话、英语和多方言混合识别，其中官话覆盖八个次片区。腾讯云正式版实时接口可以接收上下文和热词，边听边返回转写结果，适用于实时字幕、语音输入和助手指令识别。
+原文：https://cloud.tencent.com/document/product/1093/135476
+
+八、智能办公
+1. Claude Enterprise 测试根据首条消息自动选择模型
+符合条件的企业管理员可开启 Auto。系统根据新对话的第一条消息在 Haiku 5.5、Sonnet 5.5 和 Opus 5.5 中选择模型，并设定推理投入。成员仍可手动切换。
+原文：https://claude.com/changelog/auto-model-router-beta
+
+九、AI穿戴设备
+1. LetinAR预告超轻薄双目全彩AI眼镜光学模组Letinus
+12月15日发布新闻稿，宣布将在CES 2027展示Letinus双目全彩光学模组，采用PinTILT聚合物镜片与Micro-OLED微显示技术，在接近日常眼镜的形态下实现双目全彩显示。厂商将其定位为超轻薄AI眼镜光学解决方案。计划于2027年1月6—9日展示。
+原文：https://www.prnewswire.com/news-releases/letinar-to-debut-letinus-worlds-thinnest-and-lightest-full-color-polymer-optics-for-ai-glasses-at-ces-2027-302966487.html
+
+十、机器人/具身
+1. Hugging Face推进消费级双足机器人Microduck交付
+Microduck为面向消费者及开发者的小型双足机器人，高约25cm，支持行走、互动及可编程动作，提供开放软件开发生态。12月14日行业报道显示产品已开始发货，12月15日Pollen Robotics发布游戏手柄配对教程，展示NFC配对功能。产品售价： 此前公布USD 399（约人民币2676元）。
+原文：https://pollen-robotics.com/microduck/press-kit/
+2. 地平线发布具身智能世界模型HWM-0
+地平线机器人实验室推出第一代具身智能基础世界模型HWM-0，融合环境理解、未来状态预测及动作预测，使用约10.7万小时人类操作、机器人及仿真数据训练。旨在提高机器人对物理环境的理解与操作能力。目前公布的测试结果来自企业自身评估，尚无独立验证。
+原文：https://www.horizon.auto/news/technology/491
+3. 赛力斯发布物理AI品牌AIROB，布局消费级机器狗
+12月14日发布物理AI机器人品牌AIROB，覆盖工业、服务及消费级机器人场景。人形机器人已进入赛力斯超级工厂，公司同时规划提供标准化硬件、软件及SDK的工业移动平台。首款消费级四足机器人计划于12月17日发布，具体型号、功能参数及售价尚未公布。
+原文：https://www.thepaper.cn/newsDetail_forward_34696742
+4. KEYi Tech推出Loona Space Edition太空限定版机器人宠物
+12月15日出现多条新品开箱及体验视频。太空限定版采用宇航员主题外观，配备太空主题动画、Explorer交互界面、新款轮子及面罩配件，并增加应用内主题外观。据获赠产品的测评博主披露，限定数量为3000台。
+原文：https://keyirobot.com/en-it/products/mission-001
+5. 1HMX推出Nexus Engine具身智能训练数据平台
+12月15日报道，1HMX推出Nexus Engine，允许人类、AI智能体及机器人在仿真环境中共享虚拟身体，并将交互过程转化为多模态机器人训练数据。目前开放私人测试申请，尚未公布正式商用时间、售价及实际机器人部署规模
+原文：https://www.prnewswire.com/news-releases/1hmx-introduces-nexus-engine-the-first-embodiment-engine-for-ai-robotics-and-vr-302960678.html
+6. 韩国WIRobotics公布新一代轮式人形机器人ALLEX-02
+12月14日公布，12月15日发布英文新闻稿。采用轮式移动全身平台，具备52个自由度，灵巧手具备15个自由度，强化力感知及全身接触交互能力。机械重力补偿系统支持断电时维持姿态。计划于CES 2027公开亮相，2027年在韩国启动按订单供应，2028年推出规模化生产版本。
+原文：https://www.wirobotics.com/media/newsDetail?idx=250
+7. Proception发布22自由度灵巧手及数据采集手套，完成1100万美元种子轮融资
+12月15日披露，Proception推出22自由度肌腱驱动灵巧手及配套传感手套，支持遥操作、接触感知及人类手部操作数据采集，可将采集的操作技能迁移至机器人。首批产品据公司披露已开始向研究机构及机器人企业发货。种子轮融资USD 1100万（约人民币7377万元），由First Round Capital领投，Y Combinator及BoxGroup参投。
+原文：https://www.proception.ai/news/introducing-prohand
+
+十一、AI行业新闻/其他AI资讯
+1. 戴盟机器人完成数亿元战略轮融资，加码触觉模型和数据基础设施
+鲲鹏资本、湖南能源集团等参与本轮融资，原股东国中资本追加投资。戴盟计划将资金用于触觉基础模型、物理 AI 数据基础设施以及海外市场拓展。
+原文：https://www.dmrobot.com/news/267.html
+2. OpenAI 报告：领先企业与典型企业的人均 AI 输出量差距扩大至 8.1 倍
+在 OpenAI 观察的企业样本中，按使用量排名前 10% 的企业，平均每位活跃用户生成的输出 Token 数在 11 月达到典型企业的 8.1 倍，5 月为 4.9 倍。报告还比较了浏览器操作、插件和智能体等工具的使用情况。
+原文：https://openai.com/index/enterprise-ai-in-2027
+3. Anthropic 披露多家 AI 平台联合应对欺骗性招募活动
+Anthropic 报告称，该公司、OpenAI 和 Meta 分别在各自服务中发现并干预了与同一欺骗性招募行动有关的活动。此次披露旨在帮助其他平台识别类似滥用，并说明平台间如何协作处置。
+原文：https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia
+4. Anthropic 提出七项建议，支持独立评估人员进入前沿 AI 公司
+Anthropic 建议明确独立评估的风险范围，保障评估人员的独立性及必要访问权限，并建立公开报告和政府响应机制。评估机构应审查开发者的安全实践，形成独立的风险判断。
+原文：https://www.anthropic.com/news/policy-principles-embedded-evaluators

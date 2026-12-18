@@ -1,0 +1,128 @@
+AI专项调研资讯 12/15
+一、Agent平台/应用/工作流
+1. OpenAI 开始向部分 Mac 用户推送 Skydive，可用语音或文字操作电脑
+OpenAI 在 macOS 版 ChatGPT 中加入 Skydive。用户可以用语音或文字交代任务，并在执行过程中调整操作。首批面向全球 Business Premium 用户，以及欧洲经济区、英国和瑞士以外的 Pro 用户。Windows 版仍在计划中。
+原文：https://openai.com/index/meet-skydive/
+2. MiniMax 的 M Plan 全档位接入自部署的 DeepSeek-V4.1-Flash
+12月13日，MiniMax 向 M Plan 全部订阅档位开放自部署的 DeepSeek-V4.1-Flash。用户可以让 M4 负责规划与验收，把检索、编程和测试分给 Flash。按 MiniMax 公布的常见基础研发任务测试，这种组合的 Token 成本比单独使用 M4 低约72%。
+原文：https://xinwen.bjd.com.cn/content/s6b1f726de4b0e42f8f041e7b.html
+
+二、多模态大模型
+1. DeepSeek 更新 V4.1-Flash-1214，增强并行调用和电脑操作
+12月14日，DeepSeek 网页端、App 和 API 同步切换至 V4.1-Flash-1214。新版可并行调用工具，减少长任务中等待结果的时间。在接入智能体框架并获得用户授权后，模型还能读取屏幕、连续操作电脑。开发者继续使用 deepseek-flash，调用方式和价格不变。
+原文：https://api-docs.deepseek.com/zh-cn/updates/
+2. 谷歌预告 Gemini 4 将调整提示词缓存写入和读取计费
+谷歌在 Gemini API 更新日志中宣布，计划从2027年1月12日起，将 Gemini 4 各模型的缓存写入费用设为对应服务档位基础输入费率的1.25倍。缓存读取按基础输入费率的5%计费，默认最短有效期为5分钟。
+原文：https://ai.google.dev/gemini-api/docs/changelog
+
+三、AI编程
+1. 虚幻引擎 5.9 支持智能体操作编辑器，扩展角色动画自动化
+Epic 发布虚幻引擎5.9，开发者可通过 Unreal MCP 连接 AI 智能体，或用 Python 批量处理编辑器任务。MetaHuman Animator 可自动导入素材、处理面部表演并导出动画。实验性的 Guided Animation 插件支持用文字、路径或目标姿势控制动作生成。
+原文：https://www.unrealengine.com/news/unreal-engine-5-9-is-now-available?lang=en
+2. 腾讯将 CodeBuddy 更名为 WorkBuddy Code，预告 5.0 版本
+12月14日，腾讯宣布 CodeBuddy 正式更名为 WorkBuddy Code，并计划于12月15日推出5.0版本。新版将改进长任务执行、人机协作和自动化验证，并更新 AI 研发工作台。
+原文：https://www.ithome.com/1/041/477.htm
+3. GitHub Copilot 正式接入 GPT-6.3 Astra
+GitHub 面向 Copilot Pro+、Max、Business 和 Enterprise 用户开放 GPT-6.3 Astra。开发者可以在支持的客户端选择该模型处理编程、长任务及终端操作，企业管理员可通过模型策略管理访问权限。
+原文：https://blog.github.com/changelog/2026-12-11-gpt-6-3-astra-in-github-copilot/
+4. GitHub Copilot 公开预览决策模型，支持批量分类和路由
+GitHub 在 Copilot SDK 和客户端开放决策模型预览，供程序化调用。开发者可以在一次 SDK 请求中基于同一份上下文提出最多32个结构化问题，获取判断、选择或评分结果与相应概率。该功能不出现在交互式模型选择器内。
+原文：https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/
+5. GitHub Copilot 测试用一段程序串联多次工具调用
+GitHub Copilot 在 CLI、桌面应用、VS Code 和 SDK 中提供可选的程序化工具调用预览。模型可以生成一段 JavaScript，按顺序调用相互依赖的工具、遍历数据并筛选结果，仅把最终结果送回模型，减少多步任务中的往返次数。
+原文：https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/
+6. Claude Code 在 VS Code 中可读取近期终端输出和已打开的文件标签
+开发者遇到构建失败时，可以直接在 VS Code 的 Claude 面板提问。扩展可查询集成终端的近期命令、输出及打开的文件标签，省去手动复制报错的步骤。查询是否需要先确认取决于当前权限模式。
+原文：https://claude.com/changelog/vs-code-reads-terminal-and-tabs
+7. ECU v0.4.3 支持为虚幻引擎 5.9 打包预编译插件
+面向 AI 编程助手的虚幻引擎开发工具 ECU 发布 v0.4.3。开发者可在构建时选择只交付预编译插件，保留公共头文件、模块规则和链接所需文件。默认打包方式仍包含源码。项目建议在相同引擎构建版本和平台上用新工程验证交付包。
+原文：https://github.com/mrbusysky/ecu/releases/tag/v0.4.3
+8. Qwen Code v0.30.0 改进跨会话搜索，支持隔离编辑
+Qwen Code 发布 v0.30.0。Web Shell 可通过单次流式请求跨会话搜索并展示进度，最多支持256个工作区。本地子会话可在独立的 Git 工作树中编辑代码，减少对当前工作目录的影响。
+原文：https://github.com/QwenLM/qwen-code/releases/tag/v0.30.0
+
+四、AI应用
+1. 豆包手机助手公告下线两款努比亚手机的系统级智能体服务
+豆包手机助手团队公告，因功能调整，努比亚 M153 和 NaviX Ultra 的系统级智能体服务定于12月14日22时下线，涉及图形界面智能体等功能。两款手机上的豆包 App 和语音助手仍可正常使用。
+原文：https://www.thepaper.cn/newsDetail_forward_34694303
+2. ChatGPT 开始合并对话与工作入口，Plus、Pro 和 Business 共享 Codex 用量
+OpenAI 开始在网页、桌面和移动端向 Plus、Pro、Business 用户推送更新。用户无需切换模式，就能在对话中创建网站、制作幻灯片或操作网页。上述套餐下 ChatGPT 与 Codex 共用额度，Instant 的纯文字回复不计入；桌面端的 Codex 仍保留独立入口。
+原文：https://learn.chatgpt.com/codex/whats-new/chat-and-work
+3. ChatGPT 停用旧版高级和标准语音，默认改用 GPT-Live
+12月11日起，ChatGPT 的语音设置不再提供高级语音和标准语音两个选项，默认使用 GPT-Live。自定义 GPT 的语音对话也在当天结束。用户仍可使用朗读功能收听文字回复。
+原文：https://help.openai.com/en/articles/20001638-retiring-advanced-and-standard-voice-in-chatgpt
+4. 苹果 27.3 系统更新扩展 Siri AI 的跨应用任务，新增四种语言
+苹果在27.3系列系统更新中扩展了 Siri AI 的任务处理能力。例如，用户可让 Siri 将一次旅行的照片整理到指定相簿，或把特定发件人近两周的邮件移到指定文件夹。iPhone、iPad、Mac、Apple Watch 和 Apple Vision Pro 新增繁体中文、挪威语、土耳其语和越南语支持。
+原文：https://www.apple.com/newsroom/2026/12/apple-expands-siri-ai-to-be-even-more-helpful-with-27-3-software-updates/
+5. Claude 测试用对话生成手机主屏小组件
+用户可在 Claude 对话中描述所需的小组件。获得授权后，小组件能通过连接器或网站获取信息，即使应用关闭也能向 Claude 发起请求。测试面向 Pro、Max 和 Ultra 用户，支持 iOS 26.4 及以上版本的 iPhone、iPad，以及 Android 12 及以上设备。
+原文：https://claude.com/changelog/home-screen-widgets-from-claude
+
+五、AI视频生成
+1. 火山引擎预告 Seedance 新版本将在 FORCE 大会亮相
+火山引擎12月14日宣布，新版 Seedance 将在12月16日至18日于上海世博中心举办的 FORCE 原动力大会上亮相。预告以“全球电影人集结FORCE”为主题，聚焦 AI 影像创作与产业应用。
+原文：https://m.ithome.com/html/1041541.htm
+2. 快手开放可灵 4.5 Preview，单次最长生成45秒视频
+12月14日晚，快手向可灵会员开放 Kling 4.5 Preview，部分企业客户和开发者可通过 API 接入。模型支持单次最长45秒的视频生成。新增的样片模式可先用480p试拍、调整镜头和节奏，再生成1080p正片。
+原文：https://www.ithome.com/1/041/808.htm
+3. 腾讯混元 MovieRoll 蒸馏版支持在12GB显存的消费级显卡上运行
+腾讯混元团队12月14日更新 MovieRoll，蒸馏版的文生视频和图生视频流程加入显存分档、分阶段加载和注意力后端自动切换。按团队公布的测试，12GB显存设备可运行该版本，示例包括以每秒24帧生成约1分钟的864×480视频。
+原文：https://github.com/Tencent-Hunyuan/MovieRoll
+
+六、智能办公
+1. Claude 在美国上线 QuickBooks 新插件，旧连接器将于明年1月停用
+美国用户可在 Claude 网页端和桌面端连接 Intuit 账户，用新插件分类交易、匹配发票和账单，并对照银行流水核账。新插件面向所有 Claude 套餐。原连接器定于12月22日从 Claude Marketplace 下架，并于2027年1月停止工作。
+原文：https://claude.com/changelog/bringing-quickbooks-financial-platform-into-claude
+2. Claude Docs 扩大共享文档导出权限，受邀的外部用户也能保存副本
+Claude Docs 允许查看者、评论者和编辑者导出大多数共享文档，受邀的组织外用户也可使用。支持的导出格式包括 Word、PDF、Markdown、HTML 和纯文本，也可以转到 Google Docs。
+原文：https://claude.com/changelog/docs-export-any-access
+
+七、AI穿戴设备
+1. XREAL AURA 分区推送系统更新，改进手势追踪与有线投屏
+12月14日起，XREAL AURA 在美国、加拿大、日本和韩国分批推送更新。用户可以将 Chrome 网页添加到应用列表，放进独立窗口。此次更新还改进了弱光和逆光下的手部追踪，减少指针晃动，并优化 USB-C 有线游戏和屏幕镜像的供电管理。
+原文：https://www.reddit.com/r/AndroidXR/comments/1yks0s4/see_whats_new_on_xreal_aura_december_2026_update/
+
+八、机器人/具身
+1. LG机器人VLA模型获得UL 3115人工智能安全认证
+12月14日，LG宣布其基于NVIDIA Isaac GR00T 1.7开发的机器人VLA模型获得UL 3115认证。据LG披露，这是全球首个获得该认证的工业机器人AI软件。相关验证基于美国田纳西州工厂CLOiD机器人的初步实际生产测试，涉及动作预判、失败恢复、模型可靠性及风险管理。认证范围仅限AI软件及相关开发运营流程，不包含机器人硬件。
+原文：https://m.lg.co.kr/media/release/30891
+2. 慧启动元完成数千万元新一轮产业融资
+12月14日报道，慧启动元获得上海某头部具身智能企业等多家产业资本投资。采用端侧具身智能体控制器与云端作业调度大脑协同架构，实现跨品牌机器人任务拆解、技能匹配、资源调度及执行反馈。目标将传统工业自动化项目交付周期缩短95%以上，目前据报道已获得多家机器人本体厂商及工业企业的常态化订单。
+原文：https://tech.news18a.com/?quick_report=37898
+3. 上纬新材扩大智元机器人零部件供应业务
+12月14日董事会审议通过相关议案，拟增加2026年度与智元创新关联交易额度350万元，主要涉及脚掌组件及躯干缓冲层。预计2027年向智元创新销售机器人零部件及整机金额达2700万元，另计划投入1050万元租赁机器人，用于数据采集、机器人大赛及模型泛化训练。
+原文：https://m.nbd.com.cn/articles/2026-12-14/4678182.html
+4. 松延动力发布X-Head 1全身版仿生机器人及IP形象“默渊”
+12月14日正式发布，首次为X-Head 1系列打造完整仿生身形。头围控制在56cm以内，头颈部具备30个主动自由度，单块驱动板最多控制36个微型伺服电机，动作数据最高更新频率100Hz。搭载Audio2Face、Audio2Gaze、Audio2HeadPose模型，实现语音、口型、表情、视线及头部动作同步，支持长期记忆、人格成长与个性化陪伴。采用三层快拆结构，沿用原机芯90%以上零件，降低IP定制成本。开放SDK，支持Android、Ubuntu、Python及C++。四肢姿态目前支持手动调整，未披露自主行走能力。
+原文：https://m.ithome.com/html/1041665.htm
+
+九、游戏+Ai
+1. WASD Engine 发布 1.2.0，整合 AI 游戏开发与试玩工具
+WASD Engine 发布1.2.0版本。这套工具把 Godot、Blender、GIMP 和 SuperCollider 放在同一套开发环境中，开发者可以使用内置 AI，也可接入已有的智能体，处理游戏逻辑、模型与动画、图像和音效，并运行游戏进行试玩与调试。
+原文：https://github.com/WASDEngine/WASD-Engine/releases/tag/v1.2.0
+
+十、3D美术
+1. OpenShanshui 公开水墨短片制作流程，用 Blender 脚本搭建三维山水
+OpenShanshui 发布 v1，公开短片《墨落成山》的场景脚本与合成流程。团队用 Nano Banana 3 绘制570座山峰，在 Blender 中通过 Python 排布场景、设计镜头并用 Cycles 渲染，再合成水墨效果。项目还提供可在网页中漫游的场景示例。
+原文：https://github.com/flowith-ai/OpenShanshui/releases/tag/v1
+
+十一、AI玩法-案例库
+1. 冯骥展示 GPT-6.3 Astra 编程制作的动画短片《差一点》
+游戏科学创始人冯骥分享了制作动画短片《差一点》的过程。据他介绍，GPT-6.3 Astra 自行编写代码，操作 Blender 制作三维动画并合成配乐，全程约53分钟。他没有提供中途反馈或二次修改，也没有调用外部文生视频接口。
+原文：https://www.sina.cn/news/detail/5375732966756233.html
+2. 数字生命卡兹克用 GPT-6.3 Astra 编写代码，重建圆明园三维场景
+博主数字生命卡兹克12月14日展示圆明园数字复原短片。按其介绍，项目参考300多份历史资料，通过代码搭建三维场景并渲染，耗时约24小时，成片长92.5秒、共2220帧，呈现大水法、海晏堂和福海等景观。
+原文：https://udn.com/news/story/7332/9939211?from=udn-catelistnews_ch2
+
+十二、AI提效
+1. 游戏测试工具 gua 发布 v1.5.4，提供 Godot 和 Unity 接入包
+gua 可把游戏中的界面控件和场景对象整理成可查询的结构，供测试脚本和智能体定位交互目标。v1.5.4 提供 Windows、Linux、macOS 运行库，以及 Godot 桌面与网页扩展、面向 Unity 6000.5 及以上 Mono 环境的安装包。Unity WebGL 支持仍处于实验阶段。
+原文：https://github.com/gua-project/gua/releases/tag/gua-v1.5.4
+
+十三、AI行业新闻/其他AI资讯
+1. Grok 1.6T 披露训练数据规模和欧盟市场投放日期
+SpaceX Super Intelligence 在12月11日更新的 Grok 1.6T 训练内容摘要中，将模型投放欧盟市场的日期列为同日。文件列出的训练数据包括超过10万亿个文本 Token、超过10亿张图像，以及分别超过100万小时的音频和视频。
+原文：https://media.x.ai/v1/website/public-summary-of-training-content-for-grok-1.6t-aeab7182.pdf#page=1
+2. 千问发布 TransEditBench，用于评测透明图像的指令编辑
+千问团队12月14日发布面向透明图像指令编辑的评测集 TransEditBench。Hugging Face 上的测试集列出556条样本，每条提供中文和英文指令，可用于检验模型能否按要求编辑带透明通道的图像。
+原文：https://huggingface.co/datasets/Qwen/TransEditBench

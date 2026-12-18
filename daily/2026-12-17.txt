@@ -1,0 +1,146 @@
+AI专项调研资讯 12/17
+一、Agent平台/应用/工作流
+1. 百度文心智能体平台将于12月31日停止运营
+百度公告称，文心智能体平台将于12月31日零时停止运营，已创建的智能体、插件、工作流和知识库等届时将无法使用。开发者可提前备份、迁移相关内容，并前往百度交易平台提取平台收益。
+原文：https://agents.baidu.com/community/list.html?categoryId=3
+2. ChatGPT 将 dotmail 扩至 Plus，支持代发外部邮件
+Plus 用户正陆续获得为 dot 设置专用邮箱的功能，可转发邮件、附件或抄送任务，无需连接个人收件箱。Plus、Pro 和 Business 用户还可让 dot 代为向其他人发信，例如询问档期并跟进回复。
+原文：https://help.openai.com/en/articles/6825453-chatgpt-release-notes
+3. 腾讯 WorkBuddy 企业版上线三款机密计算模型
+首批机密版模型包括 GLM-5.3、GLM-5.2 和 DeepSeek-V4.1-Flash。企业专享版已支持在隔离的可信执行环境中推理，旗舰版可申请开通。员工可以按会话切换模型，管理员也能按团队配置。
+原文：https://www.donews.com/news/detail/1/6802116.html
+4. Meta 将个人智能体 Muse 扩至印度，先支持 iOS 和 WhatsApp
+印度成年用户可以在 iOS 和 WhatsApp 中使用 Muse，连接当地商户及常用服务。代发邮件、购物等操作需要用户确认，用户可以查看执行记录。Android 版本将随后推出。
+原文：https://about.fb.com/news/2026/12/muse-is-now-available-in-india-the-worlds-first-personal-ai-agent-built-for-everyone/
+
+二、多模态大模型
+1. 谷歌推出 Gemini Live 1 和 Duplex 1，支持边听边说的实时对话
+两款模型采用低延迟音视频对话架构。Gemini Live 1 面向规模化实时服务，全双工版本 Duplex 1 能在说话时继续接收声音和画面。开发者可在 Google AI Studio 体验，并通过 Live Interactions API 接入。
+原文：https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/
+2. 谷歌推出网络防御模型 Gemini Titanium，仅向获准伙伴开放
+谷歌将 Gemini Titanium 用于网络安全防御，在 Fairwind 项目内新增 Beacon 层级。合作伙伴需通过额外审核并遵守更严格的安全控制要求，才能使用该模型。
+原文：https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/
+3. 字节跳动发布 Seed 2.2 Turbo，支持1024K上下文
+Seed 2.2 Turbo 可综合文本、图片、视频和音频执行任务，支持深度思考、工具调用与结构化输出。火山方舟文档列出的上下文窗口为1024K，最大输出为256K，可用于跨模块代码修改、工程排障和多步骤任务。
+原文：https://console.volcengine.com/ark/region%3Acn-beijing/docs/coze-seed-2-2-turbo
+4. 阿里百炼新增快手万擎直供的 DeepSeek V4.1 Flash 版本
+百炼模型列表新增由快手万擎提供的 DeepSeek-V4.1-Flash-1214，支持文本生成、视觉理解、深度思考及并行工具调用。该接入版本列出的上下文长度为1M，最大输出为384K。
+原文：https://docs.bailian.console.aliyun.com/zh/model-studio/newly-released-models
+
+三、AI编程
+1. UE Studio 工作流发布 DeepSeek Harness 适配版，提供162项技能
+开发者 AdaSeraph 将面向虚幻引擎的工作流移植到 DeepSeek Harness。1.0.0 版包含162项技能和49个角色预设，可在共享上下文中向不同子智能体分派任务，并随包提供运行环境、辅助脚本与文档。
+原文：https://github.com/AdaSeraph/DS-UE-Workflow-plugin/releases/tag/v1.0.0
+2. ECU v0.5.0 新增虚幻引擎项目检查，支持比对同版本改动
+开发者可以用 doctor 命令比对虚幻项目中的技能、辅助文件与当前 ECU 副本，找出版本号相同但内容不同的改动。此前的 v0.4.4 还支持为 DeepSeek Harness 安装29项 ECU 技能，可选择项目或个人范围。
+原文：https://github.com/mrbusysky/ecu/releases/tag/v0.5.0
+3. Antigravity 支持手动刷新套餐和额度，新增浏览器入口
+Antigravity App 2.41.1 增加手动刷新套餐与用量信息的选项，可从 Overview 页面启动浏览器，并新增合作伙伴插件。随后推出的2.41.2修复了活跃会话意外退出登录的问题。
+原文：https://antigravity.google/docs/changelog/
+4. Claude Code 网页版和桌面版开启连续语音对话测试
+用户在会话中选择 Talk to Claude 后，可以用语音交代任务并听取执行反馈。该功能支持云端和本地会话，目前向 Pro、Max、Ultra 和 Team 套餐用户开放测试。
+原文：https://claude.com/changelog/voice-conversations-in-claude-code
+5. Claude Code 2.1.349 支持订阅 MCP 事件，内置 API 文档插件
+Pro、Max 和 Ultra 用户可选择参加 MCP 事件订阅测试，让 Claude Code 接收服务器推送的事件。交互式终端会话还新增 Claude Platform 插件，开发过程中可直接检索 Claude API 文档。
+原文：https://github.com/anthropics/claude-code/releases/tag/v2.1.349
+6. Anthropic 推出 Claude API 的 Rust SDK 公开测试版
+Rust 开发者可使用带类型的请求和响应调用 Claude API。首个公开测试版本支持流式响应、结构化输出、自动重试、分页及 OpenTelemetry 追踪，可从 crates.io 安装。
+原文：https://github.com/anthropics/anthropic-sdk-rust/releases/tag/v0.1.0
+7. VS Code 1.151 正式开放 GitHub 环境，支持跨设备继续智能体会话
+开发者可以共享开发机器，在另一台设备或其他 Copilot 入口继续同一项任务。预览中的 Automations 支持远程管理周期任务，并允许已安排的任务在所有客户端断开后继续运行。
+原文：https://code.visualstudio.com/updates/v1_151
+8. Copilot CLI 1.0.128 支持智能体插件1.1及五种音频附件
+新版本可使用可移植的钩子、技能、MCP 配置和扩展。选择 GPT-6.3 Astra 时，用户可以在提示中附加 WAV、MP3、M4A、WebM 或 Ogg 录音。组织还可以设置新会话优先使用个人已保存的模型。
+原文：https://github.com/github/copilot-cli/releases/tag/v1.0.128
+9. Claude Desktop 正式开放 SSH 会话，可连接自管开发机
+用户可从桌面应用的 Code 页签添加 SSH 连接，在自己管理的远程机器上运行 Claude Code，并从桌面端继续会话。
+原文：https://claude.com/changelog/ssh-sessions-in-claude-desktop-are-generally-available
+
+四、AI应用
+1. iOS 与 iPadOS 27.4 首个测试版为 Safari 新增以图搜索
+Safari 的智能搜索栏新增相机入口，可直接拍照，也能从地址栏选择照片或文件交给搜索引擎检索。用户首次打开时可选择是否启用即时上传，之后可在 Safari 设置中更改。
+原文：https://www.macrumors.com/2026/12/15/ios-27-4-safari-image-search/
+2. Google Vids 限时提供最多25次免费 AI 视频生成
+谷歌面向个人 Google 账号和 Google Workspace 账号推出限时活动，至2027年1月31日可免费生成最多25条视频。用户可借助 Omni 2.1 Flash 和 Lyria 3.5 制作短片，组合模板、个人虚拟形象、字幕和音乐。
+原文：https://blog.google/products-and-platforms/products/workspace/vids-25-videos-offer/
+3. Gemini Notebook 测试沉浸式音频概览，可自选配乐、讲者和口音
+Notebook 会根据用户导入的资料推荐音频形式，用户也可以自行设置音乐、音效、讲者人数、语言和口音，把笔记制作成不同风格的讲解。原有的深入解读和简短概览仍可使用。
+原文：https://blog.google/innovation-and-ai/products/gemini-notebook/immersive-audio-overviews-gemini-notebook/
+
+五、AI视频生成
+1. 字节跳动发布 Seedance 2.6，提供旗舰版和 Flash 版
+火山引擎在原动力大会上发布 Seedance 2.6，增强参考素材生成、视频编辑和片段延长能力，改善动作稳定性、指令遵循和画面一致性。火山引擎表示，相关 API 将于近期上线。
+原文：https://www.ithome.com/1/042/676.htm
+2. Meta 发布 Muse Video 2 和 Muse Image 2，支持连续创作带声短片
+用户可在 Muse 中围绕角色继续编排故事，把对白与同步声音加入视频，并反复修改画面。两款模型还用于 Meta AI、Instagram、Edits 和 WhatsApp 的创作功能，开发者可以通过 Meta Model API 和 Muse Code 接入。
+原文：https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/
+
+六、3D模型
+1. 字节火山引擎发布 Seed3D 3.0
+12月14日，字节跳动 Seed 团队发布 Seed3D 3.0。12月16日，火山引擎在原动力大会上介绍该模型。模型支持多视图输入、五档几何精度和最高 8K 纹理，拆分部件时可补全被遮挡区域的几何结构。
+原文：https://seed.bytedance.com/zh/blog/introducing-seed3d-3-0-finer-detail-more-control
+
+七、智能办公
+1. 豆包工作推出企业定制工作台，演示 AI 同事在会议中实时协作
+企业可按业务流程和管理需求定制工作台。现场演示中，AI 同事能识别对话对象、判断回应时机，一边进行语音交流，一边调用工具共享屏幕、修改文档和表格。字节跳动披露，豆包工作日活跃用户已超过1200万。
+原文：https://www.stcn.com/article/detail/4384157.html
+2. Claude 面向团队和企业正式开放 Salesforce 集成
+Team 和 Enterprise 用户可在 Claude 中研究客户、准备通话、查看销售管道并更新 Salesforce。除原有销售技能外，新增营销、Revenue Cloud 和企业间电商相关技能。
+原文：https://claude.com/changelog/salesforce-in-claude-is-generally-available
+3. 第三方推理环境的 Claude Desktop 正式开放设计与幻灯片功能
+使用第三方推理服务的组织可为成员启用 Design 和 Slides。用户可请 Claude 制作演示文稿或线框图，并在生成的作品中直接编辑结果。
+原文：https://claude.com/changelog/design-and-slides-desktop-3p-generally-available
+
+八、AI穿戴设备
+1. Meta 在美国部分智能眼镜上测试个人智能体 Muse
+部分美国用户可在手机的 Meta AI 应用中将兼容眼镜的默认助手切换为 Muse，支持的系列包括 Ray-Ban Meta 和 Oakley Meta。Muse 可在语音对话中参考此前交流内容，测试版暂未覆盖原助手的全部功能。
+原文：https://9to5google.com/2026/12/16/muse-is-finally-rolling-out-to-meta-ai-glasses-and-its-giving-meta-ai-a-big-upgrade/
+2. Meta Ray-Ban Display 小范围开放 WhatsApp 全息形象视频通话
+符合条件的用户可以通过眼镜发起或加入 WhatsApp 视频通话，并使用自己的虚拟形象出镜。该功能处于抢先体验阶段，仅向美国年满18岁的部分用户提供，目前限英语。
+原文：https://www.meta.com/help/ai-glasses/3031825250486031/
+3. 理想 AI 眼镜 Livis 更新语音唤醒和整句识别
+理想同学针对嘈杂环境、骑行和轻声说话等使用场景优化唤醒及识别。按厂商公布的数据，嘈杂环境和骑行时的唤醒率提升30%，轻声说话时提升8%，整句识别错误减少约54%。
+原文：https://digital.cnmo.com/news/824595.html
+
+九、机器人/具身
+1. Physical Intelligence 发布机器人模型 π1，联合训练视觉语言理解与动作生成
+π1 将场景理解与动作生成结合起来，用于让机器人把学到的操作迁移到不同设备。团队将语义和空间理解与机器人控制分开评估，并在仿真环境中测试了八种新的机器人配置，涵盖单臂和双臂平台。
+原文：https://www.pi.website/blog/pi1
+2. Anthropic 与 Arm 扩展模型硬件标准，推进智能体连接传感器和机器人
+Anthropic、HHMI Janelia 和 Arm 正为模型硬件标准扩展设备支持。Arm 参与开发网络通信功能，并推动硬件和云合作伙伴接入。该标准仍处于研究预览阶段，团队正准备开放源代码。
+原文：https://www.anthropic.com/news/model-hardware-standard-arm
+3. Agility Robotics 预告在 CES 2027 首次公开演示 Digit 5 早期原型
+Agility Robotics 计划于2027年1月6日至9日在拉斯维加斯举行的 CES 展示新一代人形机器人 Digit 5。此次展示的对象是早期原型，公司计划在展会期间安排现场演示。
+原文：https://www.agilityrobotics.com/content/agility-robotics-to-showcase-next-generation-humanoid-robot-digit-5-at-ces-2027
+
+十、游戏+Ai
+1. 腾讯光子推出 AI 游戏创作平台 Kubee，支持发布和授权再创作
+光子工作室群于12月10日在全球推出 Kubee 桌面网页版。创作者可借助 ForgeAX 引擎设计关卡、安排叙事节奏并试玩，通过 Kubee 插件接入已有 AI 工具。原作者允许再创作时，玩家可基于已发布游戏继续修改。移动版将陆续推出。
+原文：https://en.prnasia.com/releases/global/lightspeed-studios-launches-kubee-an-ai-powered-platform-to-build-publish-and-remix-games-560804.shtml
+2. Roblox Studio 允许 MCP 智能体在试玩中编辑项目
+智能体可以在试玩期间调整项目、请求操作权限，并在同一会话中制作和测试插件，也能打开和保存场景。后台试玩可保持完整帧率。Roblox 表示，Studio 启动时内存占用最多降低18%。
+原文：https://devforum.roblox.com/t/studio-updates-better-studio-performance-and-new-mcp-capabilities/5035671
+3. Roblox 正式开放 Luau 资产创建接口，支持插件、助手和 MCP
+插件、Assistant、MCP 及 Open Cloud 的 Luau 执行环境可创建资产和提交新版本。新增的 CreatePlatformContentAsync 与两项既有接口都能处理嵌套内容；创作者可分别管理商店插件与本地插件的创建权限。
+原文：https://devforum.roblox.com/t/full-release-luau-asset-creation-apis-for-plugins-mcp-open-cloud/5035325
+
+十一、AI提效
+1. 游戏测试工具 game-qa-kit v0.5.3 支持局部截图和操作前后对比
+桌面版可按窗口客户区裁切截图，返回坐标换算偏移，并对比指定区域的操作前后画面。更新还修复了 Windows 下写入 Unity 控制文件时的共享冲突问题。工具提示，画面变化本身不能证明操作已成功。
+原文：https://github.com/galact-byte/game-qa-kit/releases/tag/v0.5.3
+
+十二、世界模型
+1. 字节跳动预览豆包世界模型 Seed-World 1.0，可用单张图片创建交互场景
+用户可以从一张图片生成可探索的场景，通过键盘和鼠标移动，或用自然语言指令和拖拽路径改变场景。火山引擎在大会上演示了空间搭建、场景交互和世界状态保持能力。该版本目前采用邀请测试方式。
+原文：https://www.ithome.com/1/042/670.htm
+2. 阿里升级世界模型 HappyOyster 1.5，可在生成中输入指令改变场景
+新版本允许用户在画面生成过程中用文字引导角色行动或修改场景，并根据当前画面更新动作建议。模型引入3D增强型时空记忆，用于改善镜头折返时场景布局和人物外观的一致性。
+原文：https://m.ithome.com/html/1042270.htm
+
+十三、AI行业新闻/其他AI资讯
+1. 字节跳动披露大模型业务年度经常性收入超过500亿元
+火山引擎总裁谭待在原动力大会上表示，截至11月底，字节跳动大模型业务年度经常性收入（ARR）超过500亿元人民币。12月，豆包大模型日均 Token 调用量升至400万亿，同比增长6倍。
+原文：https://finance.sina.com.cn/roll/2026-12-16/doc-inkehukt1923240.shtml
+2. 谷歌计划允许中小学校和家长关闭学生搜索中的 AI 功能
+谷歌宣布，未来几个月将允许全球中小学校管理员选择不包含 AI 概览、AI 模式和 Lens 的搜索版本，保留网页、图片、视频、新闻和图书等入口。家长也将能通过 Family Link 为儿童账号选择这一版本。
+原文：https://blog.google/products-and-platforms/products/education/ai-products-controls/

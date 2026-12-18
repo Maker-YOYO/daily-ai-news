@@ -1,0 +1,61 @@
+AI专项调研资讯 12/14
+一、Agent平台/应用/工作流
+1. Kimi Work 接入 30 余款办公插件，新增 macOS 技能录制
+Kimi Work 接入超过 30 款办公插件，覆盖飞书、钉钉、企业微信、腾讯会议、WPS 云文档、百度网盘、夸克网盘和 Notion 等工具。用户在侧边栏安装插件并完成账号授权后，可用对话执行跨软件任务。本次还加入技能录制功能，将用户演示的操作流程整理为可重复调用的技能；技能录制目前仅支持 macOS 版 Kimi Work 桌面端，不同插件的支持平台和授权要求有所区别。
+原文：https://www.kimi.com/academy/kimi-work-office-plugin-update
+2. Claude Duet 结束研究预览，向 150 多个国家和地区开放
+Anthropic 于 12 月 10 日宣布 Claude Duet 结束研究预览，取消候补名单，向受支持国家和地区的 Pro、Max、Ultra 及 Team 订阅用户开放。Duet 可检查已连接的邮箱、日历及 Slack，生成晨间简报，并在独立云端环境中继续执行任务，无需用户设备保持开机。后台检查和任务执行计入原订阅用量；欧洲经济区、英国和瑞士暂不在本轮开放范围，发送邮件、购买等重要操作设有确认与安全控制。
+原文：https://claude.com/resources/articles/claude-duet
+3. Claude Cowork 停用 Dispatch，旧数据可限期导出
+Dispatch 已停止运行，原有定时任务不再在电脑上执行。旧记忆和聊天不会自动迁移，用户可在通知后按适用条件导出。
+原文：https://claude.com/changelog/dispatch-is-now-retired
+
+二、多模态大模型
+1. OpenAI 发布旗舰模型 GPT-6.3 Astra，支持原生音视频理解
+OpenAI 发布 GPT-6.3 Astra，支持原生音频和视频理解，向 ChatGPT 与 Codex 付费用户逐步开放，开发者可通过 API 使用。Codex 和 Responses API 引入持续模式。
+原文：https://openai.com/index/introducing-gpt-6-3-astra/
+2. Qwen 团队公开 Qwen-SVG，用代码统一表达画面、动画与声音
+阿里巴巴 Qwen 团队提出 Qwen-SVG 研究方案，将视觉、语言和音频生成统一为代码生成问题。图像由路径和渐变描述，动画以关键帧等参数定义，文本使用字形或轮廓表达，音频编码为量化余弦系数等结构，再由 JavaScript 解码播放。同一 SVG 文件可包含画面、动作、文字与声音，并支持修改结构化参数。团队已公开技术报告和示例，方案主要探索可编辑的多模态表示，复杂真实场景仍受 SVG 表达能力限制。
+原文：https://github.com/QwenLM/Qwen-SVG
+3. Cloudflare 发布 Clef 2 多模态决策模型并开放权重
+Cloudflare 在 Workers AI 推出 Clef 2，并以 Apache 2.0 许可证提供模型权重。新版采用 Qwen4 混合专家架构，可处理文本、JSON 及单次最多 32 张图像。
+原文：https://developers.cloudflare.com/changelog/post/2026-12-11-clef-2-workers-ai/
+
+三、AI应用
+1. 千问大小姐上线千问 App，可切换主题聊天互动
+12 月 11 日，由社区创作者与用户共同塑造的虚拟形象“千问大小姐”上线千问 App。用户可在侧边栏切换至对应主题，与该形象聊天互动，并触发隐藏彩蛋。此前相关二次创作已积累关注；针对用户希望豆姐、大肥鱼等其他角色入驻的建议，千问方面回应暂时没有相关计划。
+原文：https://www.xinhuanet.com/tech/20261211/b5826a6fbdb14fdca3cf470728747e3d/c.html
+
+四、AI视频生成
+1. 火山引擎上线知识视频 Agent，生成成本低至 0.5 元每分钟
+火山引擎推出基于 Managed Agents 的知识视频 Agent，通过 Code2Video 与模型混合编排，将用户材料制作成包含画面、配音和字幕的讲解视频。企业可通过 API 接入现有工作流、课程或培训系统，提交材料和要求后，在会话中接收进度与成片链接。产品结合 LLM 的逻辑编排和 DiT 的视觉表现，也支持接入豆包工作。发布介绍称，视频生成成本低至 0.5 元每分钟。
+原文：https://docs.volcengine.com/docs/ark/knowledge-video-api-guide?lang=zh
+
+五、TTS/声音克隆/音效音乐
+1. 谷歌推出两款 Gemini 转写模型，批量版支持最长 8 小时录音
+谷歌推出 Gemini Transcribe Live 1 与 Gemini Transcribe 1，分别面向实时流式和批量音频转写，支持自动识别 88 种、93 种语言，并可提供最多 1000 个自定义词。批量版支持最长 8 小时音频，较 Gemini 3.5 Transcribe 处理速度提升约 30%，提供逐词时间戳；对于不足 15 分钟的录音，可区分最多 8 位说话人。开发者可通过 Google AI Studio 与 Gemini API 使用，新能力正逐步进入 Gemini 应用及 YouTube。
+原文：https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/
+
+六、AI穿戴设备
+1. 雷鸟展示第四代全彩光学系统，iO+ 提前亮相
+雷鸟创新在 12 月 11 日的技术发布会上展示第四代全彩光学系统，并预告 iO+ 计划于春季上市。
+原文：https://www.sina.cn/news/detail/5375037161079244.html
+
+七、游戏+Ai
+1. 米哈游《崩坏：星穹铁道》4.8前瞻公布AI桌游「列车贪吃派对」：12/28起网页测试，玩家邀请游戏角色组局、随时自由对话组队。
+12/11《崩坏：星穹铁道》4.8版本前瞻直播放出网页活动「列车贪吃派对」（测试版），12/28–2027/2/1开放。玩家在网页端邀请游戏内角色组一局线上桌游，游玩中随时与角色自由对话、聊天调侃、交流策略甚至组队——这正是9月云栖大会上米哈游《崩坏》系列AI NPC与Gameplay负责人郑银河所述「让玩家跟NPC角色一起打桌游」的落地
+原文：https://news.qq.com/rain/a/20261213A0BUGW00
+
+八、AI行业新闻/其他AI资讯
+1. OpenAI 招聘两类投资者关系岗位，基本年薪最高 32.5 万美元
+OpenAI 招聘面向机构投资者及个人投资者的两类投资者关系岗位，职责包括解释公司业务与长期战略、维护投资者和分析师关系，以及准备财务沟通、业绩和路演材料。官方招聘页面列出的基本年薪区间为 23.4 万至 32.5 万美元，另提供股权。此次招聘属于投资者关系团队扩充。
+原文：https://openai.com/careers/investor-relations-san-francisco/
+2. Kimi 筹备首款 Flash 轻量模型，拟支持国产芯片推理
+据《晚点 LatePost》报道，月之暗面近期计划推出首款 Flash 模型，目前已有体验版，并拟支持国产芯片推理。相较旗舰模型，Flash 路线更侧重较小的参数规模、快速响应和较低的推理成本，面向高并发调用与算力成本控制需求。
+原文：https://www.panewslab.com/zh/articles/01a25f71-c9b1-710e-9f99-50dc60628a05
+3. OpenAI 全资子公司奥链落户上海，经营范围涉及供应链与进出口
+公开工商信息及相关报道显示，奥链（上海）供应链管理有限公司于 2026 年 10 月 12 日在上海自贸区注册，认缴注册资本 50 万元人民币，由 OAI International, Inc. 全资持有。公司法定代表人为 OpenAI 税务与贸易事务副总裁 Stephen Anthony Bonovich，经营范围包括供应链管理服务、软件开发和货物进出口，特色项目涉及采购代理、电子产品及计算机软硬件销售。
+原文：https://zhidx.com/p/619606.html
+4. DeepSeek 筹划上海 IPO，报道目标估值约 2500 亿美元
+路透社援引知情人士报道称，DeepSeek 正考虑以上海上市方式寻求约 2500 亿美元估值，计划于 2027 年 2 月初递交申请，并争取年中上市。报道指出，相关时间表和目标估值尚未最终确定，仍可能变化，DeepSeek 未回应置评请求。
+原文：https://www.marketscreener.com/news/deepseek-weighs-250-billion-ipo-valuation-filing-by-early-february-people-say-ce7850dbde81ff24

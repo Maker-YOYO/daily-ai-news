@@ -1,0 +1,113 @@
+AI专项调研资讯 12/18
+一、Agent平台/应用/工作流
+1. 火山引擎展示托管智能体服务，可通过统一 API 管理任务
+火山引擎在 FORCE 大会上介绍火山 Managed Agents。企业开发者可以通过一套 API 创建智能体、启动会话、发送事件和订阅结果。平台负责工具调用、上下文管理、沙箱调度和任务中断后的恢复。
+原文：https://console.volcengine.com/ark/region%3Acn-beijing/docs/use-managed-agents-in-doubao-work
+2. Claude Enterprise 正式支持通过 MCP 隧道接入内网服务
+企业基础设施团队可在内网运行隧道程序，让成员以自定义连接器的形式使用内部 MCP 服务，无须为此开放入站防火墙端口。企业需联系客户团队开通，研究预览版隧道可以继续运行，但不会自动迁移。
+原文：https://claude.com/changelog/mcp-tunnels-is-generally-available
+3. Claude Desktop 支持与受管 MCP 服务互传文件
+使用第三方推理服务的组织可在 Claude Desktop 19.28495.1 及以上版本中，允许 Claude 将会话文件发送到受管 HTTP MCP 服务器，或保存服务器返回的文件。两项权限默认关闭，管理员可分别启用，SSH 和 WSL 会话不适用。
+原文：https://claude.com/changelog/desktop-3p-mcp-file-transfers
+
+二、多模态大模型
+1. 谷歌发布面向医学检索的多模态嵌入模型
+EmbeddingGemma for Biomedicine 将医学图像、临床文本和单细胞数据映射到统一的表示空间。开发者和研究人员可以在本地离线检索不同类型的数据，也可将模型用于分类和智能体应用。
+原文：https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/
+
+三、AI编程
+1. Claude 平台正式支持 OpenTelemetry 请求追踪
+开发者可在兼容 OpenTelemetry 的监控工具中追踪 Claude 调用，包括批量消息请求及延伸到 MCP 服务器的工具调用。平台还支持按最终用户查看 Token 消耗和错误记录。
+原文：https://claude.com/changelog/opentelemetry-for-claude-platform-is-generally-available
+2. Codex 0.179.0 支持置顶云端任务和隐藏两侧栏
+开发者可在智能体总览中置顶云端任务，收起左右两侧栏时仍能保留当前草稿。在 macOS 和 Linux 上，用户还能从终端侧栏打开文件或定位到本地文件管理器。
+原文：https://github.com/openai/codex/releases/tag/rust-v0.179.0
+3. Claude Code 2.1.352 可一次审查多层依赖分支
+在代码审查命令中加入 --stack，可同时检查当前分支和它所依赖的分支。结果按分支整理，配合 --comment 时，每条问题会发到对应分支的合并请求下。
+原文：https://github.com/anthropics/claude-code/releases/tag/v2.1.352
+4. Qwen Code 增加合并请求详情页和上下文快照入口
+0.30.5 版的 Web Shell 可在应用内查看改动文件和持续集成状态，也支持合并、自动合并与草稿操作。0.30.6 版允许点击上下文用量环，固定显示详情和快照入口，并可查看自动压缩阈值。
+原文：https://github.com/QwenLM/qwen-code/releases/tag/v0.30.6
+5. TRAE 揭晓匿名模型 Kuka-T 的身份为 Coze-2.2-Turbo
+TRAE 披露，12 月 3 日以 Kuka-T 代号开放试用的模型是火山方舟基于 Seed 打造的 Coze-2.2-Turbo。模型针对企业中的代码开发、数据分析和智能体任务执行进行了优化。
+原文：https://weibo.com/2/detail/5376761870155874
+6. KenseiUnityMCP 0.3.1 支持在 Unity 编辑器内执行测试并回看画面
+开发者可以让 MCP 客户端触发重新编译、取回错误信息，运行 EditMode 和 PlayMode 测试。工具还可读取界面结构、模拟玩家输入，逐帧记录运行画面，帮助定位交互故障。
+原文：https://github.com/KenseiTheOne/KenseiUnityMCP/releases/tag/v0.3.1
+7. Unity Agent Toolkit 1.0 按技术负责人、开发和测试配置智能体工作区
+项目为 Unity 开发整理了 122 项技能，提供技术负责人、开发和 QA 三套角色配置。仓库随附 101 项技能，另有 21 项需从 Unity 上游安装，工具清单分别记录来源和许可。
+原文：https://github.com/davins526/unity-agent-toolkit/releases/tag/v1.0.0
+8. UAIP 首次发布 Codex 插件，可直接操作和测试虚幻编辑器工程
+插件提供 8 项技能，通过 UAIP 的 HTTP 接口操作、观察和测试 Unreal Editor 工程，无须单独搭建 MCP 服务。该版本要求 Windows 64 位环境、UAIP 1.2.0 及以上版本和 Python 3.10 及以上版本。
+原文：https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins/releases/tag/CodexPlugin-v1.1.0
+9. Godot MCP Extended 2.1 新增扩展目录，配套地形、对话和任务工具
+开发者可在 Godot 面板内查看已装版本，直接安装、更新或卸载扩展。配套发布的 1.0.0 扩展包整合 Better Terrain、Dialogic 和 Quest Weaver，合计提供 47 个 MCP 工具。
+原文：https://github.com/reaver961025/godot-mcp-extended/releases/tag/v2.1.0
+
+四、AI应用
+1. Claude 账号登录功能开启测试，首批支持 22 款插件
+Free、Pro、Max、Ultra 和 Team 用户可以用 Claude 账号注册或登录 Runway、Vercel、WordPress.com 等插件，不必另建账号。此次测试仅用于注册和登录，HubSpot 和 Plaud 仍在后续接入名单中。
+原文：https://claude.com/changelog/sign-in-with-claude-is-now-available
+2. Google Finance 推出 iOS 应用，可用 AI 追问市场变化
+用户可在 iPhone 上跟踪自选列表、查看交互图表，并同步网页端的投资组合。应用支持用自然语言比较股票、查询市场变化，AI 回答附有相关网页链接。
+原文：https://blog.google/products-and-platforms/products/search/google-finance-ios-app/
+
+五、AI视频生成
+1. 阿里 HappyWan 优速版支持 4K 视频和 HDR 输出
+千问 AI 平台为 happywan-prime 开放 4K 视频生成，支持 UHD 和 DCI 两种画幅。4K 视频采用 10bit 色深和 H.265 编码，默认输出 SDR，用户可选择 HDR。标准版仍以 1080P 为上限。
+原文：https://help.aliyun.com/zh/model-studio/happywan-guide
+
+六、2D生图
+1. 腾讯发布混元图像 3.5，支持透明背景、组图生成和指定区域编辑
+混元图像 3.5 正式版支持一次上传最多 5 张参考图，最高输出 2K 图像。用户可以圈定要修改的对象，在连续调整画面时保留其他区域，也能成组生成风格一致的素材。腾讯云 API 的 2K 图片按输出计费，每张 0.20 元。
+原文：https://cloud.tencent.com/tokenhub/hy-image-v3.5
+
+七、TTS/声音克隆/音效音乐
+1. 英伟达更新 NeMo Speech 3.1，扩展语音转写与合成评测工具
+新版补充了 Nemotron 3.5 Transcribe 的部署与微调工具，优化了利用缓存处理连续音频的流式语音识别流程，并更新文本转语音的评测方法。
+原文：https://github.com/NVIDIA-NeMo/Speech/releases/tag/v3.1.0
+
+八、智能办公
+1. Claude 办公插件支持并行生成幻灯片，Word 可集中查看修订
+Claude 可沿用演示文稿或模板的样式，同时制作多张幻灯片。Word 插件把对文档所作的修订集中展示，方便用户逐项接受或拒绝。企业管理员还可在安全中心查看 Excel、Word、PowerPoint 和 Outlook 的相关控制项。
+原文：https://claude.com/changelog/claude-for-powerpoint-parallel-slides
+
+九、机器人/具身
+1. 赛力斯首款消费级机器狗 Brio 首秀，搭载豆包大模型
+12月17日，Brio 在火山引擎 FORCE 大会上首次公开亮相。采用轮足式设计、双眼显示屏，支持语音交流、表情互动、运动跟随、沿途讲解、睡前故事及家庭异常提醒。提供8种可养成性格，支持授权记忆及删除记忆。标志着赛力斯向家庭陪伴机器人市场拓展。具体功能表现尚待独立测试
+原文：https://www.ithome.com/1/043/534.htm
+
+十、游戏+Ai
+1. 《死了都要吃》用 Codely 重构科技树，覆盖 34 个脚本和 111 个节点
+在 Unity 中国开发挑战赛获奖项目《死了都要吃》中，开发者先确定科技树的重构目标，再让 Codely 梳理脚本和节点之间的关系，辅助修改跨系统代码。开发者最后进入引擎 Play 模式，检查改动能否按预期运行。
+原文：https://www.gameres.com/901203930.html
+2. 《谎言协议》把自由对话接入卡牌对手的质疑决策
+玩家可围绕盖牌时的声明追问对手。GNPC 从回答中提取线索，调整对手的怀疑度。四位对手各有不同的性格和判断倾向，是否质疑还会参考牌面概率与玩家此前的表现。翻牌结果和信誉规则决定最终胜负。
+原文：https://www.gameres.com/901203930.html
+3. 独立开发者技能包覆盖 HTML5 游戏提审和云存档测试
+indie-creator-skills 首版整理 6 项面向独立创作者的智能体技能，其中游戏相关流程包括检查提交给分发平台的构建包，以及验证云存档。仓库还提供技能格式校验和触发测试。
+原文：https://github.com/cy3329520/indie-creator-skills/releases/tag/v0.1.0
+4. Studio Toolkit 开放首个测试版，可检查 Roblox 界面动画和视频素材
+开发者可在本地记录界面补间动画，检查 Roblox 场景文件，并测量视频时序、音量和音画偏移。工具还提供只读视频分析 MCP 服务，方便智能体查询测试证据。
+原文：https://github.com/ThisIsGoofy/studio-toolkit-oss/releases/tag/v0.1.0-beta
+
+十一、3D美术
+1. Seedance 2.6 发布旗舰版与 Flash 版
+Seedance 2.6 发布旗舰版与 Flash 版：动作迁移被用进李连杰功夫短片，API 计划近期上线
+原文：https://www.pingwest.com/w/320827
+
+十二、3D动画生成
+1. MotionAI-Unity 0.4.6 开发预览版支持用文本和语音控制角色动作
+该 Unity SDK 面向 VRM 和标准人形角色，可根据文字或麦克风输入驱动动作，支持按起始姿势生成动作、平滑过渡，以及加载、播放和转换 VRMA 动画。
+原文：https://github.com/takago/MotionAI-Unity/releases/tag/v0.4.6
+2. 英伟达分享仿真动画案例，用统一时间轴解决音乐与动作错位
+开发者 Connor Secrist 用 Claude Code 辅助制作 Isaac Sim 扩展和浏览器编排工具，控制四台虚拟 Microduck 的合唱动作。为解决渲染速度慢于音乐播放造成的错位，他把音频和动作指令同步录制，再按 Omniverse Kit 时间轴逐帧渲染。
+原文：https://blogs.nvidia.com/blog/developers-simulation-frontier-ai-agents/
+
+十三、AI行业新闻/其他AI资讯
+1. 阿里披露 AI 模型与应用服务年化经常性收入突破 300 亿元
+12 月 17 日，阿里披露的 MaaS 年化经常性收入（ARR）突破 300 亿元，提前约三个月达到原定于 2027 年 3 月底完成的目标。该业务今年 5 月和 8 月披露的 ARR 分别为 80 亿元和 160 亿元。
+原文：https://m.ithome.com/html/1043708.htm
+2. Anthropic 公开 Claude 科研假设目录，拟提供最高 1 亿美元资助
+Anthropic 团队借助 Claude 分析公开科研数据，把筛选出的研究线索汇集到开放目录，供研究人员查阅和验证。公司还宣布将提供总额最高 1 亿美元的研究资助，支持科学家检验这些假设。
+原文：https://www.anthropic.com/conjectures
