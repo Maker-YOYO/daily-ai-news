@@ -1,0 +1,131 @@
+AI专项调研资讯 12/21
+一、Agent平台/应用/工作流
+1. 腾讯 WorkBuddy 接入 Qwen4-Max，订阅用户优先调用
+12 月 19 日，腾讯宣布将阿里的 Qwen4-Max 加入 WorkBuddy 内置模型。该模型支持原生视觉理解和百万 Token 上下文，可用于编程和多步骤任务。受资源限制，当前优先供订阅用户调用，后续再逐步扩大使用范围。
+原文：https://www.ithome.com/1/044/423.htm
+2. Claude 新增浏览器任务专用表单，用户可单独填写 PIN 和 API 密钥
+在 Claude Cowork 内置浏览器、Claude in Chrome 或云端浏览器执行任务时，用户可以在单独的表单内输入 PIN 和 API 密钥，由浏览器填入目标页面，无需把内容粘贴进聊天。该功能正向 Pro、Max、Ultra 和符合条件的团队及企业套餐推送，后两类套餐不含云端浏览器。
+原文：https://claude.com/changelog/secure-form-pins-and-api-keys
+3. n8n 2.50.16 修复智能体重试时重复执行工具的问题
+n8n 在 2.50.16 版本中调整 AI Agent 节点的自动修复逻辑，支持解析包含多个内容块的回复，并对重试时重复出现的工具操作去重。同版还修复了调度任务在上轮结束后未及时接续的问题。
+原文：https://github.com/n8n-io/n8n/releases/tag/n8n%402.50.16
+
+二、多模态大模型
+1. Mistral 5 Nano 与 Flash 开放预览权重
+12 月 17 日，Mistral AI 公布与英伟达合作开发的两款模型。Nano 总参数 950 亿、激活 70 亿，可在单张 NVIDIA Hopper GPU 上运行；Flash 总参数 4220 亿、激活 240 亿。两款预览模型均可通过 API 使用，权重按 Mistral Ecosystem Open-Weight 5 许可提供。
+原文：https://mistral.ai/news/mistral-5/
+2. OpenAI 发布 GPT-Live-1.2，可同时听、说和看实时视频
+OpenAI 于 12 月 18 日推出 GPT-Live-1.2，并通过 API 开放全双工视频能力。ChatGPT 的 Plus、Pro、Business 和 Enterprise 用户在 iOS、Android 上可边通话边分享摄像头画面或手机屏幕；Free 和 Go 默认使用 Quip 版本。该模型还为 Codex 语音和 dot 通话提供支持。
+原文：https://openai.com/index/introducing-gpt-live-1-2/
+3. 谷歌推出 Gemini Helium，面向高频请求和并行智能体任务
+12 月 18 日，谷歌推出基于 Gemini 4 Hydrogen 调整的 Gemini Helium。模型接受文本、图片、音频和视频，输入输出合计上下文最高 100 万 Token，可并行调用工具，处理调试、根因定位和多步骤工作。开发者可通过 Gemini API、AI Studio 和 Antigravity 使用。
+原文：https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/
+4. 美团 LongCat-2.6-Flash-Preview 开放预览，适配多款智能体工具
+美团 LongCat API 平台 12 月 18 日更新模型列表，新增 LongCat-2.6-Flash-Preview。新版本面向快速响应和推理场景，可接入 Claude Code、Codex 和 Hermes，供开发者在已有工具中调用。
+原文：https://longcat.chat/platform/docs/ChangeLog.html
+
+三、AI编程
+1. GitHub Copilot 正式接入 Gemini Helium
+GitHub 将 Gemini Helium 加入 Copilot 模型选择器，支持在 Copilot 应用、命令行和 VS Code 中连续调用工具完成开发任务。采用按量计费的 Pro、Pro+、Max、Business 和 Enterprise 套餐可用，仍使用高级请求额度的年订阅不包含该模型。
+原文：https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/
+2. Claude Code 2.1.353 正式开放 MCP 服务器提供的技能
+Claude Code 2.1.353 将 MCP 服务器提供的技能转为正式可用。命令行以 JSON 格式输出时，若后台工作触发新一轮对话，开发者可从 earlier_results 读取前几轮的回答。遇到被拦截的操作，也可以拒绝并继续下一条提示。
+原文：https://github.com/anthropics/claude-code/releases/tag/v2.1.353
+3. Qwen Code 0.30.9 支持钉钉登录和网页预览元素检查
+Qwen Code 在 qwen serve 中接入钉钉 OAuth 2.0 登录，覆盖桌面和移动端的 Web Shell 登录及会话失效后的重新登录。开发者可选择在网页预览中点选元素并收集控制台诊断信息，也可为本地智能体预先启动备用进程。
+原文：https://github.com/QwenLM/qwen-code/releases/tag/v0.30.9
+4. Copilot CLI 1.0.129 支持跨会话保留项目目录权限
+开发者可在同一仓库中为后续会话保存获准访问的目录，并随时查看或撤销授权。新版本还能在受信任工作区内读取项目技能和 MCP 服务配置，减少每次启动时重复指定工具的步骤。
+原文：https://github.com/github/copilot-cli/releases/tag/v1.0.129
+
+四、AI应用
+1. ChatGPT 的 dot 登陆 Apple Watch，支持收发消息和语音通话
+符合条件且年满 18 岁的 Plus、Pro 和 Business 用户，可在搭载 watchOS 26 或更高版本的 Apple Watch 上查看 dot 消息、打字或听写回复，也可发起语音通话。配对的 iPhone 需安装最新版 ChatGPT 并启用 dot，完成登录后手表可独立联网。手表暂不支持普通 ChatGPT 会话。
+原文：https://openai.com/products/release-notes/?category=chatgpt
+
+五、AI视频生成
+1. Seedance 2.6 已开放 API 调用，Flash 版尚未开放
+火山方舟将 doubao-seedance-2-6-261215 列入模型发布公告。开发者可在线体验 Seedance 2.6，也可通过视频生成任务接口调用。火山方舟在同一份接口文档中将 2.6 Flash 的在线体验和 API 调用列为即将开放。
+原文：https://console.volcengine.com/ark/region%3Acn-beijing/docs/create-video-generation-task-api
+
+六、3D模型
+1. DrakeMesh 0.5.0 默认将照片色彩烘焙成 4K UV 贴图
+DrakeMesh 用 TripoSG 从单张照片重建几何形状，再把照片与模型对齐，由 Blender 烘焙 4K UV 颜色贴图。生成的网格仍可编辑，用户也可选择更低的贴图分辨率，或只查看没有纹理的形体。
+原文：https://github.com/JoaquimLegal/DrakeMesh/releases/tag/v0.5.0
+
+七、TTS/声音克隆/音效音乐
+1. Suno 推出移动端 Spin，可边听边调整后续生成的歌曲
+Suno 在 iOS 和 Android 客户端推出 Spin。用户从声音或情绪起步，调整曲风、乐器、节奏、人声及部分元素的强度，也可导入已有歌曲，选择借鉴风格或保留更多旋律与歌词。修改会影响接下来生成的歌曲，不改变当前播放的作品。
+原文：https://help.suno.com/en/articles/15345601
+2. Meta发布Muse Realtime Voice，开放实时语音模型API
+Meta于12月17日正式发布实时语音模型 Muse Realtime Voice，并通过 Meta Model API 向开发者开放。该模型采用语音到语音（Speech-to-Speech）架构，主打低延迟、自然流畅的实时对话，支持在语音交互过程中将复杂任务异步交由文本模型或开发者自有智能体处理，使AI能够在后台执行任务的同时继续与用户交流。Muse Realtime Voice 提供超过200种预设语音，支持自定义AI角色性格、表达风格、措辞和应用策略，并允许开发者自主决定哪些请求由语音模型直接回答、哪些交由后台智能体处理。性能方面，Meta采用 EVA-Bench、τ-Voice2.0和 Artificial Analysis Speech-to-Speech Index 等基准评估模型的推理、任务执行及对话表现。输入音频每小时成本为1.41美元，其中语音处理成本为1.20美元，Ember1.0Token成本为0.21美元。
+原文：https://research.meta.ai/blog/muse-realtime-voice
+3. DeepSeek 上线语音助手：四种海洋音色可选，接入灵动岛像打电话
+DeepSeek 语音能力最近转正，直接做进系统交互层：iOS 端接入灵动岛和实时活动，锁屏就能挂断、关麦克风；安卓端对接荣耀灵动胶囊和小米超级岛，无需切回 App 即可控制对话。体验更接近一通电话，而非在应用里按按钮——这和"语音助手"的命名对得上。
+功能覆盖陪聊、问答、查信息、写作和分析，可在对话里语音提问、用选定音色回复，并带"智能搜索"开关，打开后能调用联网信息。
+原文：https://www.ithome.com/1/043/783.htm
+
+八、智能办公
+1. Claude 桌面端测试 Quick write，可在其他应用中直接听写
+Claude 桌面端开始向 Free、Pro、Max 和 Ultra 用户推送跨应用听写测试。用户开启功能后，在 macOS 上按住右侧 Command，或在 Windows、Linux X11 上按住右侧 Ctrl，即可在光标位置输入文字。默认会整理口述内容，也可关闭整理，保留说话时的原词。
+原文：https://claude.com/changelog/dictate-with-quick-write
+2. Kimi Work 3.2.34 新增行业插件套件，可点名引用上传文件
+Kimi Work 在插件区把同一行业常用的工具打包，用户可以一次安装整套插件。上传多份文件后，可在输入框用 @ 指定其中一份。新版还调整了 PPT、DOCX 和 PDF 的预览与编辑体验，并修复部分自动更新和远程设备连接问题。
+原文：https://www.kimi.com/help/kimi-work/release-notes
+
+九、游戏+Ai
+1. 米哈游披露多智能体迁移渲染管线案例，预研项目用时约两周
+12 月 18 日，米哈游企业发展总裁殷春波在中国游戏产业年会上介绍，一项涉及十几万行代码的渲染管线迁移，过去要由技术团队花数月完成，这次在预研项目中用时约两周。多个智能体分工迁移、互查代码，逐像素比对新旧场景画面，发现差异后排查和修复。工程师负责架构设计及关键方案选择。
+原文：https://cj.sina.com.cn/articles/view/2131593523/7f0d893302001r82r
+2. 游族披露《异闻同行》《代号：双人》两款在研游戏的 AI 叙事玩法
+游族网络 CEO 陈芳在中国游戏产业年会上介绍两款在研项目。《异闻同行》采用中式悬疑题材，玩家的行为可以实时改变剧情走向。《代号：双人》由两名玩家各自控制角色，从不同视角合作推进剧情，AI 在关键节点衍生隐藏情节。
+原文：https://finance.eastmoney.com/a/202612193959722165.html
+3. Roblox 开放无界面 Studio 抢先体验申请，外部智能体可在后台编辑和试玩
+Roblox 推出 Headless Studio 早期体验计划。参与者可通过 Studio 内置的 MCP 服务器连接 Claude Code、Cursor 或 Codex，在后台打开、修改、试玩和保存项目，无需为每个会话打开编辑器窗口。官方称这一模式可减少内存及 CPU 占用，便于同时运行多个智能体。
+原文：https://devforum.roblox.com/t/early-access-program-headless-roblox-studio-mcp/5038555
+4. GameCrewKit 发布游戏开发协作套件，支持按角色分工和退稿复核
+GameCrewKit 将团队手册和本地协作工具 Hub 放在同一套件中。制作人交代目标、权限和交付条件后，AI 负责人调度策划、程序、美术和测试，保留任务交接和版本记录。Windows 示例由六名模拟成员演练关卡稿退回、修订和复核。
+原文：https://github.com/elaina42ash/GameCrewKit/releases/tag/2026.12.20
+5. 《朝堂》开放多智能体策略游戏技术预览，换相后会复核旧提案
+《朝堂》为五位角色智能体分别配置记忆、权限和工具。玩家批复后，引擎在执行前复核身份和存档版本，并支持快照回滚。离线案例演示了丞相换任后，新任角色无法直接沿用前任已签发但未经批准的奏折。
+原文：https://github.com/1dddd1113sc/chaotang/releases/tag/v0.1.0-pre.1
+6. game-assets 0.6.0 新增需署名素材选项，可自动整理游戏署名清单
+这款供 AI 智能体检索游戏美术素材的 MCP 工具，默认仍使用无需署名的素材。项目明确允许后，工具可纳入 CC BY 2.0 至 4.0 和 OGA BY 3.0 素材，把已采用素材的署名要求写入 ASSET_CREDITS.md，并在审计结果中列出。
+原文：https://github.com/Rare-Works/game-assets/releases/tag/v0.6.0
+7. Roblox Place Analyst 0.6.0 可将竞品观察和试玩计划整理成交互报告
+第三方项目 Roblox Place Analyst 支持对比公开的游戏资料，加入附有来源的观察记录并导出交互式 HTML 报告。开发者还可把原创原型方案拆成玩家、服务端和客户端流程，生成试玩检查清单。项目提供 Hideout 示例。
+原文：https://github.com/donnkoe/roblox-place-analyst/releases/tag/v0.6.0
+8. Unity MCP Tools 推出实验版，默认检查场景，写入须单独授权
+7reporter 发布 Unity MCP Tools 0.1.0，提供九项本地 MCP 工具，智能体可检查 Unity 场景，取得明确授权后才可修改编辑器内容。项目提供 Node 自动化测试，Unity 编辑器内 C# 包的编译与集成仍待实机验证。
+原文：https://github.com/7reporter/unity-mcp-tools/releases/tag/v0.1.0
+9. BlondieMCP 发布 0.1.2，智能体无需启动 Unity 即可只读检查项目
+BlondieMCP 直接解析 Unity 项目中的 YAML 文件，把场景、预制体、ScriptableObject 和资源引用整理成便于智能体查询的结构，可在未安装编辑器的设备或持续集成环境中检查引用关系。
+原文：https://github.com/EntropicEquanimity/BlondieMCP/releases/tag/v0.1.2
+10. Unity-MCP 2.1.1 修复命令行误把批处理进程当作已打开编辑器的问题
+AI Game Developer 的 Unity-MCP 命令行工具修正了 Unity 进程识别逻辑。通过批处理运行的任务不再被识别为已经打开的交互式编辑器，避免两种运行模式混淆。
+原文：https://github.com/IvanMurzak/Unity-MCP/releases/tag/2.1.1
+
+十、3D动画生成
+1. 如意动作引擎 2.0 支持关键姿态补间，导入虚幻和 Godot 后可回读核对
+Windows x64 版允许智能体指定角色的关键姿态、迈步次数和持物方式，由引擎补齐动作。系统会报告脚滑、关节过度扭转、穿模和重心不稳等问题，并能在导入 Unreal 或 Godot 后回读核对。2.0 起可免费用于评估和原型开发，商业产品的正式制作需另获授权。
+原文：https://github.com/wangzhe04/ruyi-motion/releases/tag/v2.0.0
+
+十一、AI行业新闻/其他AI资讯
+1. B站 Toy 累计体验量突破 2 亿次，月活达到千万量级
+B站网页互动平台 Toy 今年 6 月开始内测，10 月中旬转入公测。创作者可以把自己开发或借助 AI 生成的网页发布为小游戏、测试工具等互动作品，用户可从搜索页的 Toy 分区或视频详情页进入。到 12 月 18 日，平台累计体验量已超过 2 亿次。
+原文：https://www.cjcn.com.cn/news/show-532374.html
+2. 马斯克披露 Grok 4.8 和 4.9 的发布计划
+马斯克在 12 月 18 日披露，1.7 万亿参数的 Grok 4.8 正在进行强化学习，计划在 12 月 21 日开始的一周内推出。采用循环架构的 1.8 万亿参数版本预计随后进入强化学习，计划在发文约三至四周后以 Grok 4.9 的名称推出。
+原文：https://www.ithome.com/1/043/981.htm
+3. OpenAI 公布内部研究，追踪人类研究员对 Codex 决策的了解程度
+OpenAI 研究人员复盘近期 Codex 会话，在选择题中辨认智能体实际做过的决定。对自己认为最重要的决定，研究人员答对了 51%，随机选择的基线为 33%。该研究还发现，剔除批量工作流后，4 月至 11 月 Codex 作出的研究设计决策数量增至 16 倍，同期流量增至 8 倍。
+原文：https://openai.com/index/human-oversight-of-ai-research/
+4. Anthropic 计划从下一款 Opus 起限制大模型预训练研究用途
+Anthropic 于 12 月 18 日公布新的研究用途限制，计划从下一款 Opus 模型开始，限制使用 Claude 开展大语言模型预训练研究。列明的任务涉及预训练数据、分词器、模型架构、优化器和规模扩展，覆盖不同参数规模的模型。
+原文：https://www.anthropic.com/news/expanding-safeguards-ai-research
+5. 网易披露《逆水寒》手游 AI 门客超 4000 万位，近 90 万名《蛋仔派对》创作者用过 AI 问答助手
+12 月 18 日，网易副总裁庞大智在中国游戏产业年会上介绍，《逆水寒》手游已生成超过 4000 万位 AI 门客，玩家可自定义角色外貌、性格和故事。《蛋仔派对》已有近 90 万名创作者使用 AI 问答助手，累计与 AI 协同编写数十万行代码。
+原文：https://www.gameres.com/901203953.html
+6. 游戏产业 AI 报告：国内收入前 50 家游戏企业中，56% 已组建 AI 实验室或专项团队
+《2026中国游戏产业AI发展报告》显示，按收入排名的国内前 50 家游戏企业中，约八成已公开披露 AI 布局，56% 已成立 AI 实验室或专项团队，约 36% 已开展自研模型、工具平台或引擎建设。
+原文：https://www.cnfin.com/hg-lb/detail/20261219/4511403_1.html
