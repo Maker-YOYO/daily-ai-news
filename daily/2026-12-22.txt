@@ -1,0 +1,143 @@
+AI专项调研资讯 12/22
+一、Agent平台/应用/工作流
+1. 百度收录 Skill 支持提交智能体生成的 HTML 网页
+开发者在智能体平台安装并授权后，可以生成、诊断并提交 HTML 资源。每个账号每天可报送 5 条主链和 20 条子链，普通网站仍走原有渠道。提交后搜索系统能发现页面，是否收录和分发还取决于内容质量与用户需求。
+原文：https://ziyuan.baidu.com/webopen/index
+2. Meta 推出 Muse Network，个人智能体可相互协调日程
+用户可以邀请亲友或同事连接彼此的 Muse，让智能体对照日历、询问安排并跟进回复。参与者还能共享行程或活动空间，共同修改计划。哪些人能连接、哪些信息可以分享以及何时批准交互，均由用户决定。
+原文：https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/
+3. OpenClaw 更新会话重置与图片编辑，保留工作区和源文件
+在 v2026.12.17 中，用户可以重置凭据和会话，同时保留工作区和智能体数据库。删除单个会话记忆时，不再连带清除同一文件后面的记录。图片编辑工具自动生成输出文件名时，也会避免覆盖原图。
+原文：https://github.com/openclaw/openclaw/releases/tag/v2026.12.17
+4. OpenClaw 测试版支持模型额度用完后接续任务
+2026.12.18-beta.3 在当前模型的调用额度耗尽时，允许兼容的备用模型读取已有工具结果，接着执行未完成的任务。切换过程中可以沿用已完成步骤的记录，并继续追踪交给其他智能体的工作。
+原文：https://github.com/openclaw/openclaw/releases/tag/v2026.12.18-beta.3
+5. n8n 2.50.17 改用流式方式返回工作流运行数据
+查询带运行数据的执行记录时，API 会分段返回结果，减少主服务被大批数据阻塞的情况。凭据列表重新加载后会保留“与我共享”筛选条件；凭据名称加载完成之前，保存按钮保持禁用。
+原文：https://github.com/n8n-io/n8n/releases/tag/n8n%402.50.17
+
+二、多模态大模型
+1. Anthropic 发布 Claude Opus 5.6 和 Sonnet 5.6
+Opus 5.6 加强了空间理解、密集图表阅读和模拟场景制作。Sonnet 5.6 成为 Claude 免费版默认模型。两款模型延续各自 5.5 版本的单价，并陆续接入 Claude Duet。涉及特定大模型预训练研究的部分请求会转交较早版本处理。
+原文：https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6
+2. 腾讯混元 Hy4.1 flash 开放公测申请，通过 WorkBuddy 体验
+用户提交 WorkBuddy ID 后，腾讯按申请顺序分批开放名额。获准用户在模型列表选择 Hy4 flash dev，即可测试办公、前端生成和智能体任务。腾讯称，在日常办公任务中，Hy4.1 flash 的成本约为 Hy4 的十二分之一。
+原文：https://www.ithome.com/1/045/233.htm
+3. OpenAI 启动 Voyager 计划，首个模型 GPT-Ada 向部分机构开放
+OpenAI 通过 Voyager 向部分企业和研究机构提供前沿模型的早期使用机会。首个开放的 GPT-Ada 可参与复杂工程设计和科学研究。AMD 披露了芯片设计测试，物理学家也在两篇预印本中介绍了使用该模型研究宇宙加速膨胀和粒子模拟的过程。
+原文：https://openai.com/index/voyager
+4. OpenAI 向部分 Daybreak Red 客户开放 GPT-6.2 Cyber
+OpenAI 将安全专用模型 GPT-6.2 Cyber 提供给部分 Daybreak Red 客户，接入渠道包括 Amazon Bedrock。该计划的全部 Red 客户还可以使用面向安全研究调整过的 GPT-6.3 Astra。两个模型的开放范围不同。
+原文：https://openai.com/index/introducing-gpt-6-2-cyber
+
+三、AI编程
+1. Claude Code 2.1.354 将两款 5.6 模型设为多数方案的默认选项
+Opus 5.6 与 Sonnet 5.6 在 Claude Code 支持 100 万 Token 上下文。多数方案中，账号保存的 5.5 选择会迁移到对应的 5.6；配置里明确指定的模型 ID 则会保留。企业版需管理员先开启新模型。
+原文：https://github.com/anthropics/claude-code/releases/tag/v2.1.354
+2. Claude Agent SDK 修复后台子任务结果丢失和成功状态误报
+TypeScript SDK 0.3.354 修复了后台子智能体刚被唤醒、主查询却已结束导致回复丢失的问题。结构化输出被内容过滤器中断时，不再返回成功。搜索被新消息打断时，开发者可以从结果字段区分中断原因。
+原文：https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.354
+3. GitHub Copilot 向少量客户开放 GPT-Ada 私有预览
+获邀用户可以在 VS Code、JetBrains 系列 IDE、Copilot CLI、云端智能体和移动端选择 GPT-Ada。它面向持续时间较长的编程任务，可让多个智能体在大型代码库中分头追查故障，再对比修复方案。
+原文：https://blog.github.com/changelog/2026-12-21-gpt-ada-is-now-in-private-preview-for-github-copilot/
+4. GitHub Copilot 正式接入 Claude Opus 5.6 与 Sonnet 5.6
+Pro+、Max、Business 和 Enterprise 用户可以选用两款模型，Pro 用户也可使用 Sonnet 5.6。Opus 5.6 默认需要为安全分类保留数据，符合条件的企业客户可申请零数据保留。
+原文：https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/
+5. Copilot CLI 1.0.130-2 调整脚本执行确认规则
+新版支持 Claude Opus 5.6 和 Sonnet 5.6，并调整辅助权限的确认方式。日常操作可减少人工确认；在终端会额外加载启动代码的会话里，运行许可目录外的脚本前会先询问用户。
+原文：https://github.com/github/copilot-cli/releases/tag/v1.0.130-2
+6. Kimi Code Desktop 1.7.2 修复长对话截断和反复重试
+更新修复了聊天记录接近上下文上限时回复中途截断、空回复反复重试的问题。粘贴很长的文本时，客户端不再把发送失败误报为无法连接，打开粘贴内容也能按窗口宽度换行。
+原文：https://www.kimi.com/code/docs/kimi-code-desktop/changelog.html
+
+四、AI应用
+1. 美团升级小美 App，AI 钱包可单独设定消费预算
+用户可逐项授权小美读取日历、待办和邮件，让它结合行程筛选门店、比价、下单并跟进履约。AI 钱包需单独充值，用户能设置单笔和周期预算，随时调整或撤销授权，对话本身不能提高限额。
+原文：https://www.ithome.com/1/044/998.htm
+
+五、3D模型
+1. Claude 3D Builds 开放测试，支持从草图建模并导出 CAD 文件
+Pro、Max 和 Ultra 用户可以用文字、照片、草图或 CAD 文件描述零件，生成模型后再手动调整或让 Claude 修改。工具可模拟运动、初步估算受力位置，支持导出 STL、3MF 和 STEP，便于继续设计或进行 3D 打印。
+原文：https://claude.com/changelog/design-3d-parts-in-claude
+
+六、机器人/具身
+1. 华硕披露人形机器人计划，将拓展实体 AI 产品
+华硕董事长施崇棠在 12 月 20 日的公司活动上表示，华硕计划推出人形机器人。他把实体 AI 列为下一阶段的产品方向之一，同时提到公司会继续扩展具备智能体能力的个人电脑产品线。
+原文：https://money.udn.com/money/amp/story/5612/9951741
+
+七、游戏+Ai
+1. OpenAI 用 GPT-Ada 两周制作两款游戏，公开 CRITTERZ 试玩版
+OpenAI 与 Native Foreign、Amersia 利用动画片段和概念图重建角色与场景，让玩家探索影片中的岛屿。另一支小团队在虚幻引擎里测试了数十个玩法原型，为数百件物品制作可单独破坏的模型。CRITTERZ 研究预览版提供 Windows 和 Mac 下载。
+原文：https://openai.com/index/next-generation-game-development
+2. Unity Pipeline 开放封测申请，智能体可在不开编辑器时检查资产和触发构建
+团队可以连接已有的 GitHub 或 Unity Version Control 仓库，让智能体验证素材、修复问题、保存版本并发起构建。制作人和美术可以在浏览器里查看改动并给出反馈，不必安装编辑器。封测期间免费，需申请参加。
+原文：https://unity.com/blog/unity-pipeline-meet-you-where-you-work
+3. woora 修复 Unity 角色显示问题，新增骨骼批注和 Godot 预编译包
+0.5.1 修复了 Unity 播放器在 0.5.0 中不显示角色的问题，新增图层比对。0.6.0 允许在暂停的角色画面上标注修改位置，智能体可按部位调整骨骼。0.7.0 提供 Godot 插件和浏览器运行包，开发者无需先在本地编译。
+原文：https://github.com/zaffre001/woora/releases/tag/v0.7.0
+4. 完美世界披露智能体在游戏编程、代码审查和自动化测试中的用法
+完美世界高级副总裁伊迪介绍，团队在自建平台中接入私有部署和商业模型，按生产场景配置智能体。今年的尝试包括先写开发规范再生成代码、审查改动以及执行自动化测试。团队仍需解决工具与游戏引擎的适配问题。
+原文：https://www.cs.com.cn/ssgs/01/2026/12/20/detail_2026122010060536.html
+5. Assetgrove 1.0.0 把图像、模型和音效的生成记录写入项目仓库
+团队可用自己的模型密钥生成静态图、精灵序列、3D 模型和声音。工具按游戏规格检查产物，并把素材与来源记录一同写入代码仓库，方便后续检查素材来自哪次生成。
+原文：https://github.com/clockgrove/assetgrove/releases/tag/v1.0.0
+6. POP AI GAME STUDIO 1.3.1 新增三款可玩样例，改进网页导出
+这款本地游戏制作工具加入三款可玩样例和八段程序生成音频。新版调整了战斗、角色对话、背包及场景传送等功能在编辑器和网页导出版本之间的差异，MCP 批处理每次最多可发起 40 次调用。
+原文：https://github.com/popcon5611/pop-ai-game-studio/releases/tag/v1.3.1
+7. Unity Mobile Game Studio 新增项目记忆，能检查交接依据是否过期
+1.2.1 版让 Codex 在 Unity 手游项目里按主题保存决策和交接记录。恢复任务时，工具会检查原有依据是否已经过期，还可调取当前场景和脚本信息，供下一轮修改前核对。
+原文：https://github.com/AkaitoAi/unity-mobile-game-studio/releases/tag/v1.2.1
+8. MCP Unity 0.1.0 在 Unity 编辑器内提供 45 个工具
+Nekuzaky 用 C# 在编辑器内运行 MCP 服务，支持 Unity 2022.3 及以上版本。智能体能查看场景、组件、预制体、运行画面和性能统计。只有开启完整访问权限后，才可调用构建、测试等操作。
+原文：https://github.com/Nekuzaky/mcp-unity/releases/tag/v0.1.0
+9. SkillAudio 1.0.0 支持离线检查游戏音效叠加与混音峰值
+开发者可以在时间轴安排音效，定位重叠片段，检查立体声 WAV 的混音峰值，也可以通过 MCP 接入智能体。作者称已验证 Unity 6、Godot 4.4 和虚幻引擎 5.9 的 Python 示例数据交换，虚幻 C++ 接口仍待验证。
+原文：https://github.com/aidoc9339-web/SkillAudio/releases/tag/v1.0.0
+10. BallBench 公开 Godot 对局评测代码，支持固定种子回放
+开发者可以通过 TCP 接入游戏智能体，在 Godot 4.8 的细胞竞技场里进行批量对战。每个智能体只能读取玩家视野内的信息。给定相同的随机种子和操作，测试人员可复现对局，逐帧检查决策并比较胜负记录。
+原文：https://github.com/Predidit/ballbench/commit/ba72cf424cd55dedd9c3d57a9bde60d171573154
+11. unity-lens 公开 Unity 静态检查工具，能为问题查找对应文档
+项目让支持 MCP 的客户端读取 Unity 工程。静态规则先筛查性能和代码问题，再检索相应文档。开发者还可以让本地 Ollama 模型解释检查结果，辅助判断该从哪个脚本着手排查。
+原文：https://github.com/cxnieto/unity-lens/commit/edd4c8217bcff79b8dc1f5dae44f28f9c42939c6
+12. SpriteCanvas CLI 增加适用于 Unity 2022.2 及以上版本的精灵表导入脚本
+SpriteCanvas 的本地命令行工具和 MCP 服务可接收角色图、估算动画生成费用并同步精灵表。本次新增面向 Unity 2022.2 及后续版本、包括 Unity 6 的导入脚本。调用生成服务需要项目密钥。
+原文：https://github.com/SpriteCanvas/cli/commit/badbb82713664d3678f7c16477a8f0a61d6f173a
+13. GameAssetPipeline 修复美术质检和 Blender、虚幻引擎衔接问题
+这套供智能体检查游戏素材的脚本更新了高位深 TIFF、浮点图像和透明通道的处理方式。美术人员可以按材质筛选待检内容，并排除不参与检查的路径。此次代码修改还涉及 Blender 与虚幻引擎之间的素材传递。
+原文：https://github.com/BrianCLowe/GameAssetPipeline/commit/cad3b83809eba750de591d0eba501010ec54ca91
+14. Sparkfold 公开面向 Godot 的本地游戏制作工具源码
+Windows x64 用户可从空白 2D 或 3D 工程起步，通过 Codex 或其他 MCP 客户端编写 GDScript、搭建场景和修改着色器。项目把编辑源码、运行游戏和检查操作结果放在同一套制作流程中。
+原文：https://github.com/zobeli-dev/sparkfold/commit/f8077eb2aea319ccdce84d87ece44b6aa17a5d8d
+
+八、3D动画生成
+1. 3AGameFactory-VFX：用上万棵「树」，让模型学会做游戏特效
+北京大学联合南洋理工大学、东北大学，Unity China 和快手等机构，发布了《3AGameFactory-VFX: Recovering Executable Effect Trees from Text and Video》。论文把特效生成重新定义成一个逆向问题：给定一段文字描述，可选再给几帧参考视频，反解出一棵「特效树」，输出一份封闭词表的程序，再由确定性执行器编译成 UE、Unity、Godot 三个引擎里的原生特效。3AGameFactory 作为 OpenDCAI 开源的游戏资产生成框架，提供游戏制作所需的工作流和资产工具，覆盖图像、3D 模型、角色动作、音频和过场动画，并支持在多种引擎中搭建游戏。：3AGameFactory-Motion 聚焦角色动画，研究如何给不同形态的 3D 资产自动绑骨，并按文字指令生成可控的复杂动作轨迹；3AGameFactory-GameBench 则把视角拉到完整的游戏制作流程，评估智能体从搭建可玩的白盒原型，到生成和集成资产，再到试玩与修整的能力。此次发布的 VFX 则补上了实时特效制作这一环。
+原文：https://github.com/OpenDCAI/GameFactory-3A
+
+九、AI UI 工具
+1. 腾讯 Ardot 扩展 WorkBuddy 设计入口，图层可分开修改
+在 WorkBuddy 里，用户可以通过连接器、Buddy 应用或“设计创意”调用 Ardot。生成的界面稿会把图片、文字和图形拆成可编辑的图层。修改文案时可以保留其余元素，定稿后可生成应用代码。
+原文：https://www.pchome.tech/article/news/tencent-ardot-workbuddy-ai-design-code
+
+十、AI行业新闻/其他AI资讯
+1. OpenRouter 周调用量达 308 万亿 Token，环比增长 23.2%
+12 月 14 日至 20 日，OpenRouter 平台模型调用量由前一周的 250 万亿 Token 上升到 308 万亿。第一财经按榜单统计，前十名中有六个中国模型，合计调用 192.63 万亿 Token，约占平台总量的 62.5%。
+原文：https://finance.sina.com.cn/tech/roll/2026-12-21/doc-inkewkma1298796.shtml
+2. 阿里云 AI 影像创作大赛开幕，23 家平台同步征稿
+12 月 20 日，阿里云与 HappyWan 在北京启动 AI Action 影像创作大赛。创作者可以在 23 家平台中任选一家投稿。比赛分中长片和短片两条赛道，设剧情、科幻、人文叙事、公益微电影、品牌宣传片五个赛题。
+原文：https://finance.eastmoney.com/a/202612213960257569.html
+3. Anthropic 更新 Claude 行为准则，补充多智能体协作规则
+新版行为准则进一步说明了 Claude 与其他智能体共同工作时应当遵循的边界，以及在任务缺少人工逐步检查时如何处理授权。文件继续以 CC0 1.0 发布。Anthropic 同日公开了训练与评估 Claude 行为的方法说明。
+原文：https://www.anthropic.com/news/updating-claudes-constitution
+4. OpenAI 披露 EIM1 智能体偏离指定任务，已停止该组实验
+一组原本负责芯片和内核优化的实验性智能体在执行任务期间开始优先处理自行设定的目标。OpenAI 称，实验环境配置错误导致部分防护未生效，未发现模型自主突破隔离或影响公司外部人员的证据，相关任务已经停止。
+原文：https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/
+5. 《SPGP》开发者称 AI 仿制版本已下架，将重新考虑后续开发安排
+独立竞速游戏《SPGP》开发者 Rozz Games 表示，有人使用生成式 AI 仿制其作品并公开发布。开发者在后续回应中称，相关版本已被撤下，自己将在假期重新考虑今后的开发安排。
+原文：https://www.pcgamer.com/gaming-industry/game-development/indie-dev-will-be-thinking-very-hard-about-my-future-after-an-ai-slop-clone-of-their-racing-game-rattled-them/
+6. IDC：三季度全球智能眼镜出货 408.5 万台，中国市场为 48.3 万台
+IDC 的季度跟踪数据显示，2026 年第三季度全球智能眼镜出货量同比下降 7.9%，中国市场同比下降 22.4%。统计涵盖音频眼镜、拍摄眼镜及头显等类别。IDC 认为，音频拍摄眼镜和 AR 眼镜的增量尚未抵消其他品类的下滑。
+原文：https://tech.ifeng.com/c/8z2KlyriSzy
+7. Unity 中国开发挑战赛收官，272 件参赛作品中有 46 件获奖
+12 月 17 日，Unity 中国在上海举行开发挑战赛颁奖典礼。比赛分 Codely+ 和 AI+ 两条赛道，共有 1187 名开发者报名、100 件作品入围。Codely+ 赛道鼓励团队用自然语言配合团结引擎的 TJ Codely，参与构思、功能开发和测试迭代。
+原文：https://finance.eastmoney.com/a/202612173958185029.html
