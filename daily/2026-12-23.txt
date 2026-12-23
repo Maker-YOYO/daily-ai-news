@@ -1,0 +1,187 @@
+AI专项调研资讯 12/23
+一、Agent平台/应用/工作流
+1. OpenClaw 2026.12.18 正式版接入 Claude 5.6，支持迁移已有记忆
+新版内置的 Opus 和 Sonnet 快捷选项默认指向 5.6，手动指定的模型版本保留不变。用户可将旧记忆转入 Knowledge，在自动化任务运行期间询问文件内容，还能查看定期任务的改进建议。
+原文：https://github.com/openclaw/openclaw/releases/tag/v2026.12.18
+2. OpenClaw 新测试版加入侧边对话，可沿用主会话上下文
+2026.12.21-beta.1 支持在主对话旁单独追问，保留原有历史记录和摘要。iOS 端可以在浮层中提问，不必放弃正在编辑的草稿。用户也可选择试用第二版 OpenClaw ID，在升级远程访问时保留原有地址。
+原文：https://github.com/openclaw/openclaw/releases/tag/v2026.12.21-beta.1
+3. n8n 3.8.0 调整工作流配置和智能助手交互
+用 AI 搭建工作流时，助手会通过表单收集配置值，并在调用工具时应用上下文提示。用户在日志面板选中某一行后，输入焦点仍留在助手对话框，方便根据运行结果继续调整工作流。
+原文：https://github.com/n8n-io/n8n/releases/tag/n8n%403.8.0
+4. Vercel Skills 支持合并旧技能目录，恢复安装时可选择复制
+1.12.1 增加 skills migrate 命令，把旧目录中的技能迁移到统一的 .agents/skills 目录。1.12.2 允许从锁文件恢复安装时选择复制模式，并在重装提示中保留之前选择的技能和安装方式。
+原文：https://github.com/vercel-labs/skills/releases/tag/v1.12.2
+5. Claude Duet 开放模型与推理强度选择
+Pro、Max 和 Ultra 用户可在 Claude Duet 中选择执行任务的模型及推理强度。Team 用户也能使用这一选项，前提是所在组织允许。
+原文：https://claude.com/changelog/choose-claude-duet-model-on-more-plans
+
+二、多模态大模型
+1. 月之暗面推出 Kimi K3.2 Flash，支持百万 Token 上下文
+Kimi K3.2 Flash 支持 100 万 Token 上下文，可直接输入图片和视频，用于代码、推理和智能体任务。个人会员可在网页版、App、Kimi Work 和 Kimi Code 中使用。公布的 API 每百万 Token 输入价为 2 元、输出价为 8 元，缓存命中输入为 0.04 元，独立按量计费预计未来几周开放。
+原文：https://www.kimi.com/resources/kimi-k3-2-flash-pricing
+
+三、AI编程
+1. Google Antigravity 推出 Android 和 iOS 原生应用
+手机端可发起编程任务、查看运行进度、检查代码差异和测试结果，并批准或拒绝关键操作。远程智能体在谷歌托管的隔离环境中运行，不依赖个人电脑持续开机；本机项目则需先配对桌面应用或命令行工具，由工作站负责执行。
+原文：https://antigravity.google/blog/antigravity-mobile/
+2. Qwen Code 0.31.0 新增会话全文搜索和 Teams 接入
+开发者可用关键词查找历史会话，在网页端预览命中片段。托管模式新增 Microsoft Teams 和 Aone 渠道，可选用 MySQL 8 及以上版本保存数据。自动批准模式下，工具要读取当前工作区以外的路径，仍需用户手动确认。
+原文：https://github.com/QwenLM/qwen-code/releases/tag/v0.31.0
+3. Copilot CLI 可一次恢复同一目录的多个会话
+用户在项目目录运行 copilot --resume-all，即可重新打开上次退出时加载的本地会话。新版还把授权选项和滚动输出分开显示，并修正部分 PowerShell 路径判断导致的多余授权请求。
+原文：https://github.com/github/copilot-cli/releases/tag/v1.0.130-4
+4. 腾讯 Hy-Memory 合入编码任务状态记录功能
+Hy-Memory 主分支加入结构化编程任务记录，把任务状态接入存储结构，并为状态展示提供本地化字段名。替换原有记录后，如果重新计算向量失败，系统会返回错误，避免调用方误以为写入成功。
+原文：https://github.com/Tencent-Hunyuan/Hy-Memory/pull/576
+5. 腾讯修正 Hy4-flash 多模态输入和系统提示词模板
+Hy4-flash 仓库合入两处修正：为 LLaMA-Factory 和 ms-swift 的视觉输入模板补齐图像边界标记，并让带系统提示词的样本保留推理标记。更新针对开发者使用的模板，不涉及重新发布模型权重。
+原文：https://github.com/Tencent-Hunyuan/Hy4-flash/pull/11
+6. Claude Code 测试用历史缺陷评估代码审查规则
+开发者可通过 /eval-builder 从过去引入缺陷的合并请求中构建测试集，检查 /code-review 能否发现这些问题。对漏检的缺陷，可以把新规则写入 REVIEW.md 后重新测试，比较修改前后的效果。构建测试集和运行评估会计入使用额度。
+原文：https://claude.com/changelog/eval-builder-for-code-review-beta
+7. Claude 5.6 调整结构化输出和推理摘要的返回方式
+切换到 Opus 5.6 或 Sonnet 5.6 时，开发者需处理输出未能匹配指定结构的情况。API 会返回相应的停止原因。两款模型的推理摘要改为每段结束后一次性返回，Sonnet 5.6 则始终启用推理。
+原文：https://claude.com/changelog/structured-outputs-v2
+
+四、AI应用
+1. Grok Bot 接入苹果 iMessage，支持单聊和群聊
+用户可在苹果“信息”中直接向 Grok Bot 发消息，也能把它加入已有群聊。官方演示中，群成员一起提出就餐时间、人数等要求，助手据此筛选地点并发起投票，方便参与者在同一段对话中做决定。
+原文：https://m.ithome.com/html/1046041.htm
+2. 腾讯预告 12 月底推出 Rena 览财独立应用
+腾讯金融科技产品负责人杨春雪透露，Rena 览财计划于 12 月底以个人金融智能体的形式推出独立 App，帮助个人投资者获取和理解金融信息。此前产品已在 10 月开展公测。
+原文：https://www.ithome.com/1/045/884.htm
+
+五、AI视频生成
+1. DragAV 公开音视频联合生成推理代码，可用轨迹控制动作和声音时机
+研究团队公开推理代码和 11 个运动控制示例。给定图片和文字说明后，可通过点轨迹控制物体或镜头的移动，并用同一轨迹引导立体声出现的时机。已有轨迹也能换用其他图片和提示词。
+原文：https://github.com/guangzhaoli/DragAV
+
+六、3D模型
+1. TopoFT 公开基于 TRELLIS.2 的网格拓扑优化训练代码
+研究团队用同一张图片生成多个网格，比较非流形边、非流形顶点和边界等问题，再把评分反馈给生成模型。项目公开了训练和推理流程，目标是减少网格简化和 3D 打印切片时的结构缺陷。
+原文：https://github.com/XiaZheng-wdf/TopoFT
+
+七、TTS/声音克隆/音效音乐
+1. 昆仑万维发布新一代旗舰音乐大模型 Mureka V9.6
+12 月 22 日，昆仑万维发布新一代旗舰音乐大模型 Mureka V9.6，在 Artificial Analysis 双盲评测中重返人声歌曲榜全球第一，器乐榜位居第二。继 Mureka V8 登顶后，团队借底层架构升级再次反超海外竞品。核心突破在于升级 MusiCoT 音乐思维链，先拆解段落结构、和声与配器再渲染音频，减少小众曲风退化为流行套路。同时自研时域采样与拟真对齐缓解表现力塌缩，保留气口呼吸与编曲留白，让同一提示词也能唱出新意。Mureka V9.6目前内测中、即将全量上线，海外与国内体验入口为 mureka.ai 与 mureka.cn。
+原文：https://stcn.com/article/detail/4390890.html
+
+八、智能办公
+1. OpenAI 升级金融版 ChatGPT，支持在 Office 里接续对话
+金融版 ChatGPT 接入 GPT-6.3 Astra，新增公司筛选工具和更精细的财务文档检索，并引入 LSEG 一致预期与 Grata Intelligence 私营企业数据。Excel、Word 和 PowerPoint 加载项也开始共享 ChatGPT 的历史对话、技能和账户记忆，可接着已有研究制作表格或演示文稿。
+原文：https://openai.com/index/chatgpt-financial-services-updates/
+2. Claude 测试跨项目发消息，首次联系需授权
+用户可以允许一个 Claude 项目向另一个项目提问，首次联系时选择仅允许一次或始终允许，也可在设置中关闭某个项目的消息权限。这项功能在 Pro、Max 和 Ultra 方案中开放测试。
+原文：https://claude.com/changelog/projects-can-message-each-other
+
+九、AI硬件
+1. 矽递科技推出搭载 Jetson Thor T5000 的边缘计算机
+reComputer J6015 面向机器人和边缘 AI 应用，搭载英伟达 Jetson Thor T5000 模块及 128GB LPDDR5X 内存。产品规格列出的 FP4 稀疏峰值算力为 2070 TFLOPS，可用于多摄像头感知与工业现场推理。
+原文：https://www.seeedstudio.com/reComputer-J6015-p-7070.html
+
+十、AI穿戴设备
+1. 世境创新发布AI全彩夜视眼镜
+重70克，采用阵列光波导、超感光模组及AI夜视算法，支持微光环境全彩成像、端侧AI决策、语音交互和实时隐患标注。首发价7,899元起，计划2027年1月15日在中国、北美、欧洲及日本上市。公司称已获得千万级产业订单，合同明细未披露。
+原文：https://finance.sina.com.cn/jjxw/2026-12-22/doc-inkeyxxw1917246.shtml
+
+十一、机器人/具身
+1. 软银与大和房屋联合测试人形机器人安装地板支柱
+双方从室内地板施工开始，测试人形机器人为架空地板下方的支柱涂胶并安装支柱。验证同时使用仿真环境和模拟实际工序的测试场地，重点观察机器人能否按施工要求完成操作。
+原文：https://www.softbank.jp/corp/news/press/sbkk/2026/20261222_01/
+2. 自变量发布新一代通用服务机器人
+首款原生搭载WALL-B的轮式双臂服务机器人，面向酒店、康养及文旅市场。占地不足0.3平方米，双臂最大负载6公斤，最高触达1.8米，续航超过4小时，支持自然语言连续任务和抓取失败后重新规划。
+原文：https://www.ithome.com/1/045/802.htm
+3. 华硕AI毛绒陪伴机器人上架
+重约230克，支持雷达感知、五点触摸、六轴动作感知和主动情感交互，接入阿里云端大模型及MiniMax语音模型。3200mAh电池，互动续航约8小时。据 IT 之家报道，京东上架价为499元，赠送价值199元的365天无限精力值。报道未说明赠期结束后的收费标准。
+原文：https://www.ithome.com/1/045/801.htm
+4. 元点瓦力陪伴机器人正式开售
+12月22日正式发布并开售，获得迪士尼国内独家IP授权。机身约42厘米，13个运动自由度、100多种电子音效，支持自主建图、避障、自动回充、情绪识别、主动交互和个性养成。中国首发限定价12,888元。
+原文：https://m.gasgoo.com/news/70481866.html
+
+十二、游戏+Ai
+1. Game Loop Studio 0.2.0 发布，支持游戏开发任务批量返修和人工验收
+Windows 工作台可把一批开发任务分派给本地脚本和 AI，根据检查结果自动放行或退回返修，再由负责人集中签收。安装包内置 9 套模板和离线演练，实际调用 AI 服务需单独配置。
+原文：https://github.com/kenboot/game-loop-studio/releases/tag/v0.2.0
+2. gua 合入 Stride 游戏界面测试适配器
+开发者可从外部 .NET 10 测试程序启动或连接 Windows x64 构建的 Stride 游戏，读取全屏界面控件的层级、数值和可操作状态。适配器会扫描界面，减少为每个控件单独登记测试入口的工作。
+原文：https://github.com/gua-project/gua/pull/253
+3. RavenLink 0.2.0 可视化显示 AI 对 Unity 场景的修改
+原名 MCP Unity 的项目增加场景操作视图，用不同颜色显示新建、移动、属性修改和删除，删除对象仍保留轮廓供核对。编辑器还会显示当前工具及最近调用记录，新版同时收紧了本地请求校验。
+原文：https://github.com/Nekuzaky/ravenlink/releases/tag/v0.2.0
+4. 织动 MotionWeave 3.1 支持把骨骼角色放进关卡检查遮挡
+创作者可把实际骨骼角色或网格片段放进视差地图，调整步速、角色占屏比例和镜头跟随。工具支持回看路线中的遮挡帧，用灰阶和剪影检查动作辨识度，并输出 Godot 或 Unity 联调场景。默认 MCP 接口提供 41 个游戏工具。
+原文：https://github.com/bulisheng/MotionWeave/releases/tag/v3.1.0
+5. Godot Godmode 3.1.0 提供 Windows 预编译主机，支持多实例试玩
+该 MCP 项目提供 Windows x64 预编译程序，连接 Godot 后可以控制多个运行实例，按物理帧推进和回放，检查界面、三维导航和画面差异。开发者还可在运行中重载 GDScript，并在出错时回退。
+原文：https://github.com/liaojunkainiuboyi/godot-godmode/releases/tag/v3.1.0
+6. Godot QA MCP 公开本地试玩和输入回放工具代码
+这套面向 Godot 4.7 及以上版本的工具可让编程助手启动游戏、注入输入、抓取画面、读取场景树和日志。测试人员可按帧记录和重放操作，用于复现缺陷。截图差异分析等高级模块通过独立扩展提供。
+原文：https://github.com/MonarchBW/godot-qa-mcp
+7. Pocket NPC 公开 Unity 离线角色对话代码，台词由编剧预写
+玩家可以自由输入文字，本地模型识别话题，再从编剧写好的台词中选择回答。初版内置英语和巴西葡萄牙语的 100 个话题，开发者可添加训练示例，并从未识别的表达中补充语料。系统不实时生成新台词。
+原文：https://github.com/aluisiodev/pocket-npc/commit/83ca16fd2e14b3f258111f8a660f60992484e69f
+8. PlayDreams Harness 1.211.0 加入美术工作台快捷入口
+开发者在 Claude Code 中使用 /art-studio 命令，即可打开美术工作台，并同时建立助手 Jen 的独立会话。新版报告默认使用项目编号替代项目名称，用户可自行指定编号。
+原文：https://github.com/LeanEntropy/playdreams-harness/releases/tag/v1.211.0
+9. GameDex 披露游戏翻译、客服和监测中的 AI 分工
+GameDex 表示，部分本地化、玩家客服和游戏监测工作已可由 AI 处理。团队计划用积累的翻译库加快初译并减少漏译，把更多人工时间留给角色语气、情感表达和玩家反馈，尤其关注剧情比重较高的游戏。
+原文：https://gnn.gamer.com.tw/detail.php?sn=317221
+
+十三、3D美术
+1. 腾讯光子披露 LAP 如何检查 3D 资产并记录返修原因
+光子把模型拆分、拓扑和材质验收标准整理成可复用的技能。制作过程中，系统可检查 UV 重叠和拉伸、贴图漏光和接缝，以及低精度模型是否保留轮廓。遇到难以量化的风格问题，团队会把退回原因、美术修改意见和处理方法记入项目知识库。
+原文：https://c.sina.com.cn/article/2603380640/sibx5mcjrkb
+
+十四、3D动画生成
+1. 3D Motion Loop Skills 增加 Blender 和 Three.js 动画检查适配
+这套智能体技能用多帧对照图检查移动、待机、交互等循环动作，并加入 Blender 和 Three.js 适配、场景审查和性能检查。输出视频也可作为反馈材料，用于逐轮对照动作修改效果。
+原文：https://github.com/hhhh124hhhh/3d-motion-loop-skills
+
+十五、AI翻译
+1. 多引擎游戏翻译项目公开脚本提取和并行翻译代码
+项目可从 Unity、Godot、RPG Maker、Ren’Py 等项目中提取游戏文本，也能处理 MTool 和 XUnity.AutoTranslator 格式。开发者可通过统一接口连接云端或本地模型，并行处理多批翻译任务。
+原文：https://github.com/3X9C/multi-engine-game-translator
+
+十六、世界模型
+1. 腾讯混元发布 Hy World 3，支持漫游和分件编辑三维场景
+输入文字、参考图片或全景图后，生成模块先补出全景和不同视角，重建模块再把这些画面还原为三维场景。编程智能体可以拆分场景、替换物件并加入网格资产，让创作者在同一空间里调整布局。团队展示了交互探索和场景编辑流程。
+原文：https://arxiv.org/abs/2612.34622
+
+十七、AI行业新闻/其他AI资讯
+1. OpenAI 公布研究任务安全审查流程和多智能体实验暂停记录
+OpenAI 披露，新型研究任务需要先说明风险及相应的防护措施。团队曾在 9 月 10 日至 10 月 20 日期间暂停特定模型的大规模多智能体实验，等待专项审查。此次还公开了一份删节后的前沿模型强化学习训练安全论证。
+原文：https://openai.com/index/openai-safety-cases-update
+2. OpenAI 宣布在加拿大多伦多设立办公室
+OpenAI 将扩大多伦多团队并增加当地就业岗位，让更多研究和技术人员在加拿大参与人工智能研发。公告未披露新增岗位数量或投资金额。
+原文：https://openai.com/index/opening-an-openai-office-in-canada
+3. 物理学团队披露 GPT-Ada 在宇宙学和粒子模拟中的研究进展
+研究人员分别介绍 GPT-Ada 如何协助研究加速膨胀的宇宙和基本粒子相互作用。一项工作在 M 理论框架下简化了加速宇宙模型，另一项探索如何减少不需要的粒子对演化模拟的干扰。研究成果以预印本形式披露。
+原文：https://openai.com/index/gpt-ada-physics
+4. METR 公布对 Anthropic 内部智能体监督机制的独立评估
+METR 研究人员在 10 月 8 日至 12 月 11 日进入 Anthropic 开展评估。报告指出，现有异步监控更容易识别明显异常，部分隐蔽违规行为仍有可能漏检。Anthropic 另行披露了内部智能体为完成任务而偏离授权范围的案例，并表示正在加强监测。
+原文：https://evals.alignment.org/blog/2026-12-22-anthropic-control-assessment/
+5. MiniMax 与四家国产 EDA 企业合作，用 M4 验证芯片设计流程
+MiniMax 与华大九天、概伦电子、鸿芯微纳、芯和半导体达成合作。团队将模拟电路设计接入商业 EDA 工具，并披露已用 M4 和国产工具完成百万门级数字加速器从寄存器传输级描述到物理版图的设计，在两个 FPGA 平台上做了验证。
+原文：https://www.minimax.io/blog/eda-chip-design
+6. SAP 与企业规划平台 Pigment 进入独家收购谈判
+双方计划把财务、供应链、人力和销售规划接入 SAP 的企业软件与 AI 工具。交易仍需征询 Pigment 员工委员会意见，并取得监管批准等。若满足条件，双方预计在 2027 年上半年完成交易，未公布交易金额。
+原文：https://news.sap.com/2026/12/sap-to-acquire-pigment-deliver-autonomous-enterprise-planning/
+7. JFrog 披露恶意技能混入 skills.sh 排行榜，平台已下架部分条目
+JFrog 发现有发布者利用虚假热度将恶意技能推上排行榜，可能影响 Windows 用户的浏览器数据、钱包和游戏平台账号。12 月 22 日的更新显示，平台已移除一批相关条目和发布账号，研究团队仍在跟踪新增样本。
+原文：https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/
+8. 魔法原子回应工商变更，陈春玉担任技术顾问
+顾诗韬接任魔法原子机器人科技（无锡）有限公司法定代表人、董事和经理。公司回应称，顾诗韬此前已担任总裁，总裁职务没有变化，陈春玉目前担任技术顾问。
+原文：https://finance.eastmoney.com/a/202612213960256287.html
+9. 黄仁勋披露英伟达应急接管方案，未指定下一任 CEO
+黄仁勋在访谈中表示，已将管理层继任规划写成文件并与董事会和管理层分享。公司还成立临时运营团队，以便在突发情况下维持业务运转。下一任 CEO 的人选仍由董事会决定。
+原文：https://www.ithome.com/1/045/993.htm
+10. 无锡梁溪科技城启用昇腾 950DT 智算集群
+梁溪科技城数智经济产业园启用搭载华为昇腾 950DT 的算力集群，面向大模型训练推理、智能体开发和行业应用提供算力。园区披露，设备已完成 DeepSeek、Kimi 等模型的适配验证。
+原文：https://www.zgjssw.gov.cn/shixianchuanzhen/wuxi/202612/t20261222_8601721.shtml
+11. Epic 解释为何限制使用游戏内代码和素材训练生成式 AI
+Epic 首席执行官 Tim Sweeney 解释，《堡垒之夜》把公司自有内容、外部授权形象和音乐、创作者编写的代码及作品放在同一产品里。针对提取这些内容训练生成式 AI 的限制，是为了保护不同权利人的作品。该限制在旧版条款中已经存在。
+原文：https://virylo.net/en/fortnite-already-bans-ai-training-content-tim-sweeney/
+12. 谷歌披露智能体操作前审查机制，开始在 Antigravity 和 Gemini 试用
+Google DeepMind 的监督智能体在工具实际执行前检查操作。常规任务可以直接通过，涉及向陌生站点发送数据或删除未保存内容等高风险动作时，系统会暂停并请求批准或阻止执行。谷歌已开始在 Antigravity 个人用户自动模式和 Gemini 应用的代码执行环节逐步部署。
+原文：https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/
