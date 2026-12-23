@@ -1,305 +1,770 @@
-(function (){
-'use strict';
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const M=$('#content'), panel=$('#panel'), Q=$('#query'), D=window.OUTLOOK, raw=window.DAILY_NEWS;
-if (!raw || !D || !raw.news?.length) {
-  M.innerHTML='<div class="card blank">资讯归档暂时无法加载。请刷新重试，或返回每日 AI 资讯。</div>';
-  return;
-}
-const src='../', byID=new Map(raw.news.map(n=>[n.id,n]));
-const pages={agenda:'发布日历',forecasts:'产品预测',leads:'市场线索',reviews:'验证记录'};
-const all=Object.keys(pages).flatMap(group=>D[group].map(row=>({...row,group}))).filter(r=>r.refs.every(id=>byID.has(id)));
-const lookup=new Map(all.map(r=>[r.id,r])), rec=r=>byID.get(r.refs[0]), group=g=>all.filter(r=>r.group===g);
-const icons={
-  search:'<circle cx="10.8" cy="10.8" r="7.1"/><path d="m16 16 5 5"/>',
-  bookmark:'<path d="M6 4.6A1.6 1.6 0 0 1 7.6 3h8.8A1.6 1.6 0 0 1 18 4.6V21l-6-4-6 4Z"/>',
-  calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 14h.2m3.8 0h.2m3.8 0h.2M8 17.5h.2m3.8 0h.2"/>',
-  left:'<path d="m14.5 6-6 6 6 6"/>',right:'<path d="m9.5 6 6 6-6 6"/>',
-  arrow:'<path d="M4 12h16m-6-6 6 6-6 6"/>',ext:'<path d="m6 18 12-12M7 6h11v11"/>',
-  close:'<path d="m6 6 12 12m-12 0L18 6"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 16v-4m0-4h.01"/>',
-  download:'<path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>',
-  list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.1M3 12h.1M3 18h.1" stroke-width="2.1"/>',
-  spark:'<path d="M11 3c1 6.7 2.7 8.2 9 9-6.3 1-8 2.3-9 9-1-6.7-2.7-8-9-9 6.3-.8 8-2.3 9-9ZM19 2v5m-2.5-2.5h5"/>',
-  radar:'<circle cx="12" cy="12" r="9"/><path d="M12 12 21 3M12 7a5 5 0 1 0 5 5"/><circle cx="12" cy="12" r=".7" fill="currentColor"/>',
-  pin:'<path d="M19 10c0 5-7 11-7 11s-7-6-7-11a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/>',
-  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
-  check:'<path d="m4 12 5 5L20 6"/>',book:'<path d="M12 7C9.5 5 6 4.5 2 5v14c4-.6 7.5-.1 10 2 2.5-2.1 6-2.6 10-2V5c-4-.5-7.5 0-10 2Zm0 0v14"/>',
-  game:'<path d="M7 6h10c2 0 3 2 4 6s0 8-3 6l-3-3H9l-3 3c-3 2-4-2-3-6s2-6 4-6ZM6 11h4m-2-2v4m8-1h.2m2-2h.2"/>',
-  art:'<path d="M5 17 16 3l5 5L7 19l-4 2Zm9-11 4 4"/>',
-  glasses:'<path d="M2 12h8v3a4 4 0 0 1-8 0Zm12 0h8v3a4 4 0 0 1-8 0Zm-4 1h4M2 12l3-6m17 6-3-6"/>',
-  film:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3Z"/>',
-  down:'<path d="m6 9 6 6 6-6"/>',filter:'<path d="M3 7h5m4 0h9M3 17h9m4 0h5"/><circle cx="10" cy="7" r="2"/><circle cx="14" cy="17" r="2"/>'
-};
-function i(name,size=18){return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]||''}</svg>`}
-function esc(a){return String(a??'').replace(/[<>&"']/g,m=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'})[m])}
-const pad=n=>String(n).padStart(2,'0'), iso=d=>d.toISOString().slice(0,10), date=s=>new Date(s+'T00:00:00Z'), plus=(s,n)=>iso(new Date(+date(s)+86400000*n)), ym=s=>s.slice(0,7);
-const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai'}).format(new Date()), asYear=today.slice(0,4), wk=s=>'日一二三四五六'[date(s).getUTCDay()];
-function fmt(s,year=false){return `${year||s.slice(0,4)!==asYear?s.slice(0,4)+' 年 ':''}${+s.slice(5,7)} 月 ${+s.slice(-2)} 日`}
-function dateLabel(r){return esc(r.when)||(r.date?(r.end?fmt(r.date).replace(' 日','')+'–'+Number(r.end.slice(-2))+' 日':fmt(r.date)):r.verify?'复核日 '+fmt(r.verify):esc(r.after)||fmt(rec(r).issue)+'收录')}
-const pick=(r,d)=>!!r.date&&r.date<=d&&(r.end||r.date)>=d;
-const dated=group('agenda').filter(r=>r.date), floaters=group('agenda').filter(r=>!r.date);
-const heroIds=dated.filter(r=>r.spotlight&&(r.end||r.date)>=today).map(r=>r.id);
-const navId=()=>{const key=location.hash.slice(1).split('?')[0];return Object.hasOwn(pages,key)?key:'agenda'};
-const initialFilter=()=>location.hash==='#forecasts?topic=games'?'AI + 游戏':'';
-const key='daily-outlook-v1-stars';
-let saved=new Set();try{saved=new Set(JSON.parse(localStorage.getItem(key)||'[]').filter(id=>lookup.has(id)))}catch{}
-let page=navId(), view='list', month=ym(today), day='', filter='all', showPred=false, feature=0, kind=initialFilter(), stack=[], timer, savedOnly=false;
-function setToast(msg){(panel.open?panel:document.body).append($('#toast'));$('#toast').textContent=msg;$('#toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('#toast').hidden=true,2300)}
-function mark(r){let yn=saved.has(r.id);return `<button class="icononly flag ${yn?'on':''}" title="${yn?'取消关注':'加入关注'}" aria-label="${yn?'取消关注':'加入关注'} · ${esc(r.name)}" aria-pressed="${yn}" data-do="mark" data-id="${r.id}">${i('bookmark',18)}</button>`}
-function tally(){const b=$('#saved-count');b.textContent=saved.size;b.hidden=!saved.size}
-function logo(r){const file=raw.branding.icons[r.brand==='kimi'?'kimi-mono':r.brand]?.src;return `<span class="brand-icon ${r.brand}">${file?`<img src="${src+esc(file)}" alt="">`:i(r.brand,23)}</span>`}
-function tab(value,label,action,active){return `<button data-do="${action}" data-id="${esc(value)}" class="${active===value?'selected':''}" aria-pressed="${active===value}">${label}</button>`}
-function btn(action,id,label,cls='',title=''){return `<button class="${cls}" data-do="${action}" data-id="${esc(id)}" ${title?`title="${esc(title)}" aria-label="${esc(title)}"`:''}>${label}</button>`}
-const more=(r,label='查看详情')=>btn('open',r.id,`${label} ${i('arrow',16)}`,'link');
-function tag(r){const c=r.group==='forecasts'?'violet':r.group==='reviews'||r.type==='开放测试'?'green':/(调整|截止|测试中|报道)/.test(r.type)?'orange':'';return `<span class="tag ${c}">${esc(r.type)}</span>`}
-function srcName(r){return esc(rec(r).vendor)}
-function hasTitle(r){return `data-do="open" data-id="${r.id}"`}
-function blank(label='暂无符合条件的内容',action='reset'){return `<div class="blank">${i('search',26)}<strong>${esc(label)}</strong>${btn(action,'','查看全部','link')}</div>`}
-function head(name,extra=''){
- return `<div class="heading"><div><h1>${name}</h1><div class="stamp"><span class="live"></span>选题更新 ${fmt(D.asOf,true)}<span class="sep"></span>北京时间</div></div>${extra}</div>`
-}
-function controls(){return `<div class="opts"><div class="seg">${tab('list',i('list',16)+'时间轴','view',view)}${tab('month',i('calendar',16)+'月历','view',view)}</div>${btn('export','',i('download',17)+'<span>导出日历</span>','outline','导出当前范围的已排期事件')}</div>`}
-function hero(){
- const r=lookup.get(heroIds[feature]);
- if(!r)return '<section class="card feed"><div class="titleline"><h2>待跟进</h2></div>'+[...dated.filter(r=>(r.end||r.date)>=today),...floaters].slice(0,2).map(row).join('')+'</section>';
- const img=rec(r).image;
- const copy=r.spotlight.map(esc);
- return `<article class="spot ${r.id}">${img?`<img class="spot-img" src="${src+esc(img.src)}" alt="${esc(img.alt)}"><span class="credit">${esc(img.label)}</span>`:'<canvas id="wave" aria-hidden="true"></canvas>'}
- <div class="shade"></div><div class="spot-copy"><div class="spot-kicker"><span class="beacon"></span>重点预告<span class="sep"></span>${dateLabel(r)}</div>
- <h2><button ${hasTitle(r)}>${copy[0]}<br>${copy[1]}</button></h2><div class="spot-details">${i(r.id==='force'?'pin':r.id==='party'?'game':'calendar',16)}${copy[2]}<span class="sep"></span>${copy[3]}</div>
- ${btn('open',r.id,'查看预告 '+i('arrow',17),'light')}</div>
- <div class="spot-switch"><div class="pages">${heroIds.map((id,j)=>btn('slide',j,`<span></span>`,j===feature?'active':'','第 '+(j+1)+' 项，'+lookup.get(id).name)).join('')}</div>${btn('turn',-1,i('left',18),'arrowbtn','上一条重点预告')}${btn('turn',1,i('right',18),'arrowbtn','下一条重点预告')}</div></article>`
-}
-function paint(){
- const el=$('#wave'); if(!el)return;
- const w=1380,h=560;el.width=w;el.height=h;
- const c=el.getContext('2d'),alt=feature===2;
- const bg=c.createLinearGradient(0,0,w,h);bg.addColorStop(0,'#101b43');bg.addColorStop(.45,'#112663');bg.addColorStop(1,alt?'#1f447e':'#242569');c.fillStyle=bg;c.fillRect(0,0,w,h);
- function glow(x,y,rx,ry,cl){c.save();c.translate(x,y);c.scale(rx,ry);let g=c.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,cl);g.addColorStop(1,'transparent');c.fillStyle=g;c.fillRect(-1,-1,2,2);c.restore()}
- glow(1020,350,760,480,alt?'#009fa6':'#214eff');glow(1260,110,430,360,alt?'#496fdb':'#6942e6');glow(760,450,440,180,'#007fae');
- let seed=1127;const rand=()=>{seed=seed*16807%2147483647;return seed/2147483647};
- c.globalCompositeOperation='lighter';
- for(let j=0;j<1060;j++){const x=rand()*w,y=rand()*h;c.fillStyle=`rgba(163,200,255,${rand()*.43})`;let a=rand()*1.8;c.fillRect(x,y,a,a)}
- // Curves span the whole canvas. Successive phase offsets form fine, folded bands of light.
- function line(f,start,end,y1,y2,col,opacity,thick){
-  c.beginPath();c.moveTo(-60,start);
-  c.bezierCurveTo(420,start+120,590,y1,856,290+f*72);c.bezierCurveTo(1080,y2,1150,end+40,1450,end);
-  c.strokeStyle=col;c.globalAlpha=opacity;c.lineWidth=thick;c.stroke()
- }
- for(let k=0;k<93;k++){const t=k/92;line(t,380+200*t,20-110*t,0+550*t,487-720*t,'#5a91ff',.115,.9)}
- function ribbon(a,b,col1,col2,count,strength){
-   const g=c.createLinearGradient(530,500,1370,130);g.addColorStop(0,col1);g.addColorStop(.52,col2);g.addColorStop(1,col1);
-   for(let k=0;k<count;k++){
-    const t=k/(count-1),p=a.map((v,j)=>v+(b[j]-v)*t);
-    c.beginPath();c.moveTo(p[0],p[1]);for(let j=2;j<p.length;j+=6)c.bezierCurveTo(...p.slice(j,j+6));
-    c.strokeStyle=g;c.globalAlpha=(.12+.23*Math.pow(Math.cos(t*3.14159),4))*strength;c.lineWidth=k===0||k===count-1?2.1:.95;c.stroke();
-   }
- }
- ribbon([130,540,610,582,653,5,971,165,1150,255,1187,452,1475,155],[130,690,500,600,812,-52,975,202,1129,443,1340,156,1475,0],'#5274eb','#9754fe',74,.86);
- ribbon([50,536,640,635,650,52,977,255,1136,354,1198,281,1470,-88],[50,666,677,540,720,213,958,347,1150,455,1200,30,1470,20],'#104ec2','#49cbff',88,1.07);
- ribbon([175,480,584,244,694,640,977,282,1165,45,1190,50,1510,203],[175,560,580,133,735,790,1054,247,1190,15,1370,213,1510,226],'#738cff','#1b89fa',69,1.05);
- ribbon([60,430,480,104,790,320,983,395,1240,494,1378,118,1500,58],[60,430,480,240,740,44,1058,341,1260,530,1310,285,1500,89],'#6035df','#966bff',55,.69);
- c.globalAlpha=1;
- for(const [x,y,s] of [[1002,320,5.5],[846,141,3],[1243,80,3.5],[630,403,2.5],[1325,255,3.2],[1083,430,2],[1130,137,2.6],[705,245,2]]){
-  glow(x,y,s*10,s*10,'#558be6');glow(x,y,18*s,s*.75,'#7fb4ff');glow(x,y,s*.65,8*s,'#9cd3fd');c.fillStyle='#fff';c.beginPath();c.arc(x,y,s*.76,0,Math.PI*2);c.fill()
- }
-}
+(() => {
+  'use strict';
+  const $ = s => document.querySelector(s);
+  const raw = window.DAILY_NEWS, D = window.OUTLOOK, T = window.OUTLOOK_TOPICS;
+  const V = $('#view'), Q = $('#query'), panel = $('#panel');
+  if (!raw?.news || !D?.agenda || !T?.items || !window.NEWS_ICONS) {
+    V.innerHTML = '<p class="o-blank">前瞻数据暂不可用，请刷新后再试。</p>';
+    return;
+  }
+  const root = '../', home = '../index.html#';
+  const pages = {forecasts:'产品动向',leads:'市场风声',agenda:'发布日历',reviews:'后续进展'};
+  const esc = value => String(value ?? '').replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]));
+  const icon = (name, size=18) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${
+    (window.NEWS_ICONS[name]||[]).map(([tag,attrs])=>`<${tag} ${Object.entries(attrs).map(([k,v])=>`${k}="${esc(v)}"`).join(' ')}></${tag}>`).join('')
+  }</svg>`;
+  const dayNow = () => new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  let today = dayNow();
+  const iso = d => d.toISOString().slice(0,10);
+  const date = s => new Date(s+'T00:00:00Z');
+  const shift = (s,n) => iso(new Date(+date(s)+n*86400000));
+  const month = s => s.slice(0,7);
+  const md = (s,full=false) => (full || s.slice(0,4)!==today.slice(0,4) ? s.slice(0,4)+' 年 ':'') + (+s.slice(5,7))+' 月 '+(+s.slice(-2))+' 日';
+  const range = r => r.when || md(r.date) + (r.end ? ' — '+(month(r.date)===month(r.end)?Number(r.end.slice(-2))+' 日':md(r.end)) : '');
+  const overlaps = (r,d) => r.date && r.date<=d && (r.end||r.date)>=d;
+  const news = new Map(raw.news.map(n=>[n.id,n]));
+  const newest = raw.news.reduce((max,n)=>n.issue > max?n.issue:max,'');
+  const eligible = Object.keys(pages).flatMap(group=>D[group].map(r=>({
+    ...r,group,checks:T.checks.filter(c=>c.target===r.id).sort((a,b)=>a.date.localeCompare(b.date))
+  })));
+  const index = new Map(eligible.map(r=>[r.id,r]));
+  if (index.size!==eligible.length || eligible.some(r=>!r.refs.length || r.refs.some(id=>!news.has(id)))) {
+    V.innerHTML='<p class="o-blank">前瞻数据暂不可用，请刷新后再试。</p>';
+    return;
+  }
+  const last = r => r.checks.at(-1);
+  const done = r => last(r) && last(r).result!=='待验证';
+  const key='daily-outlook-v1-stars';
+  let saved=new Set();
+  try {
+    const old=JSON.parse(localStorage.getItem(key)||'[]');
+    if(Array.isArray(old)) saved=new Set(old.filter(s=>typeof s==='string'));
+  } catch {}
+  const navItems = [
+    ['动态',['brief','Newspaper','今日速览'],['games','Gamepad2','AI+游戏'],['','CalendarDays','AI 前瞻'],['capital','ChartNoAxesColumnIncreasing','融资与并购']],
+    ['研究资料',['products','Star','重点关注'],['products?catalog=all','Box','产品与项目'],['cases','LayoutGrid','应用案例'],['reviews','BookOpen','测评与调研'],['people','UsersRound','团队与人物']],
+    ['信息来源',['watch','Link2','来源与账号']]
+  ];
+  $('#site-nav').innerHTML=navItems.map(([name,...items])=>`<div class="nav-group"><h2>${name}</h2>${items.map(([hash,i,label])=>`<a href="${hash?home+hash:'#forecasts'}" ${hash?'':'aria-current="page"'}>${icon(i)}${label}</a>`).join('')}</div>`).join('')+
+    `<details class="nav-reference"><summary>${icon('BookOpen')}研究参考<span class="nav-chevron">${icon('ChevronDown')}</span></summary><a href="${home}concepts">技术与趋势</a><a href="${home}plan">应用与评估</a></details>`;
+  document.querySelectorAll('[data-icon]').forEach(e=>e.innerHTML=icon(e.dataset.icon,20));
+  const btn = (op,value,html,cls='',extra='') => `<button type="button" class="${cls}" data-op="${op}" data-value="${esc(value)}" ${extra}>${html}</button>`;
 
-function monthTable(big=false){
- const start=month+'-01',n=(date(start).getUTCDay()+6)%7,days=new Date(Date.UTC(+month.slice(0,4),+month.slice(5),0)).getUTCDate(),amount=Math.ceil((days+n)/7)*7;
- const monthName=month.slice(0,4)+' 年 '+Number(month.slice(5))+' 月';
- return `<section class="card month ${big?'large':''}" aria-label="${monthName}日历">
- <div class="month-title"><h2>${monthName}</h2><div>${month!==ym(today)||day?btn('today','',big?'回到本月':'本月','link'):''}
- ${btn('move',-1,i('left',17),'icononly','上个月')}${btn('move',1,i('right',17),'icononly','下个月')}</div></div>
- <div class="week">${[...'一二三四五六日'].map(x=>`<span>${big?'周':''}${x}</span>`).join('')}</div>
- <div class="matrix" style="--rows:${amount/7}">${Array.from({length:amount},(_,k)=>{
- const d=plus(start,k-n),current=ym(d)===month,events=dated.filter(r=>pick(r,d)),checks=showPred?group('forecasts').filter(r=>r.verify===d):[];
- const yes=events.length>0,maybe=checks.length>0;
- return `<button data-do="date" data-id="${d}" aria-label="${fmt(d,true)}，${events.length} 条预告${maybe?'，'+checks.length+' 条预测复核':''}" class="cal-day${current?'':' muted'}${d===today?' now':''}${day===d?' chosen':''}${yes?' has':''}${maybe?' haspred':''}" aria-pressed="${day===d}">
- <span class="num">${+d.slice(-2)}</span><span class="points">${yes?'<b></b>':''}${maybe?'<b></b>':''}</span>
- ${big?`<span class="cal-labels">${events.map(r=>`<span>${esc(r.short||r.name)}</span>`).join('')}${checks.map(r=>`<span class="forecast-date">复核 · ${esc(rec(r).product)}</span>`).join('')}</span>`:''}</button>`}).join('')}</div>
- ${big?`<div class="month-foot"><span class="legend">已排期</span>${predSwitch()}</div>`:''}
- </section>`
-}
-function predSwitch(){return `<button class="predtoggle" role="switch" aria-checked="${showPred}" data-do="preds"><span class="sw"></span>显示预测复核日</button>`}
-function dateset(){
- let items=dated.slice();
- if(showPred) items.push(...group('forecasts').map(r=>({...r,date:r.verify,pred:true})));
- items.sort((a,b)=>a.date.localeCompare(b.date));
- if(day)return items.filter(r=>pick(r,day));
- if(view==='month')return items.filter(r=>ym(r.date)<=month&&ym(r.end||r.date)>=month);
- if(filter==='unknown')return floaters;
- return items.filter(r=>(r.end||r.date)>=today&&(filter==='all'||r.date<plus(today,Number(filter))));
-}
-function row(r){
- const hasDate=r.date,dt=r.date||r.verify,dom=dt?.slice(-2);
- const dtlabel=hasDate?`<strong>${+dt.slice(5,7)}<small> / </small>${dom}</strong><span>${r.end?'至 '+r.end.slice(-2)+' 日':dt===today?'今天':dt===plus(today,1)?'明天':'周'+wk(dt)}</span>`:`<span class="no-day">${esc(r.when)}</span>`;
- return `<article class="timeline-row ${r.pred?'dotted':''}"><div class="when">${dtlabel}</div><div class="line"><b></b></div>${logo(r)}
- <div class="rowmain"><div class="rowmeta">${r.pred?'<span class="tag violet">预测复核</span>':tag(r)}<span>${srcName(r)}</span>${r.status?`<small>${esc(r.status)}</small>`:''}</div>
- <h3><button ${hasTitle(r)}>${esc(r.name)}</button></h3><p>${esc(r.pred?'仅为编辑核对日期，实际安排尚未确认。':r.note)}</p></div>
- <div class="rowops">${mark(r)}${btn('open',r.id,i('right',18),'icononly next','打开'+r.name)}</div></article>`
-}
-function watch(){
- return `<aside class="sidecol"><section class="card watch"><div class="titleline"><h2>${i('spark',20)}产品预测</h2><a class="link" href="#forecasts">查看全部 ${i('right',15)}</a></div>
- ${group('forecasts').slice(0,3).map(r=>`<article class="quick"><div>${logo(r)}<span>${esc(rec(r).product)}</span>${mark(r)}</div><h3><button ${hasTitle(r)}>${esc(r.name)}</button></h3><small>${esc(r.topic)}<em></em>${r.refs.length} 条依据</small></article>`).join('')}</section>
- <section class="card quick-leads"><div class="titleline"><h2>${i('radar',20)}市场线索</h2><a class="link" href="#leads">查看全部 ${i('right',15)}</a></div>
- ${group('leads').filter(r=>r.featured).map(r=>`<button class="lead-link" ${hasTitle(r)}>${esc(r.name)} ${i('right',16)}</button>`).join('')}</section></aside>`
-}
-function agenda(){
- const big=view==='month',rows=dateset(),filters=[['all','全部排期'],['7','未来 7 天'],['30','未来 30 天'],['unknown','日期待定']];
- const label=day?fmt(day)+' · 周'+wk(day):big?`${+month.slice(-2)} 月日程`:'近期日程';
- return head('发布日历',controls())+(big?monthTable(true):`<div class="grid topgrid">${hero()}${monthTable()}</div>`)+`<div class="grid lower"><section class="card feed" id="events">
-  <div class="titleline"><h2>${label}<span class="count">${rows.length}</span></h2>${day?btn('clear-day','','清除选择 '+i('close',14),'link'):big?'':predSwitch()}</div>
-  ${!big&&!day?`<div class="pills">${filters.map(x=>tab(x[0],x[1],'filter',filter)).join('')}</div>`:''}
-  <div class="timeline">${rows.map(row).join('')||blank(day?'这一天没有已收录的日程':'这个月暂无已收录的日程')}</div>
-  ${!day&&!big&&filter==='all'?btn('filter','unknown',i('clock',16)+' 另有 '+floaters.length+' 条日期待定的预告 '+i('arrow',16),'pending'):''}
- </section>${watch()}</div>`
-}
-function teaser(r){
- const g=r.group,fore=g==='forecasts',past=g==='reviews';
- return `<article class="card result ${g}">
-  <div class="itemhead">${logo(r)}<div><strong>${esc(rec(r).product||rec(r).vendor)}</strong><small>${srcName(r)}</small></div>${mark(r)}</div>
-  <div class="itemtopic">${tag(r)}<span>${fore?esc(r.topic):past?'历史预告':dateLabel(r)}</span></div>
-  <h2><button ${hasTitle(r)}>${esc(r.name)}</button></h2>
-  ${past?`<div class="compare"><div><small>${esc(r.before)}</small><p>${esc(r.plan)}</p></div><div><small>${esc(r.after)}</small><p>${esc(r.note)}</p></div></div>`:`<p>${esc(r.note)}</p>`}
-  ${fore?`<div class="rationale"><b>判断依据</b>${esc(r.basis)}<b>变数</b>${esc(r.counter)}</div>`:''}
-  <div class="itemfoot"><small>${fore?'把握'+esc(r.confidence)+' · '+fmt(r.verify)+'复核':past?r.refs.length+' 条档案':r.group==='leads'?'来源 · '+(rec(r).source?esc(new URL(rec(r).source).hostname.replace(/^www\./,'')):'站内归档'):esc(r.via)}</small>${more(r,fore?'查看验证条件':past?'对照原文':'查看详情')}</div></article>`
-}
-function reviewPage(){
- const queue=group('forecasts').sort((a,b)=>a.verify.localeCompare(b.verify));
- const history=group('reviews'),waiting=kind==='next';
- const description=waiting?'按预计复核日排列。到期后需核查实际证据，缺少材料的判断仍然待核。':'按原始预告和后续报道逐项对照。这些记录仅供复盘，不计入预测成绩。';
- const body=waiting?queue.map(r=>`<article class="card result awaiting">
-   <div class="itemhead">${logo(r)}<div><strong>${esc(rec(r).product)}</strong><small>${srcName(r)}</small></div>${mark(r)}</div>
-   <div class="itemtopic"><span class="tag violet">待验证</span><span>${fmt(r.verify)}复核</span></div>
-   <h2><button ${hasTitle(r)}>${esc(r.name)}</button></h2><p>${esc(r.check)}</p>
-   <div class="itemfoot"><small>${r.refs.length} 条归档依据</small>${more(r,'查看原判断')}</div></article>`).join(''):history.map(teaser).join('');
- return head(pages.reviews)+`<div class="intro">${i('info',17)}${description}</div>
- <div class="pills subnav">${tab('','历史预告对照 '+history.length,'kind',kind)}${tab('next','预测待复核 '+queue.length,'kind',kind)}</div>
- <div class="results">${body}</div>`
-}
-function listview(){
- if(page==='reviews')return reviewPage();
- const intro={forecasts:'以下是基于归档的编辑预测，尚未验证。复核日用于检查进展，不代表厂商的发布时间。',leads:'按来源追踪产品动向。每条线索都可回看原文，媒体报道和测试消息不会自动加入日历。'};
- const back=kind==='AI + 游戏'?'<a class="link game-back" href="../index.html#games">'+i('left',16)+' 返回 AI+游戏专题</a>':'';
- const field=page==='forecasts'?'topic':'type',items=group(page),opts=[...new Set(items.map(r=>r[field]))],list=items.filter(r=>!kind||r[field]===kind);
- return head(pages[page])+back+`<div class="intro">${i('info',17)}${intro[page]}</div><div class="pills subnav">${tab('','全部 '+items.length,'kind',kind)}${opts.map(x=>tab(x,esc(x),'kind',kind)).join('')}</div><div class="results">${list.map(teaser).join('')||blank('暂时没有这个方向的预测')}</div>`
-}
-function searchResults(){
- const term=Q.value.trim().toLowerCase(),tokens=term.split(/\s+/).filter(Boolean);
- const matches=all.filter(r=>(!savedOnly||saved.has(r.id))&&tokens.every(t=>[r.name,r.type,r.note,r.basis,r.topic,r.when,r.date,r.action,r.brand,...r.refs.flatMap(id=>{let n=byID.get(id);return [n.product,n.vendor,n.title,n.body]})].join(' ').toLowerCase().includes(t)));
- return head(savedOnly?'我的关注':'搜索结果',btn('reset','',i('left',16)+' 返回浏览','outline'))+`<p class="overview">${term?'“'+esc(term)+'” · ':''}共 ${matches.length} 项${savedOnly?' · 仅保存在本机浏览器':''}</p>`+
- (matches.length?Object.entries(pages).map(([g,label])=>{const rows=matches.filter(r=>r.group===g);return rows.length?`<h2 class="group-name">${label}<span class="count">${rows.length}</span></h2><div class="card compact">${rows.map(r=>`<article>${logo(r)}<div><button ${hasTitle(r)}>${esc(r.name)}</button><small>${dateLabel(r)} · ${esc(r.type)}</small></div>${mark(r)}</article>`).join('')}</div>`:''}).join(''):blank(savedOnly&&!term?'点击书签图标，收藏你想追踪的内容':'没有匹配项，试试产品或厂商名称'))
-}
-function render(){
- if(panel.open)panel.close();
- const searching=savedOnly||Q.value.trim();
- $('#nav').innerHTML=Object.entries(pages).map(([id,l])=>`<a href="#${id}" ${id===page&&!searching?'aria-current="page"':''}>${l}</a>`).join('');
- $('.saved').classList.toggle('active',savedOnly);tally();
- M.innerHTML=searching?searchResults():page==='agenda'?agenda():listview();
- document.title=(searching?(savedOnly?'我的关注':'搜索') :pages[page])+' · AI 前瞻';
- paint()
-}
 
-function sourceBox(n,index){
- let outside='';try{const url=new URL(n.source);if(url.protocol==='https:'||url.protocol==='http:')outside=`<a href="${esc(url.href)}" target="_blank" rel="noopener noreferrer">${esc(url.hostname.replace('www.',''))} ${i('ext',14)}</a>`}catch{}
- return `<details class="source" ${index===0?'open':''}><summary><span>${esc(n.title)}</span>${i('down',16)}</summary>
- <p>${esc(n.body)}</p><div class="ref-meta">${fmt(n.issue||n.collectedOn)}收录${n.eventDate?' · 事件日 '+fmt(n.eventDate):''}</div>
- <div class="ref-actions"><a href="${src}index.html#brief?event=${encodeURIComponent(n.id)}" target="_blank" rel="noopener">查看站内原稿 ${i('ext',14)}</a>${outside||'<small>原档未附外链</small>'}</div></details>`
-}
-function openDetail(id,back=false){
- const about=id==='about',r=lookup.get(id);
- if(!about&&!r)return;
- if(!panel.open)stack=[];
- if(!back)stack.push(id);
- let body='';
- if(about){
-  body=`<h2 id="panel-title">数据与判断说明</h2>
-  <div class="textblock"><h3>数据从哪里来</h3><p>本专题引用「每日 AI 资讯」的 ${raw.news.length} 条归档。前瞻选题截至 ${fmt(D.asOf,true)}，仅展示从中选出的日程与线索。后续归档不会自动生成新选题。</p>
-  <h3>日程如何判断</h3><p>日历按原始材料中计划发生的日期排列。只公布月份或大致时间的事件列入「日期待定」。到期要核对结果，展出、预览和正式开放分开记录。</p>
-  <h3>预测如何验证</h3><p>产品预测是编辑判断，未经验证，不是厂商公告。每条保留判断依据、变数、复核日期和可验证条件。把握程度为定性意见。没有可比证据时保持待核。历史预告与后续报道的对照不算预测成绩。</p>
-  <h3>关注与导出</h3><p>这里的关注记录只保存在当前浏览器。关注不会发送通知。导出仅包含有明确日期的预告，不包含预测与复核日。</p></div>`
- }else{
-  const fore=r.group==='forecasts',past=r.group==='reviews',isEvent=r.group==='agenda';
-  const block=(title,copy,cls='')=>copy?`<section class="para ${cls}"><h3>${esc(title)}</h3><p>${esc(copy)}</p></section>`:'';
-  const related=(r.related||[]).map(k=>lookup.get(k)).filter(Boolean);
-  body=`<div class="detail-icon">${logo(r)}<span>${srcName(r)}<em></em>${pages[r.group]}</span>${mark(r)}</div>
-    <h2 id="panel-title">${esc(r.name)}</h2><div class="detail-tags">${tag(r)}<span>${esc(r.via||(fore?'编辑预测 · 把握'+r.confidence:past?'历史预告对照':'归档线索'))}</span></div>
-    <div class="datebar">${i('calendar',19)}<strong>${dateLabel(r)}</strong>${r.date?btn('one',r.id,`${i('download',15)} 导出此项`,'link'):''}</div>
-    ${fore?`<div class="fineprint">提出于 ${fmt(r.proposed,true)} · 等待验证 · 复核日并非发布日期</div>`:''}
-    ${past?block(r.before+' · 原计划',r.plan):''}
-    ${block(fore?'编辑判断':past?'后续结果':isEvent?'预告内容':'线索摘要',r.note)}
-    ${block('为什么这样判断',r.basis)}${block('可能的变数',r.counter)}${block('怎样验证',r.check,'tint')}${block(isEvent||fore?'值得关注':'下一步核对',r.action)}
-    ${related.length?`<section class="para"><h3>关联内容</h3>${related.map(v=>`<button class="connection" ${hasTitle(v)}><small>${pages[v.group]}</small><span>${esc(v.name)}</span>${i('right',15)}</button>`).join('')}</section>`:''}
-    <section class="para"><h3>归档依据 <span class="count">${r.refs.length}</span></h3>${r.refs.map((ref,j)=>sourceBox(byID.get(ref),j)).join('')}</section>`
- }
- $('#details').innerHTML=`<div class="drawer-head">${stack.length>1?btn('back','',i('left',16)+' 返回上一条','link'):'<span>AI 前瞻</span>'}${btn('close','',i('close',20),'icononly','关闭详情')}</div><div class="drawer-body">${body}</div>`;
- if(!panel.open)panel.showModal();panel.scrollTop=0;$('#panel-title').tabIndex=-1;$('#panel-title').focus({preventScroll:true})
-}
-function exportItems(items){
- const rows=items.filter(r=>r.group==='agenda'&&r.date);
- if(!rows.length){setToast('当前没有可导出的明确日期');return}
- const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Daily AI//Outlook//ZH','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
- const safe=s=>s.replaceAll('\\','\\\\').replaceAll('\n','\\n').replaceAll(',','\\,').replaceAll(';','\\;');
- for(const r of rows){const n=rec(r);lines.push('BEGIN:VEVENT',`UID:daily-ai-outlook-${r.id}@maker-yoyo.github.io`,'DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z','DTSTART;VALUE=DATE:'+r.date.replaceAll('-',''),'DTEND;VALUE=DATE:'+plus(r.end||r.date,1).replaceAll('-',''),'SUMMARY:'+safe('【预告】'+r.name),'DESCRIPTION:'+safe(r.note+'\n'+(n.source||'')),'STATUS:TENTATIVE','TRANSP:TRANSPARENT','END:VEVENT')}
- lines.push('END:VCALENDAR');
- const encoder=new TextEncoder();
- const data=lines.map(s=>{let parts=[],part='',length=0;for(const c of s){const size=encoder.encode(c).length;if(length+size>75){parts.push(part);part=' ';length=1}part+=c;length+=size}return [...parts,part].join('\r\n')}).join('\r\n')+'\r\n';
- const a=document.createElement('a');a.download=`AI前瞻_${rows.length===1?rows[0].date:today}.ics`;a.href=URL.createObjectURL(new Blob([data],{type:'text/calendar;charset=utf-8'}));document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1200);setToast(`已生成 ${rows.length} 条预告的日历文件`)
-}
-function reset(){savedOnly=false;Q.value='';kind='';filter='all';day='';month=ym(today);showPred=false;$('.top').classList.remove('m-search')}
-function switchPage(){clearTimeout(timer);$('#toast').hidden=true;reset();page=navId();kind=initialFilter();view='list';feature=0;render();window.scrollTo(0,0)}
-function move(n){let d=date(month+'-01');d.setUTCMonth(d.getUTCMonth()+n);month=ym(iso(d));day=''}
-document.addEventListener('click',e=>{
- const a=e.target.closest('a[href^="#"]');if(a&&a.hash===location.hash&&a.hash==='#'+page){e.preventDefault();switchPage();return}
- if(e.target===panel){const b=panel.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)panel.close();return}
- let node=e.target.closest('[data-do]');
- if(!node&&!window.getSelection()?.toString()&&!e.target.closest('a,button,input')){
-  node=e.target.closest('.timeline-row,.compact article,.result,.quick,.spot')?.querySelector('button[data-do="open"]');
- }
- if(!node)return;
- const op=node.dataset.do,id=node.dataset.id;
- if(op==='open'||op==='about'){openDetail(op==='about'?'about':id);return}
- if(op==='close'){panel.close();return}
- if(op==='back'){stack.pop();openDetail(stack.at(-1),true);return}
- if(op==='mark'){
-  const include=!saved.has(id);if(include)saved.add(id);else saved.delete(id);
-  let ok=true;try{localStorage.setItem(key,JSON.stringify([...saved]))}catch{ok=false}
-  for(const b of $$('[data-do="mark"]'))if(b.dataset.id===id){b.classList.toggle('on',include);b.setAttribute('aria-pressed',String(include));b.title=include?'取消关注':'加入关注';b.setAttribute('aria-label',b.title+' · '+lookup.get(id).name)}
-  tally();if(savedOnly&&!panel.open)render();setToast((include?'已加入我的关注':'已取消关注')+(ok?'':' · 仅本次打开有效'));return
- }
- if(op==='export'||op==='one'){exportItems(op==='one'?[lookup.get(id)]:dateset());return}
- if(op==='focus'){$('.top').classList.toggle('m-search');if($('.top').classList.contains('m-search'))Q.focus();else {Q.value='';render()}return}
- if(op==='slide'||op==='turn'){
-  feature=op==='slide'?+id:(feature+Number(id)+heroIds.length)%heroIds.length;
-  $('.spot').outerHTML=hero();paint();return
- }
- if(op==='kind'){
-  kind=id;
-  if(page==='forecasts')history.replaceState(null,'',kind==='AI + 游戏'?'#forecasts?topic=games':'#forecasts');
- }
- if(op==='view'){clearTimeout(timer);$('#toast').hidden=true;view=id;day='';filter='all';if(view==='list')month=ym(today)}
- if(op==='filter'){day='';filter=id;month=ym(today)}
- if(op==='move')move(+id);
- if(op==='today'){month=ym(today);day='';filter='all'}
- if(op==='date'){day=day===id?'':id;month=ym(id);filter='all'}
- if(op==='clear-day'){day='';month=view==='month'?month:ym(today)}
- if(op==='preds'){showPred=!showPred;if(filter==='unknown')filter='all'}
- if(op==='saved'){let was=savedOnly;reset();savedOnly=!was;window.scrollTo(0,0)}
- if(op==='reset'){reset();view='list';window.scrollTo(0,0)}
- render();
- if((op==='date'&&day)||(op==='filter'&&id==='unknown')||(op==='filter'&&innerWidth<760)){
-  const el=$('#events');if(el&&(innerWidth<900||el.getBoundingClientRect().top>innerHeight-250||el.getBoundingClientRect().top<40))el.scrollIntoView({block:'start'})
- }
-});
-window.addEventListener('hashchange',switchPage);
-Q.addEventListener('input',()=>{render();window.scrollTo(0,0)});
-panel.addEventListener('close',()=>{if(!$('#toast'))return;$('#toast').hidden=true;document.body.append($('#toast'));if(savedOnly)render()});
-document.addEventListener('keydown',e=>{
- if(panel.open)return;
- if(e.key==='/'&&document.activeElement!==Q&&!e.ctrlKey&&!e.metaKey){e.preventDefault();$('.top').classList.add('m-search');Q.focus()}
- if(e.key==='Escape'){Q.blur();reset();render()}
-});
-for(const el of $$('[data-i]'))el.innerHTML=i(el.dataset.i);
-render()
+  const enc=encodeURIComponent;
+  const roles=['制作人','策划','美术','程序','AI产品'];
+  const official = label => ['官方确认','官方线索'].includes(label);
+  const distinct = items => [...new Set(items.filter(Boolean))];
+  const http = link => /^https?:\/\//i.test(link || '');
+  const outside = (n,label='查看原文')=>http(n?.source)?`<a class="plain-link" href="${esc(n.source)}" target="_blank" rel="noopener noreferrer">${icon('ArrowUpRight',16)}${label}</a>`:'';
+  const direct = (id,title='站内资讯')=>`<a class="plain-link" href="${home}brief?event=${enc(id)}" target="_blank" rel="noopener">${esc(title)}${icon('ArrowUpRight',15)}</a>`;
+  const tone=t=>({'视频生成':'orange','AI + 游戏':'green','大模型':'blue','智能体':'slate','开发工具':'blue','智能硬件':'orange'})[t]||'green';
+  const tool=(op,label,name,v='')=>btn(op,v,icon(name,18),'icon-button',`aria-label="${esc(label)}" title="${esc(label)}"`);
+  const chip=(op,value,label,yes,cls='')=>btn(op,value,esc(label),cls,`aria-pressed="${yes}"`);
+  const sourceFlag=label=>`<span class="${official(label)?'official-source':'other-source'}">${esc(label)}</span>`;
+  const tag=(label,t='green')=>`<span class="category-label tone-${t}">${esc(label)}</span>`;
+  const normalize = text => text.normalize('NFKC').toLowerCase().replace(/\s+/g,' ').trim();
+  const modelKey = text => normalize(text).replace(/[\s\p{Pd}_]+/gu,'');
+  // 主站优先使用已登记产品，未登记的产品按厂商和产品名生成档案地址。
+  const aliases=new Map();
+  for(const c of raw.editorial.companies) for(const name of [c.name,...(c.aliases||[])]) aliases.set(normalize(name),c.id);
+  function product(n){
+    if(!n.product)return '';
+    const owners=n.vendor.split(/\s+\/\s+|、/).map(v=>normalize(v)).filter(Boolean).map(v=>aliases.get(v)||'archive:'+v);
+    const parts=[n.product,...n.product.split(/\s+\/\s+|、|；/)].map(modelKey).filter(Boolean);
+    const match=raw.editorial.products.find(p=>owners.includes(p.company)&&parts.some(v=>p.aliases.some(a=>modelKey(a)===v)||p.prefixes.some(k=>v.startsWith(modelKey(k)))));
+    const profile=match?'product:'+match.id:`product:archive:${owners[0]||''}:${normalize(n.product)}`;
+    return `<a class="plain-link" href="${home}products?profile=${enc(profile)}">${esc(match?.name||n.product)}档案</a>`;
+  }
+  function glyph(r){
+    const name=r.brand==='kimi'?'kimi-mono':r.brand;
+    const src=raw.branding.icons[name]?.src;
+    return src?`<img class="brand-glyph" alt="" width="32" height="32" src="${root+esc(src)}">`:icon(name==='game'?'Gamepad2':name==='glasses'?'Scan':'Newspaper',22);
+  }
+  const mapping=new Map();
+  if(T.items.some(t=>!news.has(t.evidence)||t.members.some(id=>!index.has(id))||(t.updates||[]).some(u=>!news.has(u.ref)))){
+    V.innerHTML='<p class="o-blank">前瞻数据暂不可用，请刷新后再试。</p>';
+    return;
+  }
+  const topics=T.items.map(t=>{
+    const entries=t.members.map(id=>index.get(id)).filter(Boolean);
+    const lead=entries.find(r=>r.group==='leads'), plan=entries.find(r=>r.group==='agenda');
+    const forecast=entries.find(r=>r.group==='forecasts'), review=entries.find(r=>r.group==='reviews');
+    const track=[{ref:t.evidence,source:t.source},...(t.updates||[])].map(u=>({...u,n:news.get(u.ref)}));
+    const base=track[0].n, latest=track.at(-1);
+    const checks=entries.flatMap(r=>r.checks).sort((a,b)=>a.date.localeCompare(b.date));
+    const row={...t,entries,base,track,latest,lead,forecast,plan,review,checks,
+      brand:entries[0].brand,topic:entries[0].topic || base.category,
+      roles:distinct(entries.flatMap(r=>r.roles||[])),vendor:base.vendor,
+      updated:[latest.n.issue,checks.at(-1)?.date,forecast?.proposed].filter(Boolean).sort().at(-1)};
+    for(const id of t.members)mapping.set(id,row);
+    return row;
+  });
+  if(mapping.size!==index.size){
+    V.innerHTML='<p class="o-blank">前瞻数据暂不可用，请刷新后再试。</p>';
+    return;
+  }
+  for(const t of topics)mapping.set(t.id,t);
+  const savedTopic = r=>saved.has(r.id)||r.members.some(id=>saved.has(id));
+  const star = r=>btn('star',r.id,icon('Star',17),'plain-link star',`aria-label="${savedTopic(r)?'取消关注':'关注'} ${esc(r.base.product)}" aria-pressed="${savedTopic(r)}" title="${savedTopic(r)?'取消关注':'关注这条动向'}"`);
+  const tabStates=new Map();
+  let s,page,exportable=[],timer,rotateTimer,slide=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const defaultSpan=target=>target==='forecasts'?'latest':'all';
+  const startState=(target=page)=>({
+    q:'',topics:[],source:'',stage:'',vendor:'',roles:[],scope:'',saved:false,modeFilter:'all',
+    mode:'list',month:month(today),day:'',period:'',kind:'',span:defaultSpan(target),issue:'',
+    expanded:false,categoriesOpen:false,pastOpen:false
+  });
+  const links=['q','source','stage','vendor','scope','kind','span','issue','period','day','month','mode','modeFilter'];
+  function link(target=page,params=s,extra={}){
+    const p=new URLSearchParams(),defaults=startState(target);
+    for(const k of links)if(params[k]&&params[k]!==defaults[k])p.set(k,params[k]);
+    for(const topic of params.topics)p.append('topic',topic==='AI + 游戏'?'games':topic);
+    if(params.roles.length)p.set('roles',params.roles.join(','));
+    if(params.saved)p.set('saved','1');
+    // 旧的分类链接没有时间字段，按全部历史打开。新链接显式保留所选时间。
+    if(target==='forecasts'&&p.size)p.set('span',params.span);
+    for(const [k,v] of Object.entries(extra))if(v)p.set(k,v);
+    return '#'+target+(p.size?'?'+p.toString():'');
+  }
+  const href = (r,html,cls='plain-link',focus='')=>`<a class="${cls}" href="${esc(link(page,s,{item:r.id,focus}))}" data-reader>${html}</a>`;
+  const sectionLink = k=>esc(link(k,k===page?s:tabStates.get(k)?.state||startState(k)));
+  function which(t){
+    if(page==='agenda')return t.track[0];
+    if(page==='leads')return t.track.filter(u=>!official(u.source)).at(-1);
+    if(s.scope==='official')return t.track.filter(u=>official(u.source)).at(-1);
+    return t.latest;
+  }
+  const dateSort=(a,b)=>b.updated.localeCompare(a.updated);
+  function titleOf(t,u){
+    if(u.ref!==t.evidence)return u.n.title;
+    return t.review?.name||t.plan?.name||t.lead?.name||u.n.title;
+  }
+  function summaryOf(t,u){
+    if(u.note)return u.note;
+    return t.review?.note||t.plan?.note||t.lead?.note||u.n.change||u.n.body;
+  }
+  function overdue(t){
+    return t.plan?.date&&(t.plan.end||t.plan.date)<today&&!done(t.plan)&&t.track.length===1;
+  }
+  const mainState = (t)=>{
+    if(t.review)return '历史对照';
+    if(t.forecast&&done(t.forecast))return last(t.forecast).result;
+    if(t.track.length>1)return '有新进展';
+    if(t.forecast || overdue(t))return '待确认';
+    if(t.checks.length)return t.checks.at(-1).result;
+    return '跟进中';
+  };
+  function pool(){
+    return topics.filter(t=>{
+      if(s.saved&&!savedTopic(t))return false;
+      if(page==='agenda'&&!t.plan)return false;
+      if(page==='leads'&&(!which(t)||t.review))return false;
+      if(page==='reviews'&&!t.review&&!t.forecast&&!t.checks.length&&t.track.length===1&&!(t.plan?.date&&(t.plan.end||t.plan.date)<today))return false;
+      if(s.scope==='official'&&(!which(t)||page==='agenda'&&!official(t.source)))return false;
+      if(s.modeFilter==='recommended'&&!t.recommended)return false;
+      return true;
+    }).sort(dateSort);
+  }
+  const inWindow=(t,span=s.span,issue=s.issue)=>{
+    if(page==='agenda')return true;
+    if(issue)return t.updated===issue;
+    if(span==='all')return true;
+    const days=span==='latest'?1:Number(span);
+    return t.updated<=T.asOf&&t.updated>=shift(T.asOf,1-days);
+  };
+  const inCategory=t=>!s.topics.length||s.topics.includes(t.topic);
+  const matches=t=>{
+    if(s.vendor&&s.vendor!==t.vendor||s.stage&&s.stage!==t.stage)return false;
+    if(s.source&&s.source!==which(t).source)return false;
+    if(s.roles.length&&!s.roles.some(role=>t.roles.includes(role)))return false;
+    if(!s.q.trim())return true;
+    const haystack=normalize([t.topic,t.vendor,t.stage,t.impact,...t.entries.flatMap(r=>[r.name,r.note,r.type,r.date,r.when]),
+      ...t.track.flatMap(e=>[e.n.title,e.n.product,e.n.body,e.note])].join(' '));
+    return normalize(s.q).split(' ').every(k=>haystack.includes(k));
+  };
+  function blank(msg){
+    const widen=page!=='agenda'&&(s.span!=='all'||s.issue)&&pool().some(t=>matches(t)&&inCategory(t));
+    return `<div class="o-blank">${esc(msg||'暂时没有符合条件的动向')}${widen?
+      btn('span','all','查看全部历史','plain-link'):btn('reset','','重置筛选','plain-link')}</div>`;
+  }
+  const mobile=matchMedia('(max-width:46rem)');
+  const filterBody=$('#filter-body'), sheet=$('#filter-sheet'), trigger=$('#more-filters-label');
+  const categories=['大模型','视频生成','智能体','开发工具','AI + 游戏','智能硬件','3D 创作','办公应用','音频创作','企业智能体'];
+  const stages=['研发中','内测中','即将发布','已发布','服务调整'];
+  const ordered=(values,order)=>[...order.filter(v=>values.includes(v)),...distinct(values).filter(v=>!order.includes(v))];
+  const advanced=$('#advanced'),categoryToggle=$('#more-categories');
+  function setFilters(open,restore=false){
+    trigger.setAttribute('aria-controls',mobile.matches?'filter-sheet':'filter-body');
+    advanced.hidden=!open||mobile.matches;
+    s.expanded=open;
+    trigger.setAttribute('aria-expanded',String(open));
+    filterBody.hidden=!open;
+    if(open&&mobile.matches){
+      if(!sheet.open){
+        sheet.append(filterBody);
+        sheet.showModal();
+        $('#dismiss-filters').focus({preventScroll:true});
+      }
+    }else{
+      if(sheet.open)sheet.close();
+      if(filterBody.parentElement!==advanced)advanced.append(filterBody);
+    }
+    if(restore)trigger.focus({preventScroll:true});
+  }
+  function revealFilters(){
+    const delta=$('#filter-heading').getBoundingClientRect().bottom-$('#outlook-heading').getBoundingClientRect().height;
+    if(delta<0)window.scrollBy({top:delta,behavior:'instant'});
+  }
+  trigger.onclick=()=>{
+    if(!s.expanded&&!mobile.matches)revealFilters();
+    setFilters(!s.expanded);
+  };
+  $('#dismiss-filters').onclick=$('#apply-filters').onclick=()=>setFilters(false,true);
+  sheet.oncancel=e=>{e.preventDefault();setFilters(false,true)};
+  sheet.onclick=e=>{if(e.target===sheet)setFilters(false,true)};
+  mobile.addEventListener('change',()=>{if(s){setFilters(false);fitCategories()}});
+  categoryToggle.onclick=()=>{s.categoriesOpen=!s.categoriesOpen;fitCategories()};
+  // 分段控件不替换 DOM，保留滑块动画、键盘焦点和移动触控响应。
+  function segment(group,value){
+    const buttons=[...group.querySelectorAll('button')];
+    const index=buttons.findIndex(b=>b.dataset.value===value);
+    group.style.setProperty('--slots',buttons.length);
+    group.style.setProperty('--position',Math.max(0,index));
+    group.classList.toggle('no-choice',index<0);
+    buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+  }
+  function appliedFilters(folded){
+    const chips=[['q',s.q],['issue',s.issue],['vendor',s.vendor],['stage',s.stage],['source',s.source],
+      ['scope',s.scope==='official'?'仅看官方':''],...s.roles.map(r=>['role',r])].filter(([,v])=>v);
+    trigger.classList.toggle('has-values',chips.length>0);
+    chips.push(...folded.map(v=>['topic',v]));
+    $('#applied').hidden=!chips.length;
+    $('#applied').innerHTML=chips.map(([key,v])=>btn(key==='topic'||key==='role'?key:'remove',key==='topic'||key==='role'?v:key,
+      `<span>${esc(v)}</span>${icon('X',14)}`,'',`data-remove="${key}" aria-label="移除 ${esc(v)}"`)).join('');
+    const reset=chips.length||s.topics.length||s.span!==defaultSpan(page);
+    $('#clear-filters').hidden=!reset;
+    $('#list-toolbar').hidden=!reset;
+  }
+  // 与 V2.1 一样，先测量整行，再为右侧独立的展开按钮留位。
+  function fitCategories(){
+    const group=$('#categories'),chips=[...$('#category-chips').children];
+    if(!s||!chips.length)return;
+    group.classList.add('measuring');
+    for(const b of chips)b.hidden=false;
+    categoryToggle.hidden=chips.at(-1).offsetTop===chips[0].offsetTop;
+    group.classList.remove('measuring');
+    const open=s.categoriesOpen&&!categoryToggle.hidden;
+    categoryToggle.setAttribute('aria-expanded',String(open));
+    categoryToggle.firstElementChild.textContent=open?'收起分类':'更多分类';
+    const folded=[];
+    if(!open&&!categoryToggle.hidden){
+      const y=chips[0].offsetTop;
+      for(const b of chips.filter(b=>b.offsetTop!==y)){
+        b.hidden=true;
+        if(s.topics.includes(b.dataset.value))folded.push(b.dataset.value);
+      }
+    }
+    appliedFilters(folded);
+  }
+  let width;
+  new ResizeObserver(([entry])=>{
+    if(entry.contentRect.width===width)return;
+    width=entry.contentRect.width;
+    if(width)fitCategories();
+  }).observe($('#filters'));
+  function categoryRow(items){
+    const counts=new Map();
+    for(const t of items)counts.set(t.topic,(counts.get(t.topic)||0)+1);
+    const opts=ordered([...counts.keys(),...s.topics],categories);
+    $('#category-chips').innerHTML=['',...opts].map(topic=>{
+      const n=topic?(counts.get(topic)||0):items.length;
+      const active=topic?s.topics.includes(topic):!s.topics.length;
+      return btn('topic',topic,`<span class="category-name"><span class="category-dot" aria-hidden="true"></span>${esc(topic||'全部分类')}</span>
+        <span class="category-count">${n}</span>`,`category-button tone-${tone(topic)}`,
+        `data-facet="topic" data-count="${n}" aria-pressed="${active}"`);
+    }).join('');
+    fitCategories();
+  }
+  function filters(items,facets){
+    $('#sections').innerHTML=Object.entries(pages).map(([k,v])=>`<a href="${sectionLink(k)}" ${page===k?'aria-current="page"':''}>${v}</a>`).join('');
+    $('#page-title').textContent=s.saved?'我的关注':page==='forecasts'?'最新动态':pages[page];
+    $('#time-block').hidden=page==='agenda';
+    $('#date-wrap').hidden=page==='agenda';
+    segment($('#mode-picker'),s.modeFilter);
+    segment($('#time-picker'),s.issue?'':s.span);
+    const count=topics.filter(savedTopic).length;
+    $('#n-saved').textContent=count?` ${count}`:'';
+    $('#saved').setAttribute('aria-pressed',String(s.saved));
+    const dates=distinct([...items.map(t=>t.updated),s.issue]).sort().reverse();
+    $('#issue-filter').innerHTML='<option value="">全部日期</option>'+dates.map(v=>`<option value="${esc(v)}" ${s.issue===v?'selected':''}>${esc(v.replaceAll('-','.'))}</option>`).join('');
+    if(Q.value!==s.q)Q.value=s.q;
+    $('.clear-search').hidden=!s.q;
+    const vendors=distinct([...items.map(t=>t.vendor),s.vendor]).sort((a,b)=>a.localeCompare(b,'zh-CN'));
+    $('#vendor').innerHTML='<option value="">全部厂商</option>'+vendors.map(v=>`<option value="${esc(v)}" ${s.vendor===v?'selected':''}>${esc(v)}</option>`).join('');
+    const row=(name,op,values)=>`<div class="filter-row" role="group" aria-label="${name}"><span>${name}</span><div>${
+      values.map(([k,label])=>chip(op,k,label,op==='role'?(k?s.roles.includes(k):!s.roles.length):s[op]===k,'option-chip')).join('')}</div></div>`;
+    const options=vs=>[['','全部'],...vs.map(x=>[x,x])];
+    const sources=distinct([...items.map(t=>which(t).source),s.source]);
+    $('#filter-rows').innerHTML=(page==='leads'?'':row('消息范围','scope',[['official','仅看官方']]))+
+      row('消息来源','source',options(sources))+row('产品阶段','stage',options(stages))+
+      row('阅读视角','role',[['','综合'],...roles.map(r=>[r,r])]);
+    setFilters(s.expanded);
+    categoryRow(facets);
+  }
+
+  // 首屏只使用归档提供的对应配图。尚无图时保留右侧重点列表。
+  let highlights=[], featured=[];
+  function carousel(){
+    clearTimeout(rotateTimer);
+    const box=$('#weekly-feature');
+    if(!box||!featured.length)return;
+    slide=(slide+featured.length)%featured.length;
+    const t=featured[slide], u=which(t), n=u.n, figure=n.image;
+    const pick=raw.weeklyFeatured?.items?.find(x=>x.eventId===n.id&&x.status==='active');
+    const headline=pick?.headline||titleOf(t,u);
+    const abstract=pick?.summary||summaryOf(t,u);
+    const detail=esc(link(page,s,{item:t.id}));
+    box.innerHTML=`<section>
+      <div class="feature-heading"><div><h2>本周重点关注</h2></div>
+      </div>
+      <div class="feature-panel" role="region" aria-roledescription="轮播" aria-label="本周重点关注">
+        <article class="feature-story" aria-live="${paused?'polite':'off'}">
+          <a class="feature-media" href="${esc(link(page,s,{figure:n.id}))}" data-reader aria-label="查看${esc(n.product)}配图大图">
+            <img src="${root+esc(figure.src)}" alt="${esc(figure.alt)}" fetchpriority="high">
+            <span class="feature-image-label">${icon('Scan')}${esc(figure.label)}</span>
+          </a>
+          <div class="feature-meta"><span>${esc(t.topic)}</span><span>${esc(u.source)}</span></div>
+          <div class="feature-copy"><h3><a href="${detail}" data-reader>${esc(headline)}</a></h3>
+            <p>${esc(abstract)}</p>
+            <div class="story-links"><a class="feature-primary" href="${detail}" data-reader>查看详情${icon('ArrowUpRight',16)}</a>${outside(n)}</div>
+          </div>
+        </article>
+        ${featured.length>1?`<div class="feature-nav" role="group" aria-label="切换本周重点">
+          <ol class="feature-tabs">${featured.map((t,i)=>`<li>${btn('slide',i,'','',`aria-pressed="${slide===i}" aria-label="第 ${i+1} 条" title="${esc(titleOf(t,which(t)))}"`)}</li>`).join('')}</ol>
+          <span class="feature-position">${slide+1} / ${featured.length}</span>
+          ${tool('turn','上一条重点','ChevronLeft','-1')}${tool('play',paused?'播放轮播':'暂停轮播',paused?'Play':'Pause')}${tool('turn','下一条重点','ChevronRight','1')}
+        </div>`:''}
+      </div></section>`;
+    if(!paused&&featured.length>1){
+      const next=()=>{
+        if(document.hidden||panel.open||box.matches(':hover,:focus-within')){rotateTimer=setTimeout(next,1000);return}
+        slide++;carousel();
+      };
+      rotateTimer=setTimeout(next,7000);
+    }
+  }
+  function feature(items){
+    const host=$('#brief-feature');
+    clearTimeout(rotateTimer);
+    host.hidden=page!=='forecasts'||s.saved||!items.length;
+    if(host.hidden){host.innerHTML='';return}
+    featured=items.filter(t=>which(t).n.image?.src&&t.recommended&&(t.updated>=shift(T.asOf,-6)||t.plan?.date>=today)).slice(0,5);
+    highlights=items.filter(t=>!featured.includes(t)&&!t.review&&!overdue(t)).slice(0,3);
+    host.classList.toggle('no-weekly',!featured.length||!highlights.length);
+    host.innerHTML=`${featured.length?'<div id="weekly-feature"></div>':''}
+      ${highlights.length?`<section class="today-section"><div class="feature-heading"><h2>最新动向</h2><div class="daily-tools">
+        ${tool('copy','复制最新动向','Copy')}</div></div>
+        <ol class="today-highlights">${highlights.map((t,i)=>{
+          const u=which(t),name=titleOf(t,u);
+          return `<li><a href="${esc(link(page,s,{item:t.id}))}" data-reader title="${esc(name)}">
+            <span class="highlight-number">${String(i+1).padStart(2,'0')}</span>
+            <span class="highlight-copy"><span class="highlight-meta">${glyph(t)}${esc(t.vendor)}<span>${esc(u.source)}</span></span>
+            <strong>${esc(name)}</strong></span>${icon('ChevronRight')}</a></li>`;
+        }).join('')}</ol></section>`:''}`;
+    carousel();
+  }
+  function story(t,entry=null){
+    const report=page==='reviews', inCal=page==='agenda', wind=page==='leads';
+    const u=which(t),n=u.n;
+    const title=entry?.name||titleOf(t,u);
+    const update=t.track.length>1||t.checks.length>0;
+    const stat=inCal?entry.type:report?mainState(t):overdue(t)?'待确认':t.review?'历史对照':'';
+    const copy=entry?.note||(report&&t.checks.length&&s.scope!=='official'?t.checks.at(-1).note:summaryOf(t,u));
+    const dateTag=inCal?range(entry):((report?t.updated:n.issue).replaceAll('-','.'));
+    const thumb=n.image?`<figure class="story-figure story-thumb"><a href="${esc(link(page,s,{figure:n.id}))}" data-reader aria-label="查看配图"><img src="${root+esc(n.image.src)}" alt="${esc(n.image.alt)}"></a><figcaption>${esc(n.image.label)}</figcaption></figure>`:
+      `<div class="event-mark tone-${tone(t.topic)}" aria-hidden="true">${glyph(t)}<span>${esc(n.product||t.vendor)}</span></div>`;
+    const follow=wind&&t.windArchived?t.latest.note:'';
+    return `<article class="story" data-item="${esc(entry?.id||t.id)}" data-topic-id="${esc(t.id)}">
+      ${thumb}<div class="story-copy">
+      <div class="story-meta">${tag(t.topic,tone(t.topic))}<span class="vendor-name">${esc(t.vendor)}</span>${sourceFlag(u.source)}
+        <span class="story-date">${esc(dateTag)}</span>${stat?tag(stat,'slate'):''}${star(t)}</div>
+      <h3>${href(t,esc(title),'',entry?.id||'')}</h3>
+      <p class="excerpt">${esc(copy)}</p>
+      ${follow?`<p class="topic-angle"><strong>最新进展</strong>${esc(follow)}</p>`:''}
+      <div class="story-links">${href(t,'阅读全文','plain-link',entry?.id||'')}${product(n)}${outside(n,'原始来源')}${t.moreSource?outside({source:t.moreSource},'企业邀测报道'):''}
+        ${!report&&!inCal&&update?href(t,'查看后续进展','plain-link','progress'):''}
+      </div></div></article>`;
+  }
+  const progressOptions=[
+      ['','全部进展',()=>true],
+      ['recent','有新进展',t=>!t.review&&(t.track.length>1||t.checks.length)],
+      ['pending','待确认',t=>t.forecast&&!done(t.forecast)||overdue(t)],
+      ['result','已有结果',t=>t.forecast&&done(t.forecast)],
+      ['history','历史对照',t=>!!t.review]
+    ];
+  const progressSelection=list=>list.filter((progressOptions.find(([k])=>k===s.kind)||progressOptions[0])[2]);
+  function feed(list){
+    let head='';
+    if(page==='reviews'){
+      head=`<div class="o-options">${progressOptions.map(([k,name])=>chip('kind',k,name,s.kind===k,'category-button')).join('')}</div>`;
+      list=progressSelection(list);
+    }
+    $('#edition-count').textContent=list.length+' 条';
+    if(!list.length)return head+blank(s.saved?'当前范围没有已关注的条目，点击星标即可关注。':s.kind==='result'?'暂无已确认结果。':'');
+    const render=rows=>`<div class="story-list">${rows.map(t=>story(t)).join('')}</div>`;
+    if(page!=='leads')return head+render(list);
+    // 是否收起取决于旧说法有没有被实质进展替代，不由报道篇数决定。
+    const pending=list.filter(t=>!t.windArchived), past=list.filter(t=>t.windArchived);
+    const reveal=s.pastOpen||s.q.trim()||s.saved||!pending.length;
+    return render(pending)+(past.length?`<details id="past-leads" ${reveal?'open':''}>
+      <summary>${icon('ChevronDown',17)}已有后续的消息<span>${past.length}</span></summary>${render(past)}</details>`:'');
+  }
+  function calendarGrid(items,big){
+    const start=s.month+'-01', offset=(date(start).getUTCDay()+6)%7;
+    const n=new Date(Date.UTC(+start.slice(0,4),+start.slice(5,7),0)).getUTCDate();
+    let html='';
+    for(let i=0;i<Math.ceil((offset+n)/7)*7;i++){
+      const d=shift(start,i-offset);
+      if(month(d)!==s.month){html+='<span></span>';continue}
+      const events=items.filter(r=>overlaps(r,d)), info=events.map(r=>r.name).join('、');
+      html+=btn('day',d,`<span>${Number(d.slice(-2))}</span>${events.map(r=>`<small>${big?esc(r.name):''}</small>`).join('')}`,
+        d===today?'o-today':'',`aria-label="${md(d,true)} ${esc(info||'无日程')}" title="${esc(info||md(d))}" aria-pressed="${s.day===d}"`);
+    }
+    return `<section class="o-month ${big?'o-big':''}">
+      <div class="o-monthbar"><strong>${start.slice(0,4)} 年 ${+start.slice(5,7)} 月</strong>
+        ${btn('step','-1',icon('ChevronLeft'),'icon-button','aria-label="上个月"')}${btn('now','','今天','plain-link')}${btn('step','1',icon('ChevronRight'),'icon-button','aria-label="下个月"')}</div>
+      <div class="o-days">${Array.from('一二三四五六日',d=>`<b>${d}</b>`).join('')}${html}</div>
+      <div class="o-legend"><span>发布预告</span></div>
+    </section>`;
+  }
+  function schedule(topics){
+    const rows=key=>topics.flatMap(t=>t.entries.filter(r=>r.group===key));
+    const dated=rows('agenda').filter(r=>r.date);
+    const fuzzy=rows('agenda').filter(r=>!r.date);
+    const ordered=dated.sort((a,b)=>a.date.localeCompare(b.date));
+    const sunday=shift(today,6-(date(today).getUTCDay()+6)%7);
+    const past=r=>(r.end||r.date)<today;
+    const upcoming=ordered.filter(r=>!past(r));
+    const periods=[['','近期'],['today','今天'],['week','本周'],['7','未来 7 天'],['30','未来 30 天'],['past','已过期'],['fuzzy','时间待定']];
+    const big=s.mode==='month';
+    let list;
+    if(s.day) list=ordered.filter(r=>overlaps(r,s.day));
+    else if(big) list=ordered.filter(r=>month(r.date)<=s.month&&month(r.end||r.date)>=s.month);
+    else if(s.period==='fuzzy') list=fuzzy;
+    else if(s.period==='past') list=ordered.filter(r=>past(r));
+    else if(s.period==='week') list=ordered.filter(r=>r.date<=sunday && (r.end||r.date)>=shift(sunday,-6));
+    else if(s.period==='today') list=ordered.filter(r=>overlaps(r,today));
+    else list=upcoming.filter(r=>!s.period||r.date<=shift(today,Number(s.period)-1));
+    return {list,ordered,fuzzy,big,periods};
+  }
+  function calendar(items){
+    const {list,ordered,fuzzy,big,periods}=schedule(items);
+    exportable=list.filter(r=>r.group==='agenda'&&r.date);
+    const menu=`<div class="o-options o-calhead">${chip('mode','list','时间轴',!big,'category-button')}${chip('mode','month','月历',big,'category-button')}
+      ${btn('export','',icon('CalendarDays',16)+'导出日历','outline-link',exportable.length?'title="导出当前列表中有明确日期的预告"':'disabled title="没有可导出的预告"')}</div>`;
+    $('#edition-count').textContent=list.length+' 条';
+    return menu+
+      (big?calendarGrid(ordered,true):`<div class="o-options o-periods">${periods.map(([k,v])=>chip('period',k,v+(k==='fuzzy'?' '+fuzzy.length:''),!s.day&&s.period===k,'category-button')).join('')}</div>`)+
+      (s.day?`<div class="o-options">${md(s.day,true)}　${list.length} 项 ${btn('day','','取消日期','plain-link')}</div>`:'')+
+      (list.length?`<div class="story-list">${list.map(r=>story(mapping.get(r.id),r)).join('')}</div>`:blank('这段时间暂无匹配的日程'));
+  }
+  function exportCalendar(events){
+    if(!events.length) return;
+    const text=str=>String(str).replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/([,;])/g,'\\$1');
+    const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z$/,'Z');
+    const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Daily AI News//Outlook//ZH','CALSCALE:GREGORIAN'];
+    for(const r of events){
+      lines.push('BEGIN:VEVENT','UID:'+r.id+'@outlook.local','DTSTAMP:'+stamp,
+        'DTSTART;VALUE=DATE:'+r.date.replaceAll('-',''),'DTEND;VALUE=DATE:'+shift(r.end||r.date,1).replaceAll('-',''),
+        'SUMMARY:'+text(r.name),'DESCRIPTION:'+text(r.note),'END:VEVENT');
+    }
+    lines.push('END:VCALENDAR','');
+    const enc=new TextEncoder();
+    const body=lines.map(line=>{
+      let n=0,out='';
+      for(const ch of line){
+        const bytes=enc.encode(ch).length;
+        if(n+bytes>75){out+='\r\n ';n=1}
+        n+=bytes; out+=ch;
+      }
+      return out;
+    }).join('\r\n');
+    const url=URL.createObjectURL(new Blob([body],{type:'text/calendar;charset=utf-8'}));
+    const a=document.createElement('a');a.href=url;a.download='AI前瞻-'+today+'.ics';
+    a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);
+    toast('已导出 '+events.length+' 条明确日期的预告');
+  }
+
+
+  const section=(title,body)=>body?`<section><h3>${esc(title)}</h3>${body}</section>`:'';
+  const prose=(title,body)=>body?section(title,`<p>${esc(body)}</p>`):'';
+  function reference(id){
+    const n=news.get(id);
+    return `<div class="o-ref">${direct(id,n.title)}<div><span>${n.issue} 收录</span>${outside(n)||'<span>暂无外部原文链接</span>'}</div></div>`;
+  }
+  function timeline(t,only=false){
+    const steps=t.track.filter(u=>!only||official(u.source)).map((u,i)=>`<li>
+      <div class="story-meta"><time>${u.n.issue} 收录</time>${sourceFlag(u.source)}${u.n.eventDate?`<span>事件 ${esc(u.n.eventDate)}</span>`:''}</div>
+      <p>${esc(u.note||u.n.body)}</p>
+      <div class="story-links">${direct(u.ref)}${outside(u.n)||'<small>暂无外部原文链接</small>'}</div></li>`).join('');
+    return `<ol class="history-steps">${steps}</ol>`;
+  }
+  function content(t,focus){
+    const f=t.forecast, past=t.review, full=s.scope!=='official';
+    const u=which(t)||t.latest,n=u.n, r=t.entries.find(x=>x.id===focus);
+    const usePlan=r?.group==='agenda'&&(full||official(t.source));
+    const headline=usePlan?r.name:titleOf(t,u);
+    const details=full&&f?`<details class="analysis-block"><summary>${tag('编辑推测','slate')} ${esc(f.name)}</summary>
+      <p class="detail-note">${esc(f.proposed)}${done(f)?' · '+esc(last(f).result):' · 尚未证实'}</p>
+      <p>${esc(f.note)}</p>
+      ${f.refs.map(reference).join('')}</details>`:'';
+    const plans=t.entries.filter(x=>x.group==='agenda'&&(full||official(t.source))).map(a=>`<div class="plan-line"><strong>${esc(range(a))}</strong>
+      <p>${esc(a.name)}</p><p>${esc(a.note)}</p>
+      ${a.date?btn('one',a.id,icon('CalendarDays',15)+' 加入日历','plain-link'):''}</div>`).join('');
+    const related=distinct(t.entries.flatMap(e=>e.related||[]).map(id=>mapping.get(id)))
+      .filter(o=>o!==t&&(full||o.track.some(v=>official(v.source))));
+    const checks=full?t.checks.map(c=>`<div class="o-check"><b>${esc(c.date)} · ${esc(c.result)}</b><p>${esc(c.note)}</p>
+      ${c.refs.map(reference).join('')}</div>`).join(''):'';
+    return `<div class="story-meta">${tag(t.topic,tone(t.topic))}<span>${esc(t.vendor)}</span>${sourceFlag(u.source)}${star(t)}</div>
+      <h2 id="panel-title">${esc(headline)}</h2>
+      <div class="story-links">${product(n)}${direct(u.ref,'对应日报')}${t.moreSource?outside({source:t.moreSource},'企业邀测报道'):''}${outside(n)||'<span>暂无外部原文链接</span>'}</div>
+      ${prose(usePlan?'当时的计划':page==='leads'?'当时的说法':'已知信息',usePlan?r.note:t.moreSource?t.plan.note:u.note||n.body)}
+      ${overdue(t)?'<p class="detail-note">原定日期已过，仍缺少足以确认实际结果的材料。</p>':''}
+      ${prose('产品影响',t.impact)}
+      <section id="progress"><h3>${full?'消息进展':'官方材料'}${past?' · 历史预告对照':''}</h3>${timeline(t,!full)}${checks}</section>
+      ${full&&t.lead?prose('当时还有哪些问题',t.lead.note):''}
+      ${section('发布安排',plans)}
+      ${past&&full?prose('历史对照',past.plan+' '+past.note):''}
+      ${!full?`<a class="plain-link" data-reader href="${esc(link('forecasts',startState('forecasts'),{item:t.id}))}">查看全部来源 ${icon('ChevronRight',15)}</a>`:''}
+      ${section('此前的分析',details)}
+      ${section('关联动向',related.map(other=>href(other,esc(titleOf(other,which(other)||other.latest))+icon('ChevronRight',15),'plain-link o-related')).join(''))}
+      <div class="detail-links">${btn('share',t.id,icon('Copy',16)+'复制链接','outline-link')}${t.topic==='AI + 游戏'?`<a class="outline-link" href="${home}games">AI+游戏专题</a>`:''}</div>`;
+  }
+  function showOverlay(params){
+    const figure=news.get(params.get('figure')), t=mapping.get(params.get('item'));
+    if(!figure?.image&&!t){if(panel.open)panel.close();return}
+    const notice=$('#notice');if(notice)document.body.append(notice);
+    const image=figure?.image;
+    const caption=image?'资讯配图':'动向详情';
+    const inner=image?`<h2 id="panel-title">${esc(figure.product)} · ${esc(image.label)}</h2>
+      <img class="large-image" src="${root+esc(image.src)}" alt="${esc(image.alt)}"><p>${esc(image.credit||image.alt)}</p>
+      <a class="plain-link" href="${root+esc(image.src)}" target="_blank" rel="noopener">打开原图 ${icon('ArrowUpRight')}</a>`:content(t,params.get('focus'));
+    panel.innerHTML=`<div class="dialog-bar">${history.state?.depth>1?btn('back','',icon('ChevronLeft',15)+'返回','plain-link'):''}
+      <span>${caption}</span>${tool('close','关闭','X')}</div><div class="detail o-detail">${inner}</div>`;
+    if(!panel.open)panel.showModal();
+    panel.scrollTop=0;
+    panel.querySelector('[data-op="close"]').focus({preventScroll:true});
+    if(params.get('focus')==='progress'&&panel.querySelector('#progress'))panel.scrollTop=panel.querySelector('#progress').offsetTop-55;
+  }
+  function toast(msg){
+    clearTimeout(timer);
+    const el=$('#notice');
+    (panel.open?panel:document.body).append(el);
+    el.textContent=msg;el.hidden=false;
+    timer=setTimeout(()=>el.hidden=true,2500);
+  }
+  async function copy(text){
+    try{await navigator.clipboard.writeText(text);toast('已复制');return}catch{}
+    const field=document.createElement('textarea');
+    field.value=text;(panel.open?panel:document.body).append(field);field.select();
+    let ok=false;
+    try{ok=document.execCommand('copy')}catch{}
+    if(ok){field.remove();toast('已复制')}
+    else {field.className='copy-manual';field.setAttribute('aria-label','请手动复制');toast('已选中文字，请手动复制')}
+  }
+
+
+  $('#latest-date').textContent=T.asOf.replaceAll('-','.');
+  function goMenu(open){
+    $('#site-sidebar').classList.toggle('nav-open',open);
+    $('#nav-toggle').setAttribute('aria-expanded',String(open));
+    $('#nav-toggle').setAttribute('aria-label',open?'收起主导航':'展开主导航');
+  }
+  function draw(){
+    const items=pool(), base=items.filter(t=>inWindow(t)&&matches(t));
+    const list=base.filter(inCategory);
+    const facets=page==='agenda'?schedule(base).list.map(r=>mapping.get(r.id))
+      :page==='reviews'?progressSelection(base):base;
+    // 推荐区展示全周精选；收录日期和分类只约束下方列表。
+    feature(items);
+    filters(items,facets);
+    V.innerHTML=page==='agenda'?calendar(list):feed(list);
+    const past=$('#past-leads');
+    if(past)past.ontoggle=e=>{
+      if(e.target.isConnected&&!s.q.trim()&&!s.saved)s.pastOpen=past.open;
+    };
+    $('#apply-filters').textContent=mobile.matches?'查看结果 · '+$('#edition-count').textContent:'收起筛选';
+    document.title=pages[page]+' · AI 前瞻 · 每日 AI 资讯';
+  }
+  // 四栏在同一文档中切换。详情沿用当前栏目状态，返回时不重建列表。
+  let seen='';
+  history.scrollRestoration='manual';
+  function sync(){
+    if(seen===location.hash&&s)return;
+    seen=location.hash;
+    const [key,query]=location.hash.slice(1).split('?'),params=new URLSearchParams(query);
+    if(key==='main-content'&&s)return;
+    const nextPage=Object.hasOwn(pages,key)?key:'forecasts', next=startState(nextPage);
+    for(const k of links)if(params.get(k))next[k]=params.get(k).slice(0,120);
+    next.topics=distinct(params.getAll('topic').map(k=>k==='games'?'AI + 游戏':k)).filter(k=>topics.some(t=>t.topic===k));
+    if(next.scope==='focus'){next.modeFilter='recommended';next.scope=''}
+    if(next.modeFilter!=='recommended')next.modeFilter='all';
+    if(!params.has('span')&&['topic','scope','roles','q','stage','vendor','source','saved','issue'].some(k=>params.has(k)))next.span='all';
+    if(!['latest','7','30','90','all'].includes(next.span))next.span=defaultSpan(nextPage);
+    if(nextPage==='agenda')next.span='all';
+    if(nextPage==='agenda'||!topics.some(t=>t.updated===next.issue))next.issue='';
+    if(nextPage===page&&s){
+      next.categoriesOpen=s.categoriesOpen;
+      next.expanded=s.expanded;
+      next.pastOpen=s.pastOpen;
+    }
+    next.roles=(params.get('roles')||'').split(',').filter(r=>roles.includes(r));
+    if(!/^(19|20|21)\d\d-(0[1-9]|1[0-2])$/.test(next.month))next.month=month(today);
+    if(next.day&&(!/^(19|20|21)\d\d-\d\d-\d\d$/.test(next.day)||!isFinite(+date(next.day))||iso(date(next.day))!==next.day))next.day='';
+    next.saved=params.has('saved');
+    if(nextPage==='leads'&&next.scope==='official')next.scope='';
+    if(!s||page!==nextPage||link(page,s)!==link(nextPage,next)){
+      const switching=page&&page!==nextPage;
+      if(switching)tabStates.set(page,{state:{...s,expanded:s.expanded&&!mobile.matches},top:window.scrollY,slide});
+      const old=tabStates.get(nextPage);
+      const restore=switching&&old&&link(nextPage,old.state)===link(nextPage,next);
+      if(restore)Object.assign(next,{pastOpen:old.state.pastOpen,categoriesOpen:old.state.categoriesOpen,expanded:old.state.expanded&&!mobile.matches});
+      page=nextPage;s=next;slide=restore?old.slide:0;
+      draw();
+      if(switching)window.scrollTo({top:restore?old.top:0,behavior:'instant'});
+    }
+    showOverlay(params);
+  }
+  const change=(props={},replace=false)=>{
+    const pinned=$('#scope-strip').getBoundingClientRect().top<=$('#outlook-heading').getBoundingClientRect().height+1;
+    Object.assign(s,props);
+    seen=link();
+    if(seen!==location.hash)history[replace?'replaceState':'pushState'](null,'',seen);
+    const focused=document.activeElement;
+    const row=focused.closest('#filter-rows,#category-chips,#scope');
+    const scroll=$('.filter-fields').scrollTop;
+    draw();
+    $('.filter-fields').scrollTop=scroll;
+    if(pinned&&!sheet.open)revealFilters();
+    if(row)Array.from(row.querySelectorAll('[data-op]')).find(b=>
+      b.dataset.op===focused.dataset.op&&b.dataset.value===focused.dataset.value)?.focus({preventScroll:true});
+  };
+  const overlay=(hash)=>{
+    if(hash===location.hash)return;
+    history.pushState({depth:(panel.open?history.state?.depth||0:0)+1},'',hash);
+    sync();
+  };
+  function closeOverlay(){
+    if(history.state?.depth)history.go(-history.state.depth);
+    else {history.replaceState(null,'',link());seen='';sync()}
+  }
+  $('#nav-toggle').onclick=()=>goMenu(!$('#site-sidebar').classList.contains('nav-open'));
+  $('#global-search').onsubmit=e=>{
+    e.preventDefault();
+    location.href=home+'knowledge?q='+enc($('#global-query').value.trim());
+  };
+  filterBody.addEventListener('change',e=>{
+    if(e.target.dataset.select)change({[e.target.dataset.select]:e.target.value,expanded:true});
+  });
+  Q.oninput=e=>{if(!e.isComposing)change({q:Q.value,expanded:true},true)};
+  Q.oncompositionend=()=>change({q:Q.value,expanded:true},true);
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a');
+    if(a&&a.getAttribute('href')?.startsWith('#')&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){
+      if(a.classList.contains('skip-link')){e.preventDefault();$('#main-content').focus();return}
+      e.preventDefault();
+      if(a.hasAttribute('data-reader')){overlay(a.hash);return}
+      goMenu(false);
+      if(location.hash!==a.hash){history.pushState(null,'',a.hash);sync()}
+      else {seen='';sync()}
+      if(a.closest('#site-nav'))window.scrollTo({top:0,behavior:'instant'});
+      return;
+    }
+    const b=e.target.closest('[data-op]');
+    if(!b)return;
+    const {op,value:v}=b.dataset;
+    switch(op){
+      case 'close':return closeOverlay();
+      case 'back':return history.back();
+      case 'share':return copy(location.href);
+      case 'copy':return copy('AI 前瞻 · 最新动向 '+T.asOf+'\n'+highlights.map((t,i)=>{
+        const u=which(t);return `${i+1}. ${titleOf(t,u)}（${u.source}）\n${u.n.source||'站内归档 '+u.ref}`;
+      }).join('\n'));
+      case 'star':{
+        const t=mapping.get(v),add=!savedTopic(t);
+        if(add)saved.add(t.id);else for(const id of [t.id,...t.members])saved.delete(id);
+        let stored=true;try{localStorage.setItem(key,JSON.stringify([...saved]))}catch{stored=false}
+        draw();
+        if(panel.open)b.outerHTML=star(t);
+        toast((add?'已关注':'已取消关注')+(stored?'':'，仅在本次有效'));return;
+      }
+      case 'slide':case 'turn':case 'play':{
+        if(op==='play')paused=!paused;
+        else slide=op==='turn'?slide+Number(v):Number(v);
+        carousel();
+        if(e.detail===0)$(`#weekly-feature [data-op="${op}"][data-value="${v}"]`)?.focus({preventScroll:true});
+        return;
+      }
+      case 'reset':return change({...startState(),expanded:s.expanded,modeFilter:s.modeFilter});
+      case 'resetMore':return change({q:'',vendor:'',issue:'',roles:[],source:'',scope:'',stage:''});
+      case 'saved':return change({saved:!s.saved});
+      case 'clear':Q.focus();return change({q:'',expanded:true});
+      case 'topic':return change({topics:!v?[]:s.topics.includes(v)?s.topics.filter(k=>k!==v):[...s.topics,v]});
+      case 'span':return change({span:v,issue:''});
+      case 'modeFilter':case 'source':case 'stage':return change({[op]:v});
+      case 'remove':return change({[v]:''});
+      case 'scope':return change({scope:s.scope===v?'':v,source:''});
+      case 'role':return change({roles:!v?[]:s.roles.includes(v)?s.roles.filter(r=>r!==v):[...s.roles,v]});
+      case 'kind':return change({kind:v});
+      case 'period':return change({period:v,day:''});
+      case 'mode':return change({mode:v,day:'',period:''});
+      case 'step':{
+        const d=date(s.month+'-01');d.setUTCMonth(d.getUTCMonth()+Number(v));
+        return change({month:month(iso(d)),day:''});
+      }
+      case 'day':return change({day:s.day===v?'':v,period:''});
+      case 'now':return change({month:month(today),day:today,period:''});
+      case 'export':return exportCalendar(exportable);
+      case 'one':return exportCalendar([index.get(v)]);
+    }
+  });
+  panel.oncancel=e=>{e.preventDefault();closeOverlay()};
+  panel.onclick=e=>{
+    if(e.target!==panel)return;
+    const r=panel.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeOverlay();
+  };
+  panel.onclose=()=>{
+    const notice=$('#notice');if(notice){notice.hidden=true;document.body.append(notice)}
+  };
+  document.addEventListener('keydown',e=>{
+    if(panel.open||e.ctrlKey||e.metaKey||e.altKey)return;
+    const picker=e.target.closest('#scope-strip .mode-picker');
+    if(picker&&['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){
+      const buttons=[...picker.querySelectorAll('button')],delta=e.key==='ArrowLeft'?-1:1;
+      const next=buttons[e.key==='Home'?0:e.key==='End'?buttons.length-1:
+        (buttons.indexOf(e.target)+delta+buttons.length)%buttons.length];
+      e.preventDefault();
+      next.focus({preventScroll:true});
+      next.click();
+      return;
+    }
+    if(e.key==='/'&&!e.target.matches('input,textarea,select')){
+      e.preventDefault();setFilters(true);Q.focus();
+    }
+    if(e.key==='Escape'&&!sheet.open){goMenu(false);if(s.expanded)setFilters(false,true)}
+  });
+  window.addEventListener('hashchange',sync);
+  window.addEventListener('popstate',sync);
+  function updateDay(){
+    const now=dayNow();
+    if(today===now)return;
+    if(s.month===month(today)&&!s.day)s.month=month(now);
+    today=now;draw();
+  }
+  document.addEventListener('visibilitychange',updateDay);
+  setInterval(updateDay,60000);
+  sync();
+
 })();

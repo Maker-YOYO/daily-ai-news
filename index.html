@@ -5,10 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>每日 AI 资讯</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/site.css">
-  <script defer src="assets/news-data.js"></script>
-  <script defer src="assets/icons.js"></script>
-  <script defer src="assets/site.js"></script>
+  <link rel="stylesheet" href="assets/site.css?v=9d849edb736e">
+  <link rel="stylesheet" href="filters.css?v=9d849edb736e">
+  <script defer src="assets/news-data.js?v=9d849edb736e"></script>
+  <script defer src="assets/icons.js?v=9d849edb736e"></script>
+  <script defer src="game-icons.js?v=9d849edb736e"></script>
+  <script defer src="assets/site.js?v=9d849edb736e"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">跳到内容</a>
@@ -26,7 +28,7 @@
           <h2>动态</h2>
           <a href="#brief" data-view-link="brief"><span data-icon="Newspaper" aria-hidden="true"></span>今日速览</a>
           <a href="#games" data-view-link="games" id="game-nav" hidden><span data-icon="Gamepad2" aria-hidden="true"></span>AI+游戏</a>
-          <a href="outlook/index.html#agenda"><span data-icon="CalendarDays" aria-hidden="true"></span>AI 前瞻</a>
+          <a href="outlook/index.html#forecasts"><span data-icon="CalendarDays" aria-hidden="true"></span>AI 前瞻</a>
           <a href="#capital" data-view-link="capital"><span data-icon="ChartNoAxesColumnIncreasing" aria-hidden="true"></span>融资与并购</a>
         </div>
         <div class="nav-group">
@@ -73,30 +75,37 @@
           </div>
           <div class="edition-meta">
             <span class="edition-range" id="edition-range"></span>
+            <a class="plain-link" id="game-forecast" href="outlook/index.html#forecasts?topic=games" hidden><span data-icon="CalendarDays"></span>游戏预测</a>
+          </div>
+        </div>
+        <div id="scope-strip" hidden>
+          <div class="scope-block">
+            <span class="facet-label">动态</span>
             <div class="mode-picker" id="mode-picker" role="group" aria-label="资讯范围" hidden>
               <button type="button" data-mode="all" aria-pressed="true">全部动态</button>
               <button type="button" data-mode="recommended" aria-pressed="false">重点推荐</button>
             </div>
-            <div class="time-bar" id="time-bar" hidden>
+            <div class="mode-picker" id="game-picker" role="group" aria-label="专题视图" hidden>
+              <button type="button" data-game-tab="all" aria-pressed="true">全部动态</button>
+              <button type="button" data-game-tab="featured" aria-pressed="false">重点推荐</button>
+              <button type="button" data-game-tab="dossiers" aria-pressed="false">竞品案例</button>
+            </div>
+          </div>
+          <div class="scope-block">
+            <span class="facet-label">时间</span>
               <div class="mode-picker" id="time-picker" role="group" aria-label="时间范围">
                 <button type="button" data-span="latest" aria-pressed="true">今日收录</button>
                 <button type="button" data-span="7" aria-pressed="false">近7天</button>
                 <button type="button" data-span="30" aria-pressed="false">近30天</button>
                 <button type="button" data-span="all" aria-pressed="false">全部历史</button>
               </div>
-            </div>
           </div>
+          <button type="button" class="filter-trigger" id="more-filters-label" aria-expanded="false" aria-controls="filter-fields" hidden>
+            <span data-icon="SlidersHorizontal"></span>更多筛选<span data-icon="ChevronDown"></span>
+          </button>
         </div>
         <div class="filter-panel" id="filters" role="group" aria-label="筛选内容">
-          <div class="category-panel" id="categories" role="group" aria-label="资讯分类" hidden>
-            <div class="categories" id="category-chips"></div>
-            <details class="more-categories" id="more-categories">
-              <summary><span id="extra-category-label">更多分类</span><span data-icon="ChevronDown" aria-hidden="true"></span></summary>
-              <div class="categories" id="extra-categories"></div>
-            </details>
-          </div>
-          <details class="more-filters" id="more-filters" open>
-          <summary id="more-filters-label"><span data-icon="SlidersHorizontal" aria-hidden="true"></span>筛选<span data-icon="ChevronDown" aria-hidden="true"></span></summary>
+          <div id="advanced" hidden>
           <div class="filters" id="filter-fields">
           <div class="search-box">
             <span data-icon="Search" aria-hidden="true"></span>
@@ -116,7 +125,22 @@
             <span class="select-chevron" data-icon="ChevronDown" aria-hidden="true"></span>
           </div>
           </div>
-          </details>
+          </div>
+          <div class="category-panel" id="categories" role="group" aria-label="资讯分类" hidden>
+            <span class="facet-label">分类</span>
+            <div class="categories" id="category-chips"></div>
+            <button type="button" class="facet-toggle" aria-controls="category-chips" aria-expanded="false" hidden><span>更多分类</span><span data-icon="ChevronDown"></span></button>
+          </div>
+          <div class="category-panel" id="game-directions" role="group" aria-label="游戏方向" hidden>
+            <span class="facet-label">方向</span>
+            <div class="categories" id="game-areas"></div>
+            <button type="button" class="facet-toggle" aria-controls="game-areas" aria-expanded="false" hidden><span>更多方向</span><span data-icon="ChevronDown"></span></button>
+          </div>
+          <div class="category-panel" id="game-positions" role="group" aria-label="游戏岗位" hidden>
+            <span class="facet-label">岗位</span>
+            <div class="categories" id="game-roles"></div>
+            <button type="button" class="facet-toggle" aria-controls="game-roles" aria-expanded="false" hidden><span>更多岗位</span><span data-icon="ChevronDown"></span></button>
+          </div>
         </div>
 
         <div class="list-toolbar" id="list-toolbar">
@@ -124,6 +148,7 @@
             <button type="button" data-catalog="all" aria-pressed="false">全部项目</button>
             <button type="button" data-catalog="focus" aria-pressed="true">重点关注</button>
           </div>
+          <div id="applied" hidden></div>
           <div class="results-area">
             <span class="result-count" id="result-count" aria-live="polite"></span>
             <button class="text-button" id="clear-filters" type="button" hidden>清除筛选</button>
@@ -152,6 +177,17 @@
       <button class="icon-button" id="close-dialog" type="button" aria-label="关闭预览" title="关闭预览"><span data-icon="X" aria-hidden="true"></span></button>
     </div>
     <div id="dialog-content"></div>
+  </dialog>
+  <dialog id="filter-sheet" aria-labelledby="sheet-heading">
+    <div class="sheet-top">
+      <h2 id="sheet-heading">更多筛选</h2>
+      <button class="icon-button" type="button" id="sheet-close" aria-label="关闭筛选" title="关闭筛选"><span data-icon="X"></span></button>
+    </div>
+    <div id="sheet-fields"></div>
+    <div class="sheet-bottom">
+      <button type="button" class="text-button" id="sheet-reset">重置条件</button>
+      <button type="button" id="sheet-apply">查看结果</button>
+    </div>
   </dialog>
 </body>
 </html>

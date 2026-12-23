@@ -3,31 +3,106 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="color-scheme" content="light">
   <meta name="referrer" content="no-referrer">
   <title>AI 前瞻 · 每日 AI 资讯</title>
-  <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="site.css">
-  <script defer src="../assets/news-data.js"></script>
-  <script defer src="outlook.js"></script>
-  <script defer src="app.js"></script>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css?v=9d849edb736e">
+  <link rel="stylesheet" href="site.css?v=9d849edb736e">
+  <script defer src="../assets/icons.js?v=9d849edb736e"></script>
+  <script defer src="../assets/news-data.js?v=9d849edb736e"></script>
+  <script defer src="outlook.js?v=9d849edb736e"></script>
+  <script defer src="app.js?v=9d849edb736e"></script>
 </head>
 <body>
-  <a class="skip" href="#content">跳到正文</a>
-  <header class="top"><div class="wrap bar">
-    <a class="home" href="../index.html#brief" aria-label="返回每日 AI 资讯" title="返回每日 AI 资讯"><span data-i="left"></span>每日 AI 资讯</a>
-    <a class="logo" href="#agenda" aria-label="AI 前瞻首页"><img src="mark.svg" width="36" height="36" alt="">AI 前瞻</a>
-    <nav id="nav" aria-label="主导航"></nav>
-    <div class="tools">
-      <label class="search"><span data-i="search"></span><input type="search" placeholder="搜索产品、厂商、事件" aria-label="搜索产品、厂商、事件" maxlength="80" autocomplete="off" id="query"><kbd>/</kbd></label>
-      <button class="icononly mobsearch" data-do="focus" aria-label="搜索" data-i="search"></button>
-      <button class="saved" data-do="saved" aria-label="我的关注"><span data-i="bookmark"></span><span>我的关注</span><b id="saved-count" hidden></b></button>
-    </div>
-  </div></header>
-  <main id="content" class="wrap" tabindex="-1"></main>
-  <footer class="wrap"><span>每日 AI 资讯<i></i>AI 前瞻</span><button data-do="about">数据与判断说明 <span data-i="info"></span></button></footer>
-  <dialog id="panel" aria-labelledby="panel-title"><div id="details"></div></dialog>
-  <div role="status" id="toast" hidden></div>
-  <noscript>请使用开启 JavaScript 的浏览器查看 AI 前瞻。</noscript>
+  <a class="skip-link" href="#main-content">跳到内容</a>
+  <div class="site-layout">
+    <aside class="site-sidebar" id="site-sidebar">
+      <div class="sidebar-top">
+        <a href="../index.html#brief" class="brand"><span class="brand-mark" data-icon="Newspaper"></span>每日 AI 资讯</a>
+        <button id="nav-toggle" class="icon-button nav-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="展开主导航" data-icon="Menu"></button>
+      </div>
+      <nav class="site-nav" id="site-nav" aria-label="主导航"></nav>
+      <div class="sidebar-footer"><a href="../index.html#archive"><span data-icon="History"></span><span id="archive-total">资讯归档</span></a></div>
+    </aside>
+    <main class="shell" id="main-content" tabindex="-1">
+      <header class="global-tools">
+        <div class="site-heading">
+          <h1>AI 前瞻</h1>
+          <div class="update-stamp"><time id="latest-date"></time></div>
+        </div>
+        <form class="search-box global-search" id="global-search" role="search">
+          <button class="icon-button global-submit" type="submit" aria-label="全站搜索" data-icon="Search"></button>
+          <input type="search" id="global-query" aria-label="搜索全站" placeholder="搜索动态、公司、模型或测评" autocomplete="off" maxlength="160">
+        </form>
+        <a class="outline-link global-entry" href="../index.html#knowledge"><span data-icon="LibraryBig"></span>知识库</a>
+        <a class="outline-link global-entry ask-entry" href="../index.html#ask"><span data-icon="MessagesSquare"></span>问知识库</a>
+      </header>
+      <div class="page-heading" id="outlook-heading">
+        <nav id="sections" aria-label="前瞻栏目"></nav>
+        <button type="button" class="plain-link" id="saved" data-op="saved" aria-label="我的关注" title="我的关注" aria-pressed="false"><span data-icon="Star"></span>我的关注<span id="n-saved"></span></button>
+      </div>
+      <div class="brief-feature" id="brief-feature" hidden></div>
+      <div id="workspace" class="workspace" data-view="brief">
+        <section class="reader" aria-label="前瞻阅读区">
+          <div class="page-heading" id="filter-heading">
+            <div class="page-name"><h2 id="page-title">最新动态</h2><span id="edition-count" class="edition-count" aria-live="polite"></span></div>
+          </div>
+          <div id="scope-strip">
+            <div class="scope-block">
+              <span class="facet-label">动态</span>
+              <div class="mode-picker" id="mode-picker" role="group" aria-label="动态范围">
+                <button type="button" data-op="modeFilter" data-mode="all" data-value="all" aria-pressed="true">全部动态</button>
+                <button type="button" data-op="modeFilter" data-mode="recommended" data-value="recommended" aria-pressed="false">重点推荐</button>
+              </div>
+            </div>
+            <div class="scope-block" id="time-block">
+              <span class="facet-label">时间</span>
+              <div class="mode-picker" id="time-picker" role="group" aria-label="时间范围">
+                <button type="button" data-op="span" data-span="latest" data-value="latest" aria-pressed="true">今日收录</button>
+                <button type="button" data-op="span" data-span="7" data-value="7" aria-pressed="false">近7天</button>
+                <button type="button" data-op="span" data-span="30" data-value="30" aria-pressed="false">近30天</button>
+                <button type="button" data-op="span" data-span="all" data-value="all" aria-pressed="false">全部历史</button>
+              </div>
+            </div>
+            <button type="button" class="filter-trigger" id="more-filters-label" aria-expanded="false" aria-controls="filter-body">
+              <span data-icon="SlidersHorizontal"></span>更多筛选<span data-icon="ChevronDown"></span>
+            </button>
+          </div>
+          <div class="filter-panel" id="filters" role="group" aria-label="筛选内容">
+            <div id="advanced" hidden>
+              <div id="filter-body" hidden>
+                <div class="sheet-title"><strong id="filter-title">更多筛选</strong><button id="dismiss-filters" type="button" class="icon-button" aria-label="关闭筛选" data-icon="X"></button></div>
+                <div class="filter-fields">
+                  <div class="filter-query">
+                    <div class="search-box"><span data-icon="Search"></span><input type="search" id="query" aria-label="搜索前瞻" placeholder="搜索前瞻、厂商或产品" maxlength="120" autocomplete="off"><button type="button" class="icon-button clear-search" data-op="clear" aria-label="清除搜索" data-icon="X" hidden></button></div>
+                    <div class="select-wrap" id="date-wrap"><select id="issue-filter" data-select="issue" aria-label="按收录日期筛选"></select><span class="select-chevron" data-icon="ChevronDown"></span></div>
+                    <div class="select-wrap"><select data-select="vendor" aria-label="厂商" id="vendor"></select><span class="select-chevron" data-icon="ChevronDown"></span></div>
+                  </div>
+                  <div id="filter-rows"></div>
+                </div>
+                <div class="filter-actions"><button type="button" class="plain-link" id="reset-filters" data-op="resetMore">重置条件</button>
+                  <button type="button" class="outline-link" id="apply-filters">收起筛选</button></div>
+              </div>
+            </div>
+            <div class="category-panel" id="categories" role="group" aria-label="产品分类">
+              <span class="facet-label">分类</span>
+              <div class="categories" id="category-chips"></div>
+              <button type="button" id="more-categories" class="facet-toggle" aria-controls="category-chips" aria-expanded="false" hidden><span>更多分类</span><span data-icon="ChevronDown"></span></button>
+            </div>
+          </div>
+          <div class="list-toolbar" id="list-toolbar" hidden>
+            <div id="applied" aria-label="已选条件" hidden></div>
+            <button class="plain-link" id="clear-filters" data-op="reset" type="button" hidden>重置筛选</button>
+          </div>
+          <div id="view"></div>
+        </section>
+      </div>
+      <footer class="footer"><span>每日 AI 资讯 · AI 前瞻</span></footer>
+    </main>
+  </div>
+  <dialog id="filter-sheet" aria-labelledby="filter-title"></dialog>
+  <dialog class="reader-dialog" id="panel" aria-labelledby="panel-title"></dialog>
+  <div id="notice" role="status" hidden></div>
+  <noscript>请使用开启 JavaScript 的浏览器查看AI 前瞻。</noscript>
 </body>
 </html>
