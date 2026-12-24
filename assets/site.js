@@ -56,7 +56,7 @@ const collections = {
   people: item => /离职|卸任|辞任|出任|任命|高管变动|CEO.{0,6}交接|加入.{0,8}(团队|实验室)/i.test(item.title),
   concepts: item => /基准|白皮书|论文|研究报告|评测框架|风险管理|安全榜|技术报告|架构详解/i.test(item.title),
 };
-const posterNames = {illustrated:'清新插画版', professional:'蓝绿专业版', 'page-1':'第 1 张', 'page-2':'第 2 张', 'page-3':'第 3 张'};
+const posterNames = {illustrated:'清新插画版', professional:'蓝绿专业版', 'page-1':'第 1 张', 'page-2':'第 2 张', 'page-3':'第 3 张', 'page-4':'第 4 张'};
 const filterKeys = ['q', 'issue', 'category', 'vendor', 'product', 'mode', 'span', 'month', 'catalog', 'profile', 'version', 'kind',
   'gameTab', 'gameTrack', 'gameRole', 'sourceGroup', 'page'];
 let state, previousHash, readerOpener, currentOverlay;

@@ -1,0 +1,141 @@
+AI专项调研资讯 12/24
+一、Agent平台/应用/工作流
+1. Hermes Agent 1.1.0 加入分镜视频制作和多步电脑操作
+用户可以指定人物、物体、首尾帧与运镜，把视频拆成最多 6 个镜头，也能修改已有素材。视频生成功能需付费订阅或自备 FAL 密钥，具体输入随所选模型变化。新版还开放首个测试版 Python 插件 SDK，电脑操作可以一次规划多个步骤。
+原文：https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0
+2. OpenClaw 2026.12.19 正式版改进工作区迁移和消息回复
+新版修复部分对话没有收到回复的问题，并扩展聊天和语音对话支持的模型范围。用户配置本地工作区或迁移目录时，如果新文件夹创建失败，安装向导会保留原工作区，并检查目标路径是否被文件或失效链接占用。
+原文：https://github.com/openclaw/openclaw/releases/tag/v2026.12.19
+3. OpenClaw 新测试版改善升级回退和网关重启后的消息处理
+2026.12.21-beta.2 在导入旧聊天后遇到升级失败时，允许用户回到上一版本继续阅读记录，再次升级也会保留这些对话。网关重启后，系统会立即保存新消息，先处理排队的用户消息，再处理后台任务结果。
+原文：https://github.com/openclaw/openclaw/releases/tag/v2026.12.21-beta.2
+4. n8n 3.8.1 修复助手打开时丢失提示和子工作流数据展示问题
+AI Builder 在助手启动期间会保留排队的引导提示。子工作流使用团队项目凭据时，执行数据也能正常显示，方便排查工作流的运行结果。
+原文：https://github.com/n8n-io/n8n/releases/tag/n8n%403.8.1
+
+二、多模态大模型
+1. 商汤开放 SenseNova Decision 4B 权重和推理代码
+这款 40 亿参数级多模态模型接受文字、图像和视频输入，支持最长 256K Token 上下文。除了从选项中输出结构化决策，模型还可定位图片中的目标和视频中的时间段。仓库提供 BF16 权重和 Python 推理代码，采用 Apache 2.0 许可。
+原文：https://huggingface.co/sensenova/SenseNova-Decision-4B
+2. 腾讯混元调整 SODA 视频描述训练采样，补充 18 段视频的时间戳
+视频描述项目 SODA 调整了第一阶段训练数据的准备方式，教师模型默认每秒采样 2 帧。团队还为 18 段训练视频补充了原始片段的时间戳，方便定位对应内容。
+原文：https://github.com/Tencent-Hunyuan/SODA
+3. 混元 Hy4-flash 更新微调代码，适配新版 Transformers 和模型检查点
+此次调整涉及多种微调框架，处理加载新检查点时的 Engram 与 PLE 配置、算子依赖和多模态占位符问题。
+原文：https://github.com/Tencent-Hunyuan/Hy4-flash/pull/18
+
+三、AI编程
+1. Qoder 接入 Kimi K3.2 Flash，支持图像和视频输入
+Qoder 在编程助手中新增 Kimi K3.2 Flash。官方社区公布的上下文窗口为 100 万 Token，支持原生图像、视频输入，使用该模型的积分消耗倍率为 0.1 倍。
+原文：https://forum.qoder.com/t/kimi-k3-2-flash-just-landed-in-qoder/14811
+2. Kimi Code CLI 2.11.0 支持在运行中追加指令，试验双模型工具审批
+支持中途调整任务的 ACP 编辑器可以把补充要求直接发给正在执行的会话。实验功能 auto_review 交由另一模型审查 Bash 和 MCP 工具调用，阻止明确拒绝的操作；在按需询问模式下，遇到不确定的操作会附上原因，转交用户确认。
+原文：https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.11.0
+3. Kimi Code 桌面版 1.8.0 支持从仓库子目录安装插件
+桌面版可从 Git 仓库及 GitHub、GitLab 单一仓库的子目录安装自定义插件。用户还能为每个模型设置最大输出长度、思考强度、图像和视频输入能力。粘贴 GitHub 的拉取请求或议题链接时，输入框会直接显示对应编号。
+原文：https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.8.0
+4. Claude Code 将从 1 月 5 日起默认关闭实验性顾问功能
+从 2027 年 1 月 5 日起，通过 Anthropic 自有 API 和应用使用 Claude Code 时，命令行、Claude 桌面端和 VS Code 将默认关闭顾问功能。用户暂时仍可通过环境变量重新开启，向更强的模型征求第二意见；调用将计入用量或按方案收费。
+原文：https://claude.com/changelog/claude-code-advisor-turns-off-by-default
+5. Anthropic 调整遥测配置权限，API 密钥只能查看和测试目标
+包括管理员 API 密钥在内的 Console 密钥不再能修改遥测数据发送目标。需要新增、修改或删除目标时，可以在 Console 操作，或用管理员身份登录 ant 命令行，也可以使用服务账户的管理员令牌。
+原文：https://claude.com/changelog/api-keys-view-telemetry-destinations
+
+四、AI应用
+1. 安卓版 Gemini 测试单次对话内搜索和长回复折叠
+Android Authority 在 Google 应用 17.86.10.sa.arm64 版中手动启用了两项开发中的功能。用户可以在当前对话中查找关键词，也可以折叠较长的回复，减少翻阅多轮对话时需要滚动的内容。
+原文：https://www.androidauthority.com/gemini-find-in-chat-collapse-responses-3749134/
+
+五、TTS/声音克隆/音效音乐
+1. 腾讯 AuK 增加分步卸载选项，支持低显存设备处理长语音
+使用 AuK Base 生成或编辑长语音时，开发者可启用新的分步卸载选项，按子模块调入文本编码器。新实现还将 DiT 的归一化权重保留在 FP32 精度，原有 CPU 卸载选项仍可使用。
+原文：https://github.com/Tencent-Hunyuan/AuK/pull/35
+
+六、AI穿戴设备
+1. Lucyd Armor 智能防护眼镜上线美国 Lowe’s 网店
+Innovative Eyewear 宣布，Lucyd Armor 智能防护眼镜系列已通过 Lowe’s 美国线上零售平台销售，面向家庭用户和专业作业人员，在防护眼镜上提供免手持通信功能。
+原文：https://www.prnewswire.com/news-releases/innovative-eyewears-lucyd-armor-ai-smart-safety-glasses-now-available-on-lowescom-302973093.html
+
+七、机器人/具身
+1. Figure 用 400 台机器人训练清洗餐具和装载洗碗机
+Figure 在 The Loop 研究设施中布置了仿家庭水槽和洗碗机工位，400 台机器人持续尝试清洗餐具并将其装入洗碗机。每隔 5 分钟，机器人就集中上传成功和失败的操作经验，供团队训练和改进控制策略。
+原文：https://www.figure.ai/news/introducing-the-loop-real-world-reinforcement-learning-at-fleet-scale
+
+八、游戏+Ai
+1. Team Liquid 团长介绍如何用 Claude 安排《魔兽世界》开荒分组
+团长 Maximum 在直播中介绍，备战新团本世界首杀时，团队需要组织大量分团副本，为主力成员分配装备。他用 Claude 辅助整理分组和掉落分配，但不直接照搬模型提供的首领战术，因为这些方案往往假设每名玩家都能完美执行。
+原文：https://www.ign.com/articles/five-time-race-to-world-first-champion-details-how-hes-using-ai-for-wow-raiding
+2. Vals AI 公布 GPT Skydive 通过画面和键鼠操作通关《我的世界》的实验
+评测团队 Vals AI 称，GPT Skydive 在新一轮测试中通过屏幕画面判断游戏状态，使用键盘和鼠标收集资源、探索并击败末影龙。团队把这次结果与早前因借助外部地图查询而中止的尝试分开记录。
+原文：https://x.com/ValsAI/status/2135409106349355183
+3. Game Forge 0.5.0 把游戏素材制作接入 VS Code 和 Claude Code
+项目提供 VS Code 扩展和 Claude Code 插件，将 5 个 MCP 服务、10 项技能和 12 个智能体组合起来，覆盖 2D 素材、音乐、配音和多语言对话。文档列出 Godot 4、Unity 6 和 Unreal Engine 5 的接入方式。
+原文：https://github.com/knarfy/game-forge/releases/tag/v0.5.0
+4. CSUnityMCP 0.4.1 支持离线编辑 Unity 预制体和场景
+Windows 开发者可通过 MCP 读取 Unity 6 工程，修改预制体和场景属性。连接编辑器后，还可让智能体模拟点击、读取日志并触发测试。
+原文：https://github.com/chin13577/CSUnityMCP/releases/tag/v0.4.1
+5. Godot Offstage 0.2.1 让智能体在后台按物理帧操作游戏
+工具面向 Godot 4.8，允许测试脚本按指定物理帧推进游戏、输入按键、检查节点属性并截取画面，无需让游戏窗口持续占据前台。此次更新修复了 macOS 相关问题，Windows 支持仍为实验性质。
+原文：https://github.com/AlexeyPlatkovsky/godot-offstage/releases/tag/v0.2.1
+6. SimpleEngine-MCP 公开 45 个引擎操作工具
+这个项目通过 Python 工具连接 C++ 游戏引擎，允许智能体查看工程、修改运行中的场景、编写 C# 脚本并试玩。仓库还包含 TypeScript 智能体，演示如何调用这些工具。
+原文：https://github.com/yongwoon123/SimpleEngine-MCP
+7. 《霓虹无人机》公开用 Claude Code 制作虚幻引擎关卡的过程
+作者在 1.0 版项目说明中介绍，Claude Code 通过 MCP 和 Python 操作 Unreal Engine 5.9，搭建蓝图、材质、界面与关卡。游戏包含六种防御手段和首领战，制作方向与试玩由人负责。
+原文：https://github.com/smalldecline/neon-drones/releases/tag/v1.0
+8. godot-tx 让智能体在同一份 Godot 场景上分支试改
+工具可在 Godot 4 中保存和恢复场景状态，从存档创建分支、比较修改前后的差异。项目提供 MCP 接口，支持在编辑器和无界面环境中操作。
+原文：https://github.com/loveSamantha/godot-tx
+9. Portable Game AI 展示带记忆和性格的 NPC 模块，提供 Windows 编辑工具试用版
+Python 模块可将角色性格和互动记忆交给本地或在线模型处理。仓库提供 Python 3.10 以上版本可用的代码；配套的商业工具 Portable AI Studio 另行提供 Windows 演示版。
+原文：https://github.com/ldh0785/portable-game-ai-module/releases/tag/studio-demo-0.12.0
+10. Agentic Game Development Toolkit 0.1.0 拆分操作手感、场景辨识和性能检查
+工具包把操作响应、画面辨识度和每帧耗时拆成不同检查项，供游戏开发智能体逐项比较改动前后的表现。仓库使用合成样例展示对比过程。
+原文：https://github.com/tchrlton/agentic-gamedev-toolkit/releases/tag/v0.1.0
+11. Godot QA MCP 增加 0.1.0 抢先体验标签，区分基础版和专业模块
+项目为 Godot 自动化测试代码打上 v0.1.0-ea 标签。核心代码按 MIT 协议提供，11 个专业版模块另行授权。
+原文：https://github.com/MonarchBW/godot-qa-mcp/releases/tag/v0.1.0-ea
+12. Unity MCP 测试分支接入 Rodin，可从文字生成 GLB 资产
+开发者在测试分支中启用 Rodin 后，可以用文字描述所需的 3D 资产，生成 GLB 文件。合并后，Unity 包的版本号更新为 10.3.1-beta.15。
+原文：https://github.com/CoplayDev/unity-mcp/pull/1552
+13. gua 补充 Stride 弹窗和自定义面板的自动化测试支持
+在 Windows 版 Stride 4.3 中，测试工具可以自动识别模态窗口。对于自定义面板，开发者可用 RegisterComposite 按游戏逻辑组织其子控件，供测试脚本查找和操作。
+原文：https://github.com/gua-project/gua/pull/256
+
+九、AI策划/AI玩法
+1. Playable Game Skills 0.2.0 把玩法设计拆成 18 项可复用技能
+工具包支持 Claude Code、Codex 和 Antigravity。策划先选一段能实际玩的场景，每轮只调整一个机制，再复现同一操作并尝试一种变体，对比手感。示例涉及 Three.js、键盘和触屏输入。
+原文：https://github.com/22nsuk/playable-game-skills/releases/tag/v0.2.0
+2. BeeGameStudio 让策划用本地模型修改游戏机制并试玩
+用户可以用文字说明想要调整的游戏机制，由本地模型修改项目，在工具内试玩并导出。按仓库说明，这条流程不需要注册云端账号。
+原文：https://github.com/phantasmlabs/BeeGameStudio
+3. AIMC NPC 演示玩家在《我的世界》中用对话安排采矿
+这款 Forge 1.20.1 模组允许玩家要求 NPC 跟随，或指定采集铁矿的数量。角色选择工具并执行任务，Java 逻辑检查背包和周围危险。项目已公开代码，未见明确的复用许可。
+原文：https://github.com/aluette8896/aimc-npc
+
+十、3D美术
+1. Forgeron MCP 0.1.0 支持智能体制作低多边形游戏资产
+开发者可以让智能体创建低多边形模型、上色并检查几何结构。工具还能渲染预览、导出资产，便于在导入游戏引擎前检查外观。
+原文：https://github.com/jsellam/forgeron-mcp/releases/tag/v0.1.0
+2. materials-mcp 提供 PBR 材质参数和纹理查询
+智能体可通过本地只读 MCP 服务查询物理材质参数、查找 CC0 纹理，并获取 Blender 或 Three.js 的材质代码。服务不直接改写场景。
+原文：https://github.com/its-aniket/materials-mcp
+
+十一、3D动画生成
+1. OpenAI 展示 GPT-Ada 制作可编辑三维动画的流程
+GPT-Ada 编写代码并调用专业 3D 工具，搭建角色、环境和相机运动。生成后可以单独修改布光、构图、角色动作或表情节奏，保留已经满意的部分。该演示使用面向部分企业与研究机构的 Voyager 模型。
+原文：https://openai.com/index/animating-worlds
+2. Speech Graphics 展示如何用 AI 对话语音实时驱动游戏角色表情
+在 GTMF 展示的互动场景中，虚拟发牌员根据对话生成回答，SG Com 实时分析语音并驱动表情和嘴部动作。针对已录好的多语言配音，制作团队可用 SGX 重新匹配角色口型，并按角色调整情绪表现和眨眼。
+原文：https://www.gamebusiness.jp/article/2026/12/23/29285.html
+3. Animwright 0.4.0 简化角色查找和动画预览
+这款动画工具支持编程智能体通过 MCP 创建和检查游戏动画。用户选择项目文件夹后，工具可查找其中的角色。新建的动画可以直接在应用内打开，临时导入的角色也可保存供后续使用。
+原文：https://github.com/KolyaSotnichenko/animwright/releases/tag/v0.4.0
+
+十二、AI行业新闻/其他AI资讯
+1. 英国智库 IPPR 提出按 AI 模型用量征税的方案
+英国公共政策研究所探讨了向替代劳动的 AI 系统征收“机器人税”、按模型使用量征收 Token 税等方案。研究所估算，若 AI 替代大量劳动且相关利润流向海外，到 2036 至 2037 财年，英国税收在不利情景下可能比基准少 1,100 亿英镑。
+原文：https://www.ippr.org/articles/how-to-tax-the-ai-economy
+2. 浙江黄龙岛推出“Token Free 小岛”活动，预约登岛可领千问办公一年会员
+嵊泗县联合阿里公益、千问办公，为数字游民和旅居游客提供 AI 服务。游客按规则预约登岛后可申领一年千问办公会员，长期旅居的创业者还可以另外申请专项 AI 资源。
+原文：https://zjnews.zjol.com.cn/zjnews/202612/t20261222_32105248.shtml
