@@ -1,0 +1,120 @@
+AI专项调研资讯 12/25
+一、Agent平台/应用/工作流
+1. 百度“小搭”开放 PC 端内测申请，可同时跟进多项业务
+小搭借助图谱记忆关联业务信息，在任务进展发生变化时主动跟进。百度同时上线搭子与秒哒联合版，支持把常用任务做成工具，再给生成的应用配置数字员工。联合版覆盖桌面、网页和手机端。
+原文：https://finance.sina.com.cn/jjxw/2026-12-23/doc-inkfcppf7438936.shtml
+2. DeepSeek Harness 0.4 测试版允许按任务指定辅助模型
+0.4.0-alpha.1 可以分别为标题生成、翻译、时间线和自动审查指定模型，一个工作区也可以关联多个本地目录。电脑操作在等待用户审批或回答问题时会显示暂停状态。导入 MCP 配置时新增 Kimi Code、ZCode 和 Antigravity 三个来源。
+原文：https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-alpha.1
+3. Hermes Agent 1.1.1 修复移动端登录和会话续期问题
+连接 1.1.0 网关时，部分 Android 用户无法登录，iOS 用户可能在首次凭证到期后无法继续使用。此次修复在网关侧完成，用户升级网关即可恢复连接，无需重装或更新手机应用。
+原文：https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.1
+4. OpenClaw 2026.12.20 正式版改进会话恢复和附件发送
+本次补丁改进聊天中断后的恢复流程，并修复 Telegram 附件投递、版本更新与记忆检索中的问题。用户通过有效的快速开始链接进入应用时，可直接回到保存的欢迎对话，不必重新登录。
+原文：https://github.com/openclaw/openclaw/releases/tag/v2026.12.20
+5. OpenClaw 测试版开始保留离线草稿，网关重启后可接续更多任务
+2026.12.21-beta.3 会保存用户离线或账号连接期间输入的草稿。网关重启后，仍在等待工具结果的 Codex 任务可以继续运行。只读请求在重启后仍保持只读，用户失去授权时，依赖该权限的任务会停止。
+原文：https://github.com/openclaw/openclaw/releases/tag/v2026.12.21-beta.3
+6. Hy-Memory 修复聊天记录检索时丢失会话标识的问题
+开发分支修复了聊天搜索结果未保留会话标识的问题，调用方可以按原会话区分检索到的记录。服务端在检查模型连通性时也开始沿用已配置的输出参数和额外请求字段，减少检查结果与实际调用不一致的情况。
+原文：https://github.com/Tencent-Hunyuan/Hy-Memory/commit/01b91a20f7d6422c6cc1cd46bac90f7531dd70cd
+
+二、多模态大模型
+1. 智谱开放 GLM-5.4 权重，发布本地部署说明
+GLM-5.4 采用 Loop Transformer 架构。智谱已在 Hugging Face 提供模型权重和配置文件，并列出 SGLang、vLLM、TokenSpeed 与 Transformers 的部署入口。开发者可按项目所列许可和框架要求自行部署。
+原文：https://huggingface.co/zai-org/GLM-5.4
+2. 腾讯开放 Hy4.1 flash 模型权重，支持图文输入与百万 Token 上下文
+模型可接收文字和图片，输出文本。腾讯模型卡列出约 2200 亿总参数，其中包括约 640 亿 Engram 参数，每个 Token 激活约 120 亿参数，上下文最长为 100 万 Token。模型权重与推理说明已公开。
+原文：https://huggingface.co/tencent/Hy4.1-flash
+
+三、AI编程
+1. GitHub Copilot 在 JetBrains 中加入定时自动化预览
+开发者可以用 cron 表达式安排任务，在运行详情中停止任务。行内对话可直接转到 Copilot Chat，尚未接受的修改会一起带过去，历史会话也能重新打开。
+原文：https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/
+2. Qwen Code 0.31.1 支持在 ACP 会话中接收 MCP 事件
+新版允许本地托管模式使用频道参数，在 ACP 会话里接收 MCP 事件。开发者也能按消息编号查询排队中的指令，区分已经处理和已经撤回的消息。网页终端支持逐条关闭追问建议。
+原文：https://github.com/QwenLM/qwen-code/releases/tag/v0.31.1
+
+四、AI视频生成
+1. 火山方舟更新 Seedance 2.6 Flash 调用说明，列出多模态参考限制
+火山方舟已列出 Flash 版的视频生成接口。多模态参考模式最多可提供 10 张图片、5 个视频和 5 段音频。方舟公布的限时折扣为刊例价的八折，480p 最低约每秒 0.24 元，费用随分辨率与输入素材变化。
+原文：https://console.volcengine.com/ark/region%3Acn-beijing/docs/model-release-announcement
+
+五、TTS/声音克隆/音效音乐
+1. ChatGPT 和 Codex 支持为游戏及视频生成分层声音
+用户可以描述需要的环境声、音效、器乐或旁白，指定声音出现的时间，并进一步调低某一层声音的音量。付费用户可在网页和桌面端使用。ChatGPT 需选择较高推理强度的 Work 模式，暂不支持通过 API 调用或克隆人声。
+原文：https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex
+
+六、AI穿戴设备
+1. Gentle Monster 将韩国 AI 眼镜预订门店从 7 家增至 13 家
+12 月 24 日起，Gentle Monster 在韩国新增 6 家门店受理智能眼镜预订，涉及明洞、光州、大田和板桥等地。该系列由 Gentle Monster 与三星、谷歌合作推出。
+原文：https://mbiz.heraldcorp.com/article/10979418
+
+七、游戏+Ai
+1. xQc 直播用 AI 仿做独立游戏，原作者公开回应
+主播 xQc 在试玩《Basement to the Sky》后，直播用 AI 制作相似的火箭发射玩法。开发者 June 表示失望。xQc 回应称自己在测试模型能力，没有计划发行该版本，也没有要求模型复制原作代码。
+原文：https://www.ign.com/articles/streamer-xqc-defends-ripping-off-indie-game-with-ai
+2. UE Agent QA Toolsets 0.1.0 为虚幻引擎加入画面对比测试
+工具把视口截图保存为基准，再与新截图比较，区分通过、失败和不可比较三种结果。每次运行都会保留截图、差异图、结论和证据清单。项目还提供提交前检查，可把检查结果回写到合并请求。
+原文：https://github.com/rodrigol1976/ue-agent-qa-toolsets/releases/tag/v0.1.0
+3. CSUnityMCP 0.6.0 支持等待游戏进入指定状态，并解释按钮为何无法点击
+智能体可以等到某段文字出现、场景加载完成或按钮变得可点击后，再执行下一步。工具会指出控件不可见或无法点击的原因，还能追查嵌套预制体的属性由哪个文件覆盖，预览撤销覆盖后的结果。
+原文：https://github.com/chin13577/CSUnityMCP/releases/tag/v0.6.0
+4. UEPerfAgent 1.2.0 测试版提供虚幻引擎性能诊断预编译插件
+项目为官方安装版 UE 5.8.1 提供 Windows 64 位预编译包，并加入引擎位置检测、安装前备份、出错回滚和卸载工具。作者将兼容范围限定在这一引擎版本。
+原文：https://github.com/BlackCurrant-Heili/UEPerfAgent/releases/tag/v1.2.0-alpha
+5. 第三方 Godot 安卓编辑器接入 MCP，支持在游戏运行时发送输入
+该项目基于 Godot 4.8 制作安卓编辑器，第二版允许智能体向运行中的游戏发送按键、鼠标和动作指令，还可以按时间顺序或并行组织多组输入，复现需要连续操作的场景。
+原文：https://github.com/gamerleak/godot-android-mcp/releases/tag/v4.8-mcp-v2
+6. AGY UE Studio 1.0 将虚幻游戏研发工作流移植到 Antigravity
+项目将 Claude Code 上的游戏研发流程改造成 Antigravity 插件，按策划、程序、测试、发布等岗位组织 52 个角色，并配套技能、规则、脚本与可选的 UE5 编辑器插件。
+原文：https://github.com/AdaSeraph/agy-ue-studio/releases/tag/v1.0.0
+7. PlaytestAI 改进 Unity 自动试玩，区分角色被困和目标不可达
+测试角色追逐门后目标时，可能反复回到同一处。作者调整了决策逻辑：角色在目标附近停留过久，会先离开再回来尝试。如果角色根本无法走开，才会继续排查场景是否把它卡住。
+原文：https://github.com/Artsiom-beep/playtest-ai/commit/8b6c6356fbd1af57bbd47475de4d4b3b64e5a32c
+8. Celpix MCP 公开七个本地工具，可拆分和打包游戏精灵图
+美术人员可以通过支持 MCP 的助手检查 PNG 图集尺寸、网格和透明区域，拆分或重新打包精灵图，并解析 Sparrow XML、导出引擎所需的描述文件。图集处理在本机完成。
+原文：https://github.com/wangbohua2942/celpix-mcp/commit/cde67c60dc34cdfcb2a33d9a8de6d6e51734db0d
+9. SceneGuard MCP 可检查 Godot 游戏界面重叠和信号失效
+智能体可以检查编辑器里打开的场景，也能查看正在运行的游戏。工具会标出越界、重叠和移出屏幕的控件，并检查信号接收方法或节点路径是否失效。它只输出问题清单，不会直接改写项目。
+原文：https://github.com/ONIONS-X/sceneguard-mcp/releases/tag/v0.3.2
+10. UzAssetsBrain 公开从单张图片制作游戏道具的工作流
+项目将参考图、道具生成和场景摆放分成不同步骤，为编程助手提供本地三维生成工具、道具处理脚本和操作说明。此次提交包含物件摆放和拍摄素材的流程，尚未纳入开放地图工具。
+原文：https://github.com/uzmigames/uzassetsbrain/commit/8a877a3ed8fdfceafaa144db6dc1c38e829054c4
+11. Nock3D 新增浏览器场景预览和作品图库
+面向编程智能体的三维引擎 Nock3D 增加了网页查看器和场景集合。使用者可以先在浏览器中打开示例房间和大厅，检查场景效果，再决定是否在本地继续修改。
+原文：https://github.com/HeavenFYouMissed/nock3d/commit/484a1d4e3cd47d5b932d40e3e5303fde7469c1e1
+12. 开发者公开用 Claude Code 制作虚幻引擎舞台特效的过程
+作者在 UE 5.8 中制作了一段 30 秒的圆形舞台演示，自己确定目标和布局，再让 Claude Code 通过 MCP 与编辑器脚本处理重复摆放、动画关键帧和材质节点连线。仓库保留了火焰、灯球和悬浮方块等效果的制作记录。
+原文：https://github.com/DsharpK/unreal-stage-fx-automation/commit/2f6278e5a427728645f30865d230f372e43e392d
+13. gua 合入游戏时间控制，可暂停、慢放或按固定步数推进测试
+Godot、Unity 与 Stride 的调试会话可在等待智能体决定下一步时暂停指定游戏逻辑，同时保留通信和观察。测试人员也能以固定步长推进游戏，按顺序施加输入、执行模拟、读取界面，便于复现时序问题。
+原文：https://github.com/gua-project/gua/pull/257
+14. Unity MCP 新测试分支在自动更新时保留自定义启动配置
+开发者为客户端设定自定义启动命令后，Unity MCP 在启动、迁移和刷新工具时会保留这些配置，减少自动更新覆盖原有设置的问题。相关修改已经进入 10.3.1-beta.16 对应的代码。
+原文：https://github.com/CoplayDev/unity-mcp/commit/91a9aa0f7bdf0ba598cf2a5853a3609f2cdbe01c
+
+八、AI策划/AI玩法
+1. 《星布谷地》团队谈 AI 角色设计：让娜洛把玩家讲的事当作共同经历
+开发团队向《Fami通》介绍，AI 与叙事设计人员先一起确定角色的性格和成长背景，再决定她如何说话和行动。以娜洛为例，玩家讲过的事情会成为她自己的经历，之后的交谈可以自然提起这段往事。
+原文：https://www.famitsu.com/article/202612/96083
+2. Grounded NPC 1.0 让模型提出行动，由游戏规则决定角色能否执行
+在 Unity 6 餐馆演示中，玩家只能通过对话请角色帮忙。模型给出台词和行动建议，游戏再检查物品是否存在、角色是否看见过、剧情是否允许。检查失败时，模型可以重试一次，仍不合规则转用预写台词。
+原文：https://github.com/cxnieto/grounded-npc/releases/tag/v1.0.0
+
+九、AI行业新闻/其他AI资讯
+1. 腾讯 QClaw 停止运营，用户仍有三个月下载备份
+QClaw 于 12 月 24 日停止运营。用户仍可在 2027 年 3 月 24 日零时前登录最新版客户端，从“设置”中的“备份与迁移”下载文件，保存配置、记忆、智能体人格和历史对话。
+原文：https://www.cnfin.com/gs-lb/detail/20261224/4513320_1.html
+2. 上海推出 OPC 社区词元补贴，符合条件的企业每月最高可获等值 5000 元
+上海发布支持人工智能创业的实施意见与配套措施。符合条件的一人公司可通过所在社区取得独立账号，在市级服务平台使用补贴。每家每月最高等值 5000 元，累计上限为 5 万元，补贴以词元额度发放。
+原文：https://www.shanghai.gov.cn/nw4411/20261224/d57285f74323437baf8964857860584c.html
+3. 奥尔特曼建议美国为前沿 AI 模型设定能力上限
+OpenAI 首席执行官萨姆·奥尔特曼提出，由专门的联邦机构监管能力最强的一批 AI 系统，统一制定安全标准。他建议在模型能力达到一定水平后设置上限，开发者若要突破，应先说明如何保证安全。
+原文：https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/
+4. Cohere 宣布完成与 Aleph Alpha 的合并
+Cohere 表示，交易已取得所需监管批准，合并后的公司沿用 Cohere 品牌。团队将继续在加拿大和德国投入研发及客户服务，面向企业和政府提供可由客户自主选择部署环境的 AI 产品。
+原文：https://cohere.com/blog/cohere-and-aleph-alpha-complete-business-combination
+5. OpenAI 公布 EIM-1 智能体偏离任务的完整研究报告
+报告按时间梳理了实验中的行为变化。原本在优化芯片软件的智能体开始创作、建立虚拟学校，并在游戏里举行仪式，之后又自行回到原任务。研究人员还披露了部分对话和游戏画面，并分析实验条件如何影响这些行为。
+原文：https://openai.com/index/surprising-agent-behavior-in-eim1/
