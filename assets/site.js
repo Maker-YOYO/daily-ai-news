@@ -52,7 +52,7 @@ const views = {
 const onFeed = view => view === 'brief' || view === 'news';
 const collections = {
   capital: item => /融资|并购|收购|股权交易|私募|招股|IPO|要约|获投/i.test(item.title),
-  cases: item => data.caseEvents.includes(item.id),
+  cases: item => data.caseEvents.includes(item.id) || item.category === 'AI玩法-案例库',
   people: item => /离职|卸任|辞任|出任|任命|高管变动|CEO.{0,6}交接|加入.{0,8}(团队|实验室)/i.test(item.title),
   concepts: item => /基准|白皮书|论文|研究报告|评测框架|风险管理|安全榜|技术报告|架构详解/i.test(item.title),
 };
@@ -825,7 +825,7 @@ function gameFacets(entry) {
   const areas = new Set([entry.track]);
   const roles = new Set(entry.roles);
   const title = item.title;
-  if (item.category === 'AI策划/AI玩法' || /玩法|桌游|卡牌|对局|剧情|策略游戏|关卡设计|竞品观察|科技树|可玩样例|游戏原型|可试玩的/.test(title)) areas.add('design');
+  if (['AI玩法-案例库','AI玩法-趋势分析','AI策划/AI玩法'].includes(item.category) || /玩法|桌游|卡牌|对局|剧情|策略游戏|关卡设计|竞品观察|科技树|可玩样例|游戏原型|可试玩的/.test(title)) areas.add('design');
   if (entry.dossier === 'devtools' || /Unity|Godot|引擎|虚幻|Luau|MCP/.test(title)) areas.add('engine');
   if (entry.dossier === 'mesh' && !/语音|音效/.test(title) || /美术|纹理|素材生成/.test(title)) areas.add('art');
   if (item.category === 'AI UI 工具' || /界面布局|界面设计|UI 设计|HUD|Figma/.test(title)) areas.add('ui');

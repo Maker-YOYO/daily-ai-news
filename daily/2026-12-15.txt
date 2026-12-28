@@ -101,18 +101,18 @@ Claude Docs 允许查看者、评论者和编辑者导出大多数共享文档�
 WASD Engine 发布1.2.0版本。这套工具把 Godot、Blender、GIMP 和 SuperCollider 放在同一套开发环境中，开发者可以使用内置 AI，也可接入已有的智能体，处理游戏逻辑、模型与动画、图像和音效，并运行游戏进行试玩与调试。
 原文：https://github.com/WASDEngine/WASD-Engine/releases/tag/v1.2.0
 
-十、3D美术
-1. OpenShanshui 公开水墨短片制作流程，用 Blender 脚本搭建三维山水
-OpenShanshui 发布 v1，公开短片《墨落成山》的场景脚本与合成流程。团队用 Nano Banana 3 绘制570座山峰，在 Blender 中通过 Python 排布场景、设计镜头并用 Cycles 渲染，再合成水墨效果。项目还提供可在网页中漫游的场景示例。
-原文：https://github.com/flowith-ai/OpenShanshui/releases/tag/v1
-
-十一、AI玩法-案例库
+十、AI玩法-案例库
 1. 冯骥展示 GPT-6.3 Astra 编程制作的动画短片《差一点》
 游戏科学创始人冯骥分享了制作动画短片《差一点》的过程。据他介绍，GPT-6.3 Astra 自行编写代码，操作 Blender 制作三维动画并合成配乐，全程约53分钟。他没有提供中途反馈或二次修改，也没有调用外部文生视频接口。
 原文：https://www.sina.cn/news/detail/5375732966756233.html
 2. 数字生命卡兹克用 GPT-6.3 Astra 编写代码，重建圆明园三维场景
 博主数字生命卡兹克12月14日展示圆明园数字复原短片。按其介绍，项目参考300多份历史资料，通过代码搭建三维场景并渲染，耗时约24小时，成片长92.5秒、共2220帧，呈现大水法、海晏堂和福海等景观。
 原文：https://udn.com/news/story/7332/9939211?from=udn-catelistnews_ch2
+
+十一、3D美术
+1. OpenShanshui 公开水墨短片制作流程，用 Blender 脚本搭建三维山水
+OpenShanshui 发布 v1，公开短片《墨落成山》的场景脚本与合成流程。团队用 Nano Banana 3 绘制570座山峰，在 Blender 中通过 Python 排布场景、设计镜头并用 Cycles 渲染，再合成水墨效果。项目还提供可在网页中漫游的场景示例。
+原文：https://github.com/flowith-ai/OpenShanshui/releases/tag/v1
 
 十二、AI提效
 1. 游戏测试工具 gua 发布 v1.5.4，提供 Godot 和 Unity 接入包

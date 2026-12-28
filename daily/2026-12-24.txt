@@ -102,7 +102,7 @@ Python 模块可将角色性格和互动记忆交给本地或在线模型处理�
 在 Windows 版 Stride 4.3 中，测试工具可以自动识别模态窗口。对于自定义面板，开发者可用 RegisterComposite 按游戏逻辑组织其子控件，供测试脚本查找和操作。
 原文：https://github.com/gua-project/gua/pull/256
 
-九、AI策划/AI玩法
+九、AI玩法-案例库
 1. Playable Game Skills 0.2.0 把玩法设计拆成 18 项可复用技能
 工具包支持 Claude Code、Codex 和 Antigravity。策划先选一段能实际玩的场景，每轮只调整一个机制，再复现同一操作并尝试一种变体，对比手感。示例涉及 Three.js、键盘和触屏输入。
 原文：https://github.com/22nsuk/playable-game-skills/releases/tag/v0.2.0

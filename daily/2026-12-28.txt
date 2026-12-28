@@ -1,0 +1,135 @@
+AI专项调研资讯 12/28
+一、Agent平台/应用/工作流
+1. Dify 1.21.1 支持从 Claude Code 或 Codex 搭建和测试应用
+开发者可以在编程助手中创建、测试 Dify 应用，并为不同的 MCP 智能体分别设置可访问的资源。工作流画布新增 Point and Talk，用户可以用语音或文字说明修改需求，让工具直接调整画布。
+原文：https://github.com/langgenius/dify/releases/tag/1.21.1
+2. OpenClaw 正式版在网关重启后保留只读限制
+OpenClaw 2026.12.21 正式版发布。原本只授权读取的请求在网关重启后仍保持只读，用户失去访问权限时，以该用户权限运行的任务会停止。新版也支持恢复部分正在等待工具返回结果的 Codex 任务。
+原文：https://github.com/openclaw/openclaw/releases/tag/v2026.12.21
+3. OpenClaw 新测试版支持对比和恢复知识页历史版本
+知识页所有者可以比较已保存的版本，恢复早先的标题和正文，同时保留被替换的内容。用户要求安装插件或技能时，智能体会先展示安装卡片，供用户核对。
+原文：https://github.com/openclaw/openclaw/releases/tag/v2026.12.24-beta.1
+4. 千问电脑操作驱动更新 Windows 弹窗识别和 macOS 控件遍历
+Qwen 的电脑操作驱动针对 Windows 弹窗增加了备用识别路径，并改进 macOS 的辅助功能控件遍历。团队发布了三套桌面系统的预编译包，其中 Windows 版本的 UIAccess 组件需在部署端完成签名与信任配置。
+原文：https://github.com/QwenLM/open-computer-use/releases/tag/cua-driver-rs-v0.33.2
+
+二、多模态大模型
+1. 蚂蚁开源 Ling-3.3-flash，支持百万 Token 图文视频上下文
+百灵团队公开了 Ling-3.3-flash 的模型权重和部署说明。该模型采用混合专家架构，总参数量为 5600 亿，每个 Token 激活 250 亿参数，可在同一个 100 万 Token 上下文中接收文本、图片和视频。
+原文：https://huggingface.co/inclusionAI/Ling-3.3-flash
+
+三、AI编程
+1. 谷歌为 Antigravity 用户额外重置 Gemini 配额，周刷新时间不变
+谷歌在当地时间 12 月 24 日为 Antigravity 用户额外重置了一次 Gemini 可用额度。原本按周刷新的账号仍按原定时间获得下一次额度，这次调整不会重算每周的刷新周期。
+原文：https://9to5google.com/2026/12/24/google-antigravity-holiday-quota-reset/
+2. DeepSeek Harness 0.4 发布首个候选版，可全文检索会话和工具调用
+用户可以从侧边栏检索会话标题、正文、思考和工具调用，工作区也能配置多个本地目录。长会话的滚动和切换经过优化，停止任务后，用户可以从输入框恢复发送排队中的消息。
+原文：https://github.com/deepseek-ai/DeepSeek-Harness/releases/tag/dsh-v0.4.0-rc.1
+3. Qwen Code 0.32.0 为事件收件箱加入只读问答
+开发者可在事件收件箱里打开 Ask AI，选择上下文范围和模型，提交问题后再执行分析。Serve 也改为从安装路径直接运行技能，不再每轮复制文件，保留了相对导入、权限和钩子配置。
+原文：https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0
+
+四、AI应用
+1. 灵光上线“AI许愿”，可把新年目标交给智能体持续跟进
+12 月 25 日，灵光开放“AI许愿”。用户在应用里写下新年目标后，灵光会将目标拆成计划，主动跟进并同步进度。用户可随时回看安排、调整计划。活动持续至 2027 年 1 月 3 日。
+原文：https://www.yangtse.com/news/ch/202612/t20261225_425942.html
+
+五、TTS/声音克隆/音效音乐
+1. Mureka 公开 AI Singer 背后的歌声与乐器合成模型评测
+Mureka-Synth 能从哼唱片段提取旋律，按参考录音的音色演奏，也可读取 MIDI 乐谱指定音符与节奏。团队披露，在涵盖中文、英文及中英混唱的 92 首歌曲中，听众将 79.3% 的演唱评为“大部分自然”或更高。
+原文：https://www.mureka.ai/blog_zh-CN/meet-mureka-synth-the-model-upgrade-behind-ai-singer.html
+2. 阿里发布 HappyShrimp2.0:人声模仿、全能参考、精细编辑、10分钟长曲四大能力，同步开放 API
+音乐生成大模型 HappyShrimp（快乐虾米）12月25日发布2.0版本，一次性带来人声精准模仿、全能参考、精细化编辑与10分钟长曲生成四大能力，将 AI 音乐从"随机生成"推向"精准可控"。官方表示，HappyShrimp 自上线起即把音乐视为有语法、语义和上下文的特殊语言，而非标签的组合拼接，此次升级补齐了可控生成的关键拼图。人声模仿突破传统音色复刻局限，除还原声音质感外，还能捕捉唱法、咬字习惯乃至地域口音等决定辨识度的细节，并支持双音色对唱，主歌、副歌与和声的分配可通过自然语言指令精确指定。全能参考允许用户最多上传三段参考音频，分别指定需保留的旋律、人声、曲风、动机、采样、节奏或配器，由模型融合生成全新作品。精细编辑支持用自然语言说明"改哪一句、哪几秒、什么别动"，在歌词替换与旋律调整两种模式下局部修改，保留原有音色、编曲与整体结构，实现局部精修、全局不变。针对短剧、播客转场、旅行 Vlog 等中长视频配乐需求，2.0将单次生成时长上限提升至10分钟，全程维持乐器音色、人声状态与编曲结构稳定，用户可精确规划每段时长、配器及人声进出节点，完成分秒级结构化创作，告别后期拼接剪辑。
+
+即日起，HappyShrimp2.0在国内同步上线 PC 网页端与安卓端快乐虾米 APP，并开放音乐生成模型 API 调用服务，千问 AI 平台、鲸锐 AI、万镜一刻、updream、MVLAND、跳跃视界、Tunee 等平台同步接入。
+原文：https://www.happyshrimp.cn
+
+六、智能办公
+1. WorkBuddy 接入混元 Hy4.1 flash，限时免费至明年 1 月底
+WorkBuddy 在个人版和企业版中接入 Hy4.1 flash，免费使用期至 2027 年 1 月 31 日。新模型面向日常文档处理、前端开发和电脑操作等任务，训练时引入了 WorkBuddy 的任务执行环境。
+原文：https://www.ithome.com/1/046/823.htm
+
+七、AI硬件
+1. SK 海力士启动 HBM4E 量产，首批采用 8 层堆叠
+SK 海力士 12 月 27 日宣布完成 HBM4E 开发，开始量产基于 32Gb DRAM 芯片的 8 层产品。公司披露，每个引脚的传输速率达到 16Gbps 以上，能效提升超过 20%。
+原文：https://news.skhynix.com/cn/mass-production-hbm4e/
+
+八、游戏+Ai
+1. Unity MCP 10.4.0 正式版加入 Blender 桥接和精灵动画工具
+开发者可以从 Unity 编辑器的资产生成面板调用 BlenderMCP，在项目里衔接建模操作。新增的 manage_sprite 工具可处理二维精灵表动画。新版还将此前测试的 Rodin 文字生成 GLB 模型能力作为可选项纳入正式版。
+原文：https://github.com/CoplayDev/unity-mcp/releases/tag/v10.4.0
+2. 虚幻引擎社区展示用 Codex 修改回血道具，靠边界测试找出错误
+教程让 Codex 调整回血道具，先验证角色从 90 点生命值恢复到 100 点，再把生命上限改为 75 点，检查逻辑是否误用了固定上限。开发者还演示了如何复核通过测试的改动，用 Git 回退错误修改并重复验证。
+原文：https://forums.unrealengine.com/t/community-tutorial-developing-with-ai-in-unreal-ask-run-roll-back/2888832
+3. SteamPilot MCP 可在发版前检查试玩包是否混入正式版内容
+SteamPilot 把工程识别、商店文案、多语言介绍和构建检查串在一起。开发者可以先用离线样例或 GitHub Actions 核对构建包，再查看发行材料是否齐全。登录、平台授权和高影响操作仍需有权限的人员确认。
+原文：https://github.com/200410080379/steampilot-mcp
+4. Game QA Agent 根据策划文档改动筛选需要重跑的用例
+项目将策划规则与自动化测试用例关联。规则变动后，先定位受影响的用例，再由智能体生成和复核测试，执行回归并归并失败原因。作者在样例中演示了如何区分直接受影响的用例和全量回归集。
+原文：https://github.com/Dalleyung/Game-QA-Agent
+5. PlayProbe 通过画面和声音检测游戏试玩异常
+PlayProbe 的 Windows 演示让智能体观察画面、听取游戏声音，并通过键鼠完成操作。它尝试发现普通代码断言不易覆盖的问题，例如贴图闪烁、音频中断和菜单无法退出。作者列出了两款自有游戏作为首批验证对象。
+原文：https://github.com/mat-1-0/playprobe-demo
+6. Godot 测试插件让游戏在智能体思考时暂停
+智能体可以给出带结束条件和最长时限的动作，例如踩住油门，直到车速超过指定值或达到时间上限。插件按物理帧推进游戏，达到条件后冻结现场，等待下一条指令，避免模型响应时间干扰操作结果。
+原文：https://github.com/barisatay0/godot-lockstep-mcp
+7. Godot Agent Play 可保存试玩回放并逐字节核对结果
+该项目为 Godot 4 提供无界面运行和脚本策略接口。开发者可通过 MCP 列出测试场景、执行一段预设玩法、保存回放，再比较重放结果是否一致。接入自己的游戏时需要适配场景和操作协议。
+原文：https://github.com/sighmonk/godot-agent-play
+8. UnrealCodeGraph 帮助智能体追踪蓝图与 C++ 的引用关系
+工具在本地为虚幻引擎代码建立索引，开发者可查找声明、潜在调用方和蓝图引用的 C++ 符号，也可比较不同引擎版本。桌面端、网页端、命令行和只读 MCP 服务共用同一份 SQLite 索引。
+原文：https://github.com/Naotsun19B/UnrealCodeGraph
+9. game-expert-agent 为多引擎项目提供统一的智能体协作配置
+项目把通用工程规则与引擎适配器分开，提供 Unity、虚幻引擎、Godot、Cocos Creator 和 Three.js 等环境的适配方案。团队可为自研引擎补充配置，并将不同智能体的工作分批编排。
+原文：https://github.com/YangZhongLou/game-expert-agent
+10. platelet 用文本描述生成多角度像素素材和检查图
+智能体用文本描述物件，platelet 将不同朝向和姿态绘制在同一张图里，同时列出待检查的瑕疵。修改后可对照局部细节与游戏中的显示效果，项目还提供了导出到 Godot 的示例。
+原文：https://github.com/corasan/platelet
+
+九、AI玩法-案例库
+1. Godot Game Studio 用八个岗位组织玩法设计、平衡验证和试玩
+这套面向 Godot 4 与网页游戏的智能体技能把玩法创意、战斗设计、数值平衡、资产加工和自动试玩放在一起。示例设计稿《借影渡》用同一件道具串起角色动作、关卡分路和船夫对玩家的态度。
+原文：https://github.com/Carbon-Glitch/Godot-game-studio
+2. CircuitForge 用弹幕游戏原型验证自然语言调参和自动试玩
+项目把游戏本体和 AI 控制端分开。设计者用自然语言描述调整目标，系统先把需求转换成规则，检查后在游戏里试射，再由智能体试玩并收集平衡数据，供下一轮调参参考。
+原文：https://github.com/BLGchara/CircuitForge-AI-Game-Engine
+3. 《狸的旅行日记》公开 AI 宠物旅行玩法与构图设计案例
+玩家描述目的地，和虚拟伙伴一起旅行、拍照，再通过信件和画作回顾旅程。项目成员公开了 Windows 演示版的玩法设计和美术工作资料，其中将 20 种构图整理成 10 页指南，用于统一画面构图与提示词。
+原文：https://github.com/Cynthia-Mo-Ya/lico-travel-diary
+
+十、3D美术
+1. Blender 装备适配工具公开角色绑定与装甲对齐流程
+这套工具提供命令行和 Antigravity 插件，可在无界面模式下处理角色、装备和动画资产，完成绑定、挂点对齐和材质校准，并输出检查用渲染图。交付物包括 GLB 资产、挂点配置与 Blender 工程。
+原文：https://github.com/qhy99997/blender-equip-fitter
+
+十一、3D动画生成
+1. 英伟达公开 Nano Code2Video，用代码搭建可编辑的 Blender 场景
+单个智能体可以编写场景代码、安排镜头运动并对齐声音。制作更复杂的片段时，多个智能体能分工搭建 Blender 场景、比对镜头，再将渲染任务分发到计算集群。创作者可回到代码中调整物件和运镜。
+原文：https://github.com/NVlabs/nanolize
+2. Blender 角色绑定技能将骨骼、服装和灰模检查串联起来
+这套开发者技能为 Claude Code 和 Codex 提供角色制作步骤。流程从多视图轮廓和基础拓扑开始，通过 Rigify 完成骨骼绑定，再处理模块化服装和头发，最后用灰模渲染结果检查角色。
+原文：https://github.com/jcafazzo/3d-character-rigging-blender-skill
+
+十二、AI UI 工具
+1. Pixso 3.0.11 增加设计检查和 AI 海报生成功能
+设计师可在设计系统里查看团队规范，在交付前按规则逐项检查设计稿。制作活动海报时，输入主题即可生成初稿，再调整标题、文案和版式。
+原文：https://pixso.cn/releases/
+
+十三、世界模型
+1. 腾讯混元公开 WorldClaw 2.0，可从图片或文字构建交互式 3D 场景
+WorldClaw 2.0 通过多个智能体配合，根据文字或参考画面生成地形、物体和角色。项目演示中，用户能进入场景漫游、重新布置物件，观察角色如何与周围环境互动。团队还展示了从单张图片生成带纹理和物理属性的可编辑场景。
+原文：https://tencent-hunyuan.github.io/Hunyuan3D-WorldClaw/
+
+十四、AI行业新闻/其他AI资讯
+1. OpenAI 招聘 AI 转型学院全球负责人，基本年薪最高 40.5 万美元
+OpenAI 的招聘说明显示，该职位将面向企业、政府、教育和医疗机构的管理者设计培训项目，帮助各组织把 AI 应用到具体业务中。岗位基本年薪区间为 34.7 万至 40.5 万美元，另有股权激励。
+原文：https://openai.com/careers/global-head-of-ai-transformation-academy-san-francisco/
+2. 马斯克调整 Grok 4.8 计划，改用 1.8 万亿参数循环模型
+马斯克表示，xAI 决定把此前为 Grok 4.9 准备的 1.8 万亿参数循环模型提前用于 Grok 4.8，替代原计划的 1.7 万亿参数非循环版本。该模型仍在强化学习阶段，团队计划在圣诞节后先推出测试版。
+原文：https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfhtxv7283528.shtml
+3. Claude 云端会话故障已恢复，部分用户需检查文件是否缺失
+12 月 27 日，Claude Code 网页版与 Claude Cowork 部分云端会话发生故障。Anthropic 提醒，北京时间 18:40 至 19:30 使用过相关会话、聊天或项目线程的用户应检查文件。如发现文件缺失或损坏，建议改用新会话继续工作，并保留原会话。官方于北京时间 21:14 标记故障已解决。
+原文：https://status.claude.com/incidents/vvbkfxvwkx5m
+4. 腾讯混元科研智能体 Hyra 公开蛋白质设计研究报告
+腾讯混元团队在 Hyra 项目中公开了 HyDeNovo-1.0 技术报告和基准评测，介绍了科研智能体在蛋白质设计研究中的应用。团队同步更新了结果页面，列出计算评测的指标与对照数据。
+原文：https://github.com/Tencent-Hunyuan/Hyra-results/blob/main/docs/NEWS.md
