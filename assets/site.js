@@ -182,8 +182,11 @@ function currentRoute() {
   const vendor = normalize(aliases.get(normalize(requestedVendor))?.name || requestedVendor);
   const entry = profiles.get(params.get('profile'));
   const profile = view === 'products' || (view === 'reviews' && entry?.kind === 'product') ? entry?.key || '' : '';
-  const requestedMode = params.get('mode');
   const legacyFilter = ['issue','category','vendor','product','q'].some(key => params.has(key));
+  // Older filtered links have no mode and should still show every match.
+  const requestedMode = params.get('mode') ?? (legacyFilter ? 'all' : 'recommended');
+  const gameFilter = legacyFilter || params.has('gameTrack') || params.has('gameRole');
+  const requestedTab = params.get('gameTab') ?? (gameFilter ? 'all' : 'featured');
   const page = Number(params.get('page'));
   return {
     view,
@@ -202,7 +205,7 @@ function currentRoute() {
     version: view === 'products' && entry?.kind === 'product'
       && entry.rows.some(row => row.product === params.get('version')) ? params.get('version') : '',
     kind: view === 'reviews' && Object.hasOwn(reviewKinds, params.get('kind')) ? params.get('kind') : '',
-    gameTab: view === 'games' ? Object.hasOwn(gameTabs, params.get('gameTab')) ? params.get('gameTab') : 'all' : '',
+    gameTab: view === 'games' ? Object.hasOwn(gameTabs, requestedTab) ? requestedTab : 'all' : '',
     gameTrack: view === 'games' ? selections('gameTrack', id => Object.hasOwn(gameAreas,id) || id === 'pipeline') : [],
     gameRole: view === 'games' ? selections('gameRole', id => gameRoles.includes(id)) : [],
     sourceGroup: view === 'watch' && Object.hasOwn(monitorCatalog?.groups || {}, params.get('sourceGroup')) ? params.get('sourceGroup') : '',
