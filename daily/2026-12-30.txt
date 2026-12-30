@@ -1,0 +1,150 @@
+AI专项调研资讯 12/30
+一、Agent平台/应用/工作流
+1. OpenClaw 正式版改进断线后的消息续发和会话恢复
+用户离线时写下的消息，在重新连接到仍忙碌的会话后会继续排队，等会话空闲再重试。即使聊天历史暂时无法加载，暂停的消息也能恢复。浏览器标签页以其他账号重新连接时，会清理上一账号在本地缓存的聊天信息。
+原文：https://github.com/openclaw/openclaw/releases/tag/v2026.12.23
+
+二、多模态大模型
+1. Kimi K3.2 Flash 开放 API，开发者可选五档推理强度
+Kimi 开放平台已支持调用 kimi-k3.2-flash。模型提供 100 万 Token 上下文，可接收图片和视频。开发者可以在 low、medium、high、xhigh 和 max 五档之间选择。每百万 Token 的未缓存输入价格为 2 元，输出 8 元，缓存命中输入 0.04 元。
+原文：https://platform.kimi.com/docs/guide/kimi-k3-2-flash-quickstart
+
+三、AI编程
+1. Codex Cloud 可在对话旁交互预览 iPhone 和 iPad 应用
+用户可以在手机或电脑上描述想做的 iOS 应用，直接操作对话旁的预览，再把修改意见交给 Codex。预览不要求本地配置 Xcode。公告列出的使用范围为 ChatGPT Plus、Pro 和 Business 用户，需在 Codex 中选择云环境。
+原文：https://community.openai.com/t/build-and-preview-iphone-apps-from-your-iphone/1450446
+2. Qwen Code 0.34.0 新增桌面任务中心，已批准的计划可交给新会话执行
+桌面端可从系统托盘查看后台服务状态、正在运行的任务和最近的会话，在退出前检查是否还有工作未完成。网页端可以把批准后的计划交给独立子会话执行，创建子会话时还可指定推理强度。
+原文：https://github.com/QwenLM/qwen-code/releases/tag/v0.34.0
+3. OpenCode 2.7.0 让子智能体等后台任务结束后再汇报
+子智能体会等待其启动的后台任务完成再返回结果，也能将需要长期运行的服务设为常驻。压缩会话上下文时，系统会保留子智能体和运行中的任务。代码模式还可以在授权范围内调用指定的 OpenCode 接口。
+原文：https://github.com/anomalyco/opencode/releases/tag/v2.7.0
+
+四、AI应用
+1. 腾讯语音助手 Chatterfly 登陆华为应用市场
+12 月 29 日，HarmonyOS 开发者宣布 Chatterfly 鸿蒙版已在华为应用市场上架。用户可以用语音输入文本，结合上下文表达修改、翻译和整理内容等需求。此前该应用已覆盖 Windows、macOS、Android 和 iOS。
+原文：https://www.ithome.com/1/049/009.htm
+2. 华为 Mate X8 更新小艺伴随式 AI，可跨应用理解屏幕内容
+Mate X8 推送鸿蒙 7.0.0.136 版本。双击底部小艺导航条后，用户可以直接围绕当前屏幕提问。小艺能结合阅读、购物、游戏等场景推荐功能或话题，切换应用后也能继续使用。用户可在隐私设置里单独开启伴随记录。
+原文：https://www.ithome.com/1/049/417.htm
+3. 华为部分旧款平板新增桌面 AI 快捷栏和小艺帮记跨端同步
+MatePad Pro 13.2 英寸 2023 款等机型开始收到鸿蒙 7.0.0.130 SP6 更新。用户可以在桌面按住 AI 圆环发起语音交互，也可以点击进入更多 AI 服务。小艺帮记中的收藏和智能合集可在手机、平板和鸿蒙电脑之间同步。
+原文：https://www.ithome.com/1/049/437.htm
+
+五、AI视频生成
+1. Sand AI 开放 MAGI-2 基础权重和推理代码，商用需另获授权
+MAGI-2 能根据文字、首帧图像或图像、视频、声音等参考素材，同步生成视频和音频。模型共有 4820 亿参数，每个 Token 激活约 270 亿参数。社区许可要求，商业使用模型、衍生模型或生成结果前，须单独签订书面商业许可协议并获得明确授权。
+原文：https://github.com/SandAI-org/MAGI-2
+
+六、TTS/声音克隆/音效音乐
+1. 蚂蚁开源全双工语音模型 LLaDA3.0-Live，能听懂插话和临时改口
+LLaDA3.0-Live 支持中英文语音对话，边说边听。遇到简短应答时可继续说话，遇到用户打断时可以停下。与后台智能体配合时，用户能在任务执行中用语音修改要求。模型支持调节音高、语速、音量和情绪，输出 24 kHz 流式音频。
+原文：https://github.com/inclusionAI/LLaDA3.0-Live
+
+七、AI穿戴设备
+1. PICO Space Pro 16GB+256GB 版在中国市场全渠道现货开售
+PICO 于 12 月 28 日宣布，Space Pro 16GB+256GB 标准版在中国市场全渠道现货开售，售价 15999 元。此前该型号处于预售阶段。海外市场计划于 2027 年陆续发售。
+原文：https://www.ithome.com/1/048/505.htm
+2. 三星显示联合Everysight开发AI眼镜光学方案
+12月29日宣布签署合作备忘录，将RGB OLEDoS高亮微显示与投影光学技术整合，在Maverick AI眼镜上验证。新方案暂无报价。原Maverick AI众筹VIP价USD 299（约合人民币2003元），Pro版VIP价USD 359（约合人民币2405元），预约金USD 10（约合人民币67元）。
+原文：https://global.samsungdisplay.com/31510
+3. Oxtak推出独立联网Grok AI手表
+12月28日披露产品及预约方案。支持4G LTE/eSIM、Wi-Fi、Grok AI交互，无需配对手机。预约费USD 5（约合人民币34元）；首批1000台优惠价USD 199（约合人民币1333元），正式零售价USD 299（约合人民币2003元）。计划2027年5月发货，包含首年移动数据服务。
+原文：https://oxtak.com/pages/oxtak-watch
+
+八、机器人/具身
+1. 原力灵机开放 50 亿参数具身模型 DM1-Flash，支持单卡部署
+DM1-Flash 将任务推理和灵巧操作放在同一模型中，适配多种机器人形态。项目公开了模型权重、推理工具和部署说明。通过 vLLM-Omni，开发者可以在单张 GPU 上选择带推理或不带推理的运行方式。
+原文：https://github.com/dexmal/opendm
+2. 瑞莎开放 mcDuck 双足机器人开发套件预售，价格 2499 元
+mcDuck 使用瑞莎 ZERO 3W 主板，以 15 颗 TTL 总线舵机驱动关节，共有 15 个自由度。套件提供双麦克风和双路舵机接口，预售价格为 2499 元，不含机身的 3D 打印结构件。
+原文：https://www.ithome.com/1/049/419.htm
+3. 智元正式发布超拟人机器人NORA
+12月29日正式发布。身高174厘米、体重49公斤、全身103自由度，搭配21自由度灵巧手；具备30余种微表情及小于200毫秒的表情响应能力。此次为概念版发布，商用版预计2027年推出，主要面向文娱、零售等场景。
+原文：https://www.agibot.com/news/newsroom/agibot-unveils-nora-an-advanced-ai-powered-hyper-vb4epx
+4. 宇树开源Dex5-S灵巧手两项新技能
+12月28日宣布全开源转笔及视觉遥操技能。Dex5-S单手22自由度，重量约620克。已公布售价：国内3.99万元起；海外官方商城USD 6350起（约合人民币4.25万元）。
+原文：https://github.com/unitreerobotics/unitree_dex5s_pen_spin
+5. 1X NEO确认首批交付
+12月29日，1X发布年度更新，确认12月已向公司亲友中的部分预订用户交付NEO，数量未公布。开发者交付将于2027年扩大，普通预订用户暂无确切交付日。另于12月27日发布系统更新，增强视觉、语音及自主导航能力。美国售价：买断USD 20000（约合人民币13.4万元）；订阅USD 499/月（约合人民币3343元）；可退预订金USD 200（约合人民币1340元）。
+原文：https://www.1x.tech/discover/1x-delivery-update
+6. OlloBot公布全球预订计划及新产品线
+12月25日宣布，OlloNi SS1计划于2027年1月4日开启全球预订金支付；同时将在CES展示五轴互动陪伴台灯OlloNeon及新一代家庭陪伴机器人OlloBot Gen2。
+原文：https://www.globenewswire.com/en/news-release/2026/12/25/3427385/0/en/ollobot-celebrates-christmas-ahead-of-january-4-global-pre-order-deposits-for-olloni-ss1-and-ces-2027-showcase.html
+7. 灵童机器人完成近亿元Pre-A轮融资
+12月28日首次披露新融资，由西湖科创投及清智资本投资。FR-NIA为约28厘米高的桌面仿生陪伴机器人，具备面部表情、语音及情感交互能力。美国预售价USD 799（约合人民币5353元），原价USD 999（约合人民币6693元）；日本众筹早鸟价JPY 99000（约合人民币4076元），计划零售价JPY 143000（约合人民币5888元）。美国站预计2027年3月起发货，日本众筹预计2027年4月起分批发货。日本云服务另有JPY 1000/月（约合人民币41元）等可选计费方式。
+原文：https://www.zhangtongshe.com/article/detail?id=105182
+8. 摩尔线程发布具身智能平台MT LambdaX
+12月29日正式发布，打通仿真、训练和端侧部署流程。同日展示搭载MTT E300 AI模组的人形机器人，采用云端S5000训练及端侧E300部署方案运行Anchor 1运动控制模型。
+原文：https://www.ithome.com/1/049/001.htm
+9. 云深处发布具身导航系统DeepNav
+12月24日发布，支持无图自主导航、动态目标交互及复杂地形适应。公司称新场景部署时间由数天缩短至数分钟，可用于安防、工业巡检及消防。首批搭载型号和官方售价尚未公布。
+原文：https://www.gasgoo.com/robot/news/70482143-%E4%BA%91%E6%B7%B1%E5%A4%84%E7%A7%91%E6%8A%80%E5%8F%91%E5%B8%83%E5%85%B7%E8%BA%AB%E5%AF%BC%E8%88%AA%E7%B3%BB%E7%BB%9Fdeepnav/
+10. 元点M1实现第5000台量产下线交付
+12月29日于苏州举行第5000台交付仪式。公司自建约2000平方米量产工厂，日产能超过100台。M1支持家庭陪伴、老人跌倒检测、自主移动及语音交互。中国家庭版售价10999元；美国早期起售价USD 2899（约合人民币1.94万元），当前官网含移动底座及充电基站的Home套装为USD 3999（约合人民币2.68万元）。
+原文：https://app.suzhou-news.cn/news/300814316
+
+九、游戏+Ai
+1. Agent Sprite Forge 1.2 可用单张角色图生成全身待机动画
+开发者提供完成的角色立绘或像素图，再描述希望看到的待机动作，就能生成呼吸动画，不必准备参考视频。工具把原图中的头部和站立的脚放回各帧，保持面部细节和落脚点稳定，围巾、尾部和火焰等部分可以错开时间跟随身体运动。
+原文：https://github.com/0x0funky/agent-sprite-forge/releases/tag/v1.2.0
+2. AI Game Developer 2.4.0 支持读写 Unity 粒子参数和动画曲线
+Unity 编辑器插件新增动画曲线和关键帧的直接写法。开发者可以通过查询语言 RQL 读取或调整粒子爆发、子发射器、碰撞体和精灵等设置。更新还修正了局部修改曲线、渐变或数组后，结果没有写回原对象的问题。
+原文：https://github.com/IvanMurzak/Unity-MCP/releases/tag/2.4.0
+3. Unity MCP 10.4.1 正式版支持撤销删除，减少断连后重复写入
+通过插件删除游戏对象后，开发者可以在 Unity 里撤销操作。编辑器的回复丢失时，连接组件会避免再次提交同一写入请求。此次正式版还把目标 Unity 实例的选择限定在单次调用，减少多个编辑器或客户端并用时互相干扰。
+原文：https://github.com/CoplayDev/unity-mcp/releases/tag/v10.4.1
+4. Godot MCP 可按需读取技能说明，录制的双击也能回放
+Godot MCP 的 2026.12.28 版本允许客户端先查看可用技能，再按需读取操作指南和参考文件。鼠标模拟和录制新增双击标记，回放时可以保留双击行为。维护者标注支持 Godot 4.4 至 4.8，并在 4.8 稳定版上做了验证。
+原文：https://github.com/hybridindie/godot-mcp/releases/tag/2026.12.28
+5. 《Marbles on Stream》团队回应生成式 AI 美术争议，说明素材用途
+《Marbles on Stream》的开发团队在 Steam 商店披露，生成式 AI 用于节日美术、加载画面和宣传图片，团队负责指导、审核和修改。部分主播和玩家表示反对，工作室负责人回应称，团队仍会继续使用这些工具。
+原文：https://store.steampowered.com/app/1170970/Marbles_on_Stream/
+6. 《Draw a Lie》团队担心创意被 AI 抢先仿制，先推出 Roblox 版
+开发团队公开绘画派对游戏《Draw a Lie》后，有网友提出用 AI 在 Roblox 上复刻玩法。团队随即宣布提前推出自己的 Roblox 版本，Steam 版仍计划于 2027 年 1 月 15 日推出。
+原文：https://gnn.gamer.com.tw/detail.php?sn=317665
+7. gua 主分支加入 Swift 测试接口，开发版可同步观察玩家操作和控制时间
+开发团队合入 Swift SDK，让测试工具能读取明确接入的 SwiftUI 按钮和文本，并增加浏览器 WebAssembly 支持。另一项改动允许开发或 QA 版本在同一游戏进程中观察玩家操作、由经认证的控制端调整时间。该接口需要应用主动启用，两项改动目前都在主分支。
+原文：https://github.com/gua-project/gua/pull/265
+
+十、AI玩法-案例库
+1. 《崩坏：星穹铁道》开放「列车贪吃派对」AI 桌游网页测试
+12 月 28 日，「列车贪吃派对（测试版）」进入游玩阶段。玩家可以边出牌边和角色聊天，也能游说角色合作。每轮的操作和发言会影响角色怎么接话、愿意与谁合作以及下一步出什么牌。测试计划持续至 2027 年 2 月 1 日。
+原文：https://apps.apple.com/cn/iphone/story/id6828350485?l=en-GB
+
+十一、世界模型
+1. 字节跳动向受邀企业开放 SeedWorld 1.0 Preview，可分别控制镜头和物体运动
+12 月 29 日，字节跳动 Seed 团队展示了用图像、视频、草图或三维几何体构建交互场景的流程。用户可用键鼠或自然语言控制角色，也能拖动物体指定运动轨迹。场景时间暂停后，镜头仍可绕行，从不同角度观察同一瞬间。目前仅向受邀企业合作伙伴开放。
+原文：https://seed.bytedance.com/zh/blog/seedworld-%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B%E5%8F%91%E5%B8%83
+
+十二、AI行业新闻/其他AI资讯
+1. 京东在宿迁布局六大全球中心，公布未来五年机器人采购计划
+京东在宿迁布局智能体、机器人、无人机和无人车四个全球运控中心，与已有的客服、培训中心协同。京东计划未来五年采购超过 300 万台机器人、100 万台无人车和 10 万架无人机。京东已签约全国超过 120 所学校，计划分批培训一线员工学习机器人维修等技能。
+原文：https://finance.sina.com.cn/jjxw/2026-12-29/doc-inkfurpq1899489.shtml
+2. 高盛预计美国 AI 年化支出到 2027 年底将达 1.4 万亿美元
+据财联社报道，高盛预计，到 2027 年底，美国 AI 年化支出将比今年增加约 5000 亿美元，达到 1.4 万亿美元。报告还指出，2028 年投资者可能更关注企业新增收入能否覆盖前期投入。
+原文：https://www.cls.cn/detail/2575450
+3. 谷歌披露独立测试环境遭入侵，两款 Gemini 4 模型的部分版本代码被复制
+谷歌 12 月 29 日披露，12 月 24 日至 25 日，攻击者从独立云端测试环境获取了 Gemini 4 Hydrogen 和 Gemini 4 Carbon 部分版本的代码副本。谷歌表示已切断相关访问，目前未发现模型遭篡改，或客户、用户及训练数据遭未授权访问的迹象。
+原文：https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/
+4. Anthropic 确认 Claude 手机端也曾测试反欺诈功能，现已停用
+Anthropic 在帮助中心补充说明，Claude 的 iOS 和 Android 应用也包含类似的反欺诈测试代码。相关测试已停止，不再收集数据，公司正在删除此前收集的相关数据，并计划在后续手机应用更新中移除对应代码。
+原文：https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude
+5. DeepSeek 状态页记录三次服务性能下降，均已恢复
+12 月 29 日，DeepSeek 状态页先后记录了三次网页或 API 性能下降，涉及对话服务和部分模型接口。按北京时间，三次事件分别从 15:25、16:41 和 19:54 开始，最后一次在 20:35 恢复。三条记录均已标为解决。
+原文：https://status.deepseek.com/incidents/7450284270117
+6. 蚂蚁称灵光 2.0 上线 60 天，用户托管事务超过 1000 万项
+12 月 29 日，蚂蚁披露，个人 AI 助理灵光 2.0 上线 60 天后，用户委托其持续跟进的事务已超过 1000 万项。经用户授权，灵光可在退出应用后继续追踪进度，在关键节点提醒用户或执行相应操作。
+原文：https://www.xinhuanet.com/tech/20261229/e682a927d03f48a0b47e25d418bb2ee7/c.html
+7. 上海公布新一轮「模塑申城」方案，提出开放游戏等应用场景
+上海市政府办公厅 12 月 29 日公开实施方案，提出支持互联网平台企业开展基础模型研究，加大游戏、社交和电商等场景开放力度。方案提出，到 2028 年推动 2 万台具身智能机器人在实际场景中应用，带动人工智能产业规模超过 8500 亿元。
+原文：https://www.shanghai.gov.cn/nw12344/20261229/05b8f85283d14f2388db7a39b6034ad9.html
+8. 美国众议院委员会宣布拟于明年 2 月 9 日举行 AI 企业听证会
+美国众议院能源和商业委员会候任主席弗兰克·帕隆于当地时间 12 月 29 日宣布，计划在 2027 年 2 月 9 日举行听证会，讨论 AI 监管规则。公告列出的证人包括 Anthropic、谷歌及 Alphabet、Meta、OpenAI 和 SpaceX 的负责人。
+原文：https://democrats-energycommerce.house.gov/media/press-releases/pallone-announces-february-9-hearing-ai-ceos
+9. MiniMax 推出面向企业和机构的 AI 安全服务
+MiniMax 将内部安全评估中使用的能力整理成面向企业和机构的方案，覆盖持续安全自检、威胁识别与应急处置。公司同时披露了用大模型评估自身基础设施的实践。
+原文：https://www.thepaper.cn/newsDetail_forward_34806537
+10. 蚂蚁灵波完成 60 亿元 A 轮融资
+12 月 29 日，蚂蚁灵波宣布完成 60 亿元 A 轮融资，参与方包括中国电信人工智能基金、汇川产投、杭州数据集团等 20 多家产业和财务投资机构。公司表示，资金主要用于具身原生基础模型研发以及商业化落地。
+原文：https://www.thepaper.cn/newsDetail_forward_34806506
