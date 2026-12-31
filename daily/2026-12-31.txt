@@ -1,0 +1,140 @@
+AI专项调研资讯 12/31
+一、Agent平台/应用/工作流
+1. OpenClaw 正式版支持按项目派发子任务，旧的目录参数停用
+协调智能体现在可以指定由哪个项目启动工作智能体。原来调用 sessions_create 时传入的 cwd 目录参数已停用，需改传 projectId 或省略该参数、使用目标端的默认项目。沿用旧写法的请求会被拒绝。
+原文：https://github.com/openclaw/openclaw/blob/v2026.12.24/CHANGELOG/2026.12.24.md
+2. 百度文心智能体平台停服，原首页和工作台已无法访问
+百度此前宣布，文心智能体平台于 12 月 31 日零点停止运营。今晨原平台首页、社区公告页和工作台入口均已无法访问。按停服公告，平台内创建的智能体、插件、工作流和知识库等将无法使用。
+原文：https://www.bjnews.com.cn/detail/1797410607129753.html
+3. 腾讯 UniRL 修复模型评测时误用另一模型答案的问题
+项目贡献者用本地模拟服务和四道合成题复现了问题。两个模型检查点同名时，第二个原本得零分的模型没有收到请求，评测程序却沿用第一份答案，算出四题全对。新版代码会先核对模型、生成参数和输入摘要，再决定能否复用缓存。
+原文：https://github.com/Tencent-Hunyuan/UniRL/pull/706
+
+二、多模态大模型
+1. 面壁智能开放 MiniCPM-o 5.5 权重，模型能边听边看边调用工具
+面壁智能公开了 MiniCPM-o 5.5 的模型权重和部署指南，采用 Apache 2.0 许可。模型可以在接收实时视频和语音时继续和用户交谈，把耗时任务交给后台智能体处理。
+原文：https://github.com/OpenBMB/MiniCPM-o
+2. 火山方舟模型列表新增 Kimi K3.2 Flash
+火山方舟在模型发布公告中新增了月之暗面的 Kimi K3.2 Flash，模型标识为 kimi-k3-2-flash-261221。开发者可通过方舟接入，用于问答、生成内容摘要等高频任务。
+原文：https://docs.volcengine.com/docs/ark/model-release-announcement
+
+三、AI编程
+1. Kimi Code 桌面版 1.9.0 可跨文件审查改动，按项目管理 MCP 服务
+开发者可以在只读面板里逐个文件对比上一轮修改、单次提交或整个分支的差异，切换并排或合并视图。扩展页新增 MCP 设置，允许按项目或全局范围配置和授权服务。
+原文：https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.9.0
+2. Kimi Code CLI 2.12.0 新增中文界面，编辑器会话能撤回被拒的消息
+用户可以在终端设置里选择简体中文。通过 ACP 在编辑器里使用 Kimi 时，如果模型服务拒绝了一条消息，可以用 /undo 撤回后在原会话里继续工作。
+原文：https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai/kimi-code%402.12.0
+3. DeepSeek Harness 0.4.1 测试版可按智能体预设开关电脑操作
+开发者可以分别决定哪些智能体能操作电脑，极简模式默认不提供这项能力。子智能体也能按供应商选择模型并锁定默认项。此次更新还修复了 Windows 后台网页输入抢走主窗口焦点的问题。
+原文：https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.1-alpha.1
+4. DeepSeek Harness 0.4 第二个候选版调整工具新建文件的读取权限
+在采用 Unix 权限的环境中，写入工具和补丁工具新建文件时的默认权限从 0600 改为 0644。除文件所有者外，同组用户及其他用户也可能读到新文件，实际访问仍受所在目录等权限限制。
+原文：https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.2
+5. Qwen Code 0.35.0 可在智能体工作时插入新指令
+在托管智能体会话中，用户可以选择立即发送一条或全部排队消息，打断当前生成，让智能体及时收到新的要求。开发者还能把智能体整理出的技能草稿安装到工作区，查看操作记录并回滚。多会话协作功能 Swarm 仍需手动开启。
+原文：https://github.com/QwenLM/qwen-code/releases/tag/v0.35.0
+
+四、AI应用
+1. 腾讯“小元”上架安卓应用商店，使用仍需邀请码
+腾讯元宝团队的个人助手“小元”在 iOS 版之后登陆华为、小米、vivo 等安卓应用商店。用户可以请它查餐厅、叫车或代拨电话。下单和拨号前，小元会先向用户确认。
+原文：https://www.ithome.com/1/049/362.htm
+2. 豆包工作新增“创作”入口，可按销售平台和语言批量生成商品图
+商家可以先看样图，再选商品主图、详情页或场景图，指定销售平台和文案语言，批量生成一组素材。制作带货视频时可选模板并调整时长，已有作品也能继续修改。
+原文：https://www.ebrun.com/20261230/733694.shtml
+3. Kimi 上线生命科学套件，可连接 10 多个生物医学数据库
+Kimi Work 和 Kimi 网页端同步上线生命科学套件。用户安装后可使用 20 项科研技能，在同一对话中查阅文献、整理引用、绘制科研图表和撰写论文。首批接入的数据库包括 PubMed 和 UniProt。
+原文：https://www.kimi.com/news/open-model-for-science
+4. 腾讯 HyFF 新增 LoRA 微调，支持在 AMD 显卡上运行
+用于模拟分子和材料的 HyFF 新增 LoRA 微调，研究人员可以把训练出的适配器合并回模型。通过 ROCm，AMD 显卡也能运行常规推理和微调。项目提供的高速推理引擎仍需要英伟达显卡和 CUDA。
+原文：https://github.com/Tencent-Hunyuan/Hyra-results/tree/main/AI4Science/hyff
+
+五、2D生图
+1. 千问发布 Qwen-Image-3.5，一次最多可用 10 张参考图
+创作者可分别提供人物、商品和场景参考图，让模型调整透视、比例和光线，把多个主体放进同一幅画面。模型还支持多轮局部编辑，也能单独生成带透明通道的图标和游戏精灵图。
+原文：https://qwen.ai/blog?id=qwen-image-3.5
+
+六、3D模型
+1. 腾讯混元等团队公开 WorldMirror 3 和 Delta3R 三维重建代码
+WorldMirror 3 能用顺序打乱的照片还原三维场景，Delta3R 则能一边接收视频帧，一边更新场景。两套模型共用一套训练和推理代码，示例可导出点云和相机轨迹。项目组也公布了权重链接，运行示例需要支持 CUDA 的英伟达显卡。
+原文：https://github.com/Wang-pengfei/WorldMirror-3
+2. Meshy T3 将游戏低模的四边面上限从 1.5 万提高到 2.5 万
+在 Meshy 的智能拓扑工具里，开发者上传参考图后，可以选择生成四边面或三角面模型，按项目预算指定面数。与 12 月 9 日的预览版相比，T3 的四边面上限从 1.5 万提高到 2.5 万，三角面上限从 3 万提高到 5 万。四边面模型可直接在 Meshy 内绑定骨骼、制作动画，也能以 FBX 格式导出。
+原文：https://www.meshy.ai/blog/meshy-t3
+
+七、TTS/声音克隆/音效音乐
+1. 千问发布 Qwen-Audio-4 系列，实时对话中可以打断和改派任务
+千问在百炼上架语音识别、语音合成和实时对话模型。ASR 可以按说话人转写并标注时间，TTS 支持调节语气和口音。Live 可以边听边说，后台执行任务时，用户仍可补充要求、修改或取消任务。
+原文：https://help.aliyun.com/zh/model-studio/newly-released-models
+
+八、AI硬件
+1. 摩尔线程正式发布 MTT S6000，同场推出推理 GPU T1000
+摩尔线程在 MUSA 开发者大会发布面向大模型训练和推理的 S6000，支持从 FP4 到 FP64 的计算精度。公司同时展示了集成 16 颗芯片的 SGX6000H 服务器、C256 超节点和专门用于推理的 T1000。
+原文：https://www.stcn.com/article/detail/4400866.html
+
+九、机器人/具身
+1. 小米发布 Xiaomi-Robotics-2，两台机器人连续 20 小时折叠 3294 个料箱
+小米公布了新一代通用机器人基座模型。在小米汽车工厂的折箱工位，两台机器人合计折叠 3294 个料箱，遇到来料偏移或局部遮挡时可实时修正抓取轨迹。小米还展示了持续超过 25 分钟的家庭送洗和衣物收纳任务。
+原文：https://robotics.xiaomi.com/xiaomi-robotics-2.html
+
+十、游戏+Ai
+1. gua 1.6.0 预发布版让智能体通过 MCP 逐步推进游戏测试
+在调试会话里，智能体可以通过 MCP 暂停角色逻辑，按住方向键，让游戏推进十个固定步长，再检查角色位置。开发者要先登记允许控制的逻辑，暂停期间仍可读取界面。浏览器游戏也能通过实验性的 WebMCP 接口开放指定操作。
+原文：https://github.com/gua-project/gua/releases/tag/gua-v1.6.0
+2. Godot MCP 更新源码标签，批量操作增加审批，保存场景后检查写入结果
+Godot MCP 的 2026.12.30 源码标签为批量调用中能执行代码的操作增加了审批检查。插件保存场景前会核对路径和引用的资源，写入后还会检查结果，列出仍未保存的脚本和资源。自动测试也会区分游戏已启动、场景已加载、无法确认和运行失败。PyPI 上的安装包仍为 2026.12.28.1。
+原文：https://hybridindie.github.io/godot-mcp/changelog.html
+3. Unity MCP 测试分支修复预览脚本改动时误写文件的问题
+开发者让智能体先预览脚本修改时，Unity MCP 的两种编辑工具都能保留原文件。新版测试分支让文本预览走只读操作，也修复了脚本编辑时正则替换丢失的问题。这些改动已合入 10.4.2 测试分支。
+原文：https://github.com/CoplayDev/unity-mcp/commit/5a0afca9229145d62ebe3a26aef0a0a900bb45e0
+4. GlossaSub 推出桌面版，可在游戏画面里直接翻译菜单和任务说明
+GlossaSub 的 Windows 1.0.1 和 macOS 1.0.28 版可识别游戏画面里的英文字幕，用 AI 翻译后将译文显示在原来的位置。玩家也能翻译菜单、任务和物品说明，用快捷键开关或调整字幕，无需切出游戏。Windows 版支持 64 位 Windows 10 和 11，Mac 版需要搭载苹果芯片并运行 macOS 15.2 或更高版本。
+原文：https://glossasub.com/en/blog/glossasub-whats-new-november-2026/
+5. OpenAI 拆解三款 3D 体验，泳池场景用 8 厘米的过渡区模拟入水声
+OpenAI 展示了用 Codex 和 GPT-6.3 Astra 制作互动音效的过程。在《Afterlight》的泳池场景中，引擎跟踪玩家双耳与水面的距离，在 8 厘米内逐渐切换水上、水下两条音轨，同时用低通滤波器压低室内环境声的高频部分。潜水时的气泡和换气时的水花则各有一条独立录音。在空间站样例中，玩家穿过舱门时，程序会重新计算声源方位和反射。
+原文：https://developers.openai.com/blog/how-to-make-your-3d-worlds-sound-better
+6. 米哈游内测 HoYoArc，创作者可在三维地图上选点调用游戏实机片段
+米哈游为《雨之城》《星布谷地》《绝区零》的二次创作者提供官方角色、场景和实机素材。创作者可以在地图上选择位置，调出对应的实机片段继续改编，也能在导演模式里调整分镜和运镜。平台目前仍在内测。米哈游表示，未来如将玩家作品用于官方宣传和投放，会先取得创作者授权。
+原文：https://m.21jingji.com/article/20261230/herald/a4c13d46d248032165d6ac5f0026d7fc.html
+7. BitSummit 主办方说明游戏参展时如何申报生成式 AI
+BitSummit 运营团队在《Fami通》采访中表示，报名时开发者需要说明是否使用 AI，以及用在哪些环节。主办方会结合具体作品和使用方式判断，允许开发者提交包含 AI 辅助编程或将 AI 用作玩法机制的游戏。
+原文：https://www.famitsu.com/article/202612/98829
+8. Unreal Terra Playtest 0.1.0 可回放修复前后的同一组玩家输入
+这套面向虚幻引擎 5.9 的 Codex 技能可让三个 Terra 智能体轮流操作游戏，记录画面、按键和摇杆输入。开发者修复问题后，可重放同一组输入并对比两段录像。完整协作需要 Terra 和子智能体权限。作者在 Mac 上用引擎自带地图检查了输入和录屏。
+原文：https://github.com/bsmi021/unreal-terra-playtest/releases/tag/v0.1.0
+9. NiagaraAsCode 把虚幻引擎粒子特效转成可逐行审查的文本
+美术和程序可以把 Niagara 粒子系统转成文本，让编程助手修改模块、渲染器和参数，再写回引擎。团队能用 Git 查看具体改动。插件按引擎版本选择原生接口或自带工具，覆盖虚幻引擎 5.3 至 5.9。
+原文：https://github.com/sheeepa/NiagaraAsCode
+10. Godot LiveMCP 让智能体换机位查看运行中的场景并按物理帧输入
+Godot 4.4 及以上版本的项目接入插件后，编程助手可在调试时切换游戏主视角和独立观察相机，检查场景树与物理状态。开发者可以暂停游戏、逐步推进或接管操作，复查碰撞和动作时序。
+原文：https://github.com/Nionk/Godot-LiveMCP
+11. NPC MemoryBench 用 50 个合成场景比较游戏角色的记忆方式
+开发者可以对同一批对话分别使用无记忆、保留全部对话、摘要和结构化记忆，再检查角色能否正确回忆关键信息。项目公开了数据集、运行脚本和评分工具，供团队自行测试本地模型。
+原文：https://github.com/CD-Portfolio/npc-memory-bench
+
+十一、AI玩法-案例库
+1. 《和平精英》绿洲启元创作者用 AI 把玩法点子做进项目验证
+墨染互动创始人笑宇在绿洲启元年度生态交流会上介绍，《和平精英》工坊逐步开放 AI 编程和 MCP 接口后，团队成员可以把自己的玩法点子直接做进项目，试玩后再调整。开发者既能用 WorkBuddy 里的工坊开发助手，也能接入外部大模型。
+原文：https://www.chuapp.com/article/291879.html
+2. The Village That Remembers You 原型让五名村民记住玩家的言行
+这个网页原型为五名村民各自设置目标、心情、记忆和信任值。玩家帮忙或出言不逊会改变关系，消息还会在村民之间传开。信任达到 50 后，角色会透露秘密。游戏提供本地规则模式，也可通过服务端接入 Gemini 生成对话。
+原文：https://github.com/MuhammadYasirKhan-ai/the-village-that-remembers-you
+3. 用“倒塔成桥”关卡检查玩家会不会按策划预想行动
+Game Design Through Playtesting 给编程助手设计了一道关卡练习。玩家敲击十次后，塔会倒下变成桥，可这时玩家早已从别处过河。助手先预测玩家的选择，保留原关卡，只改一个条件，再把真人试玩时的走法和预测对照。
+原文：https://github.com/AllegroMoltoV/game-design-through-playtesting
+
+十二、3D动画生成
+1. Monster Motion MCP 用 Blender 将怪物原画做成多角度动画和精灵图集
+项目为飞行、跳跃、多足和爬行等体型准备了五类模板。开发者可通过 MCP 调用 Blender 5.2，制作卡通渲染的怪物动作，从多个方向导出透明图像、精灵图集和配置清单，供游戏引擎使用。
+原文：https://github.com/KYYXX-706/monster-motion-3d-mcp
+
+十三、AI行业新闻/其他AI资讯
+1. 中国支付清算协会回应银企直连风险，初查指向企业端财务系统
+针对有关利用 AI 攻击银企直连账户的报道，中国支付清算协会表示，初步核实发现零星攻击主要发生在企业端财务系统。协会说明，支付机构没有接入企业和银行之间的直连付款通道，并将督促相关机构排查风险、加强异常交易监测。
+原文：https://www.chinanews.com/sh/2026/12-30/10757170.shtml
+2. Grok Build 语音与听写等功能报错，约 86 分钟后恢复
+北京时间 12 月 31 日凌晨，Grok Build 的语音和听写功能以及 Cursor Tab 出现异常。公开状态记录显示，团队在 1 时 53 分开始调查，3 时 19 分将事件标为已解决。
+原文：https://labchangelog.com/changes/chg_01MB41CRE5BZKNVD2MJ3H80H7M
+3. GameAICheck 统计，11 月 Steam 非成人新作中有 53.8% 披露使用生成式 AI
+GameAICheck 对 Steam 公开商店页的统计显示，11 月首次在 Steam 发行的 5594 款非成人游戏中，有 3011 款披露使用了生成式 AI，占 53.8%。如果只看至少有 10 条评价的 1618 款游戏，披露这一信息的有 619 款，占 38.3%。统计截至 12 月 30 日，按首次上架抢先体验的月份计入，转正式版时不重复计算。
+原文：https://gameaicheck.com/reports/2026-12
